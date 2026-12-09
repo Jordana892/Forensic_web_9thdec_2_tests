@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Expert Interviews</title>
+    <title>Expert Interviews - Forensic Science</title>
     <style>
         /* --- Base Styles --- */
         :root {
@@ -48,7 +48,6 @@
             color: var(--dark-navy);
         }
 
-        /* Added to style the link back to home */
         .nav-links a {
             text-decoration: none;
             color: inherit;
@@ -112,7 +111,6 @@
             overflow: hidden;
         }
 
-        /* Adds a subtle pattern overlay so it doesn't look flat */
         .avatar-placeholder::before {
             content: '';
             position: absolute;
@@ -143,7 +141,7 @@
         }
 
         .featured-main .avatar-placeholder {
-            height: 400px; /* Taller for the main feature */
+            height: 400px;
         }
 
         .category-tag {
@@ -157,8 +155,9 @@
             margin: 15px 0 10px 0;
         }
 
-        .category-tag.leadership { background-color: #e8eaf6; color: #3949ab; }
-        .category-tag.marketing { background-color: #fff3e0; color: #e65100; }
+        /* Renamed classes to match forensic topics while keeping exact CSS colors */
+        .category-tag.pathology { background-color: #e8eaf6; color: #3949ab; }
+        .category-tag.toxicology { background-color: #fff3e0; color: #e65100; }
 
         .featured-main h2 {
             font-size: 26px;
@@ -276,10 +275,11 @@
         <!-- Filter Pills -->
         <div class="filters">
             <button class="filter-btn active">All</button>
-            <button class="filter-btn">Leadership</button>
-            <button class="filter-btn">NDT Expert</button>
-            <button class="filter-btn">Marketing/HR</button>
-            <button class="filter-btn">Application Professionals</button>
+            <button class="filter-btn">Forensic Science</button>
+            <button class="filter-btn">Pathology</button>
+            <button class="filter-btn">Toxicology</button>
+            <button class="filter-btn">Digital Forensics</button>
+            <button class="filter-btn">Law & Enforcement</button>
         </div>
 
         <!-- Featured Interview Section -->
@@ -287,45 +287,45 @@
             <div class="featured-main">
                 <!-- Gradient Placeholder instead of Image -->
                 <div class="avatar-placeholder">
-                    <span>TA</span>
+                    <span>GO</span>
                 </div>
-                <span class="category-tag">NDT Application Professionals</span>
-                <h2>Talal Al Nabhani on Balancing Technical Depth with People-First Leadership</h2>
-                <p class="author-name">Petroleum Development Oman (PDO)</p>
+                <span class="category-tag">Forensic Education</span>
+                <h2>Integrating Forensic Science Units: Insights from GO, Forensics Lecturer</h2>
+                <p class="author-name">Forensic Science Department</p>
             </div>
 
             <div class="featured-list">
                 <!-- List Item 1 -->
                 <div class="list-item">
                     <div class="avatar-placeholder alt-1">
-                        <span>RB</span>
+                        <span>DM</span>
                     </div>
                     <div>
-                        <span class="category-tag">Application Professionals</span>
-                        <h3>Turning Challenges into Solutions: Riky Bernardo on Advanced Corrosion Management</h3>
-                        <p class="author-name">Daleel Petroleum</p>
+                        <span class="category-tag pathology">Forensic Pathology</span>
+                        <h3>Dr. M on the Complexities and Realities of Forensic Pathology</h3>
+                        <p class="author-name">Forensic Pathology Division</p>
                     </div>
                 </div>
                 <!-- List Item 2 -->
                 <div class="list-item">
                     <div class="avatar-placeholder alt-2">
-                        <span>NC</span>
+                        <span>AA</span>
                     </div>
                     <div>
-                        <span class="category-tag leadership">Leadership</span>
-                        <h3>Leadership, Innovation, and Ethics: A Conversation with Neal Couture, CEO of ASNT</h3>
-                        <p class="author-name">American Society for Nondestructive Testing</p>
+                        <span class="category-tag">Forensic Research</span>
+                        <h3>Ms. AA: Navigating Forensic Science Masters and Academic Research</h3>
+                        <p class="author-name">Forensic Science Research</p>
                     </div>
                 </div>
                 <!-- List Item 3 -->
                 <div class="list-item">
                     <div class="avatar-placeholder alt-3">
-                        <span>BC</span>
+                        <span>PN</span>
                     </div>
                     <div>
-                        <span class="category-tag marketing">Marketing/HR</span>
-                        <h3>Harnessing Adaptability: Insights from Bianca Cappelluzzi</h3>
-                        <p class="author-name">SciAps</p>
+                        <span class="category-tag toxicology">Forensic Toxicology</span>
+                        <h3>Dr. PN on Advancements and Challenges in Forensic Toxicology</h3>
+                        <p class="author-name">Toxicology Laboratory</p>
                     </div>
                 </div>
             </div>
@@ -333,34 +333,61 @@
 
         <!-- Grid Section -->
         <section class="grid-section">
-            <h2 class="section-title">Leadership Interviews</h2>
+            <h2 class="section-title">Forensic Disciplines & Applications</h2>
             
             <div class="grid-container">
                 <!-- Card 1 -->
                 <div class="grid-card">
                     <div class="avatar-placeholder alt-1">
-                        <span>NC</span>
+                        <span>JK</span>
                     </div>
-                    <h3>Leadership, Innovation, and Ethics: A Conversation with Neal Couture, CEO of ASNT</h3>
-                    <p class="author-name">American Society for Nondestructive Testing</p>
+                    <h3>Digital Forensics: Cybercrime and Data Recovery with JK</h3>
+                    <p class="author-name">Digital Forensics Unit</p>
                 </div>
 
                 <!-- Card 2 -->
                 <div class="grid-card">
                     <div class="avatar-placeholder alt-2">
-                        <span>KV</span>
+                        <span>N</span>
                     </div>
-                    <h3>Echoes of a Legacy: K.S. Venkataraman in His Own Words</h3>
-                    <p class="author-name">Dhvani Research & Development Solutions</p>
+                    <h3>Crime Scene Management: Protocols and Best Practices with N</h3>
+                    <p class="author-name">Crime Scene Investigation</p>
                 </div>
 
                 <!-- Card 3 -->
                 <div class="grid-card">
                     <div class="avatar-placeholder alt-3">
-                        <span>JS</span>
+                        <span>G</span>
                     </div>
-                    <h3>HotSense Technology and NDT: Insights from John Stevenson</h3>
-                    <p class="author-name">Ionix Advanced Technologies</p>
+                    <h3>Law Enforcement and the Legal System: A Conversation with Gilbert</h3>
+                    <p class="author-name">Law Enforcement & Legal</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="grid-card">
+                    <div class="avatar-placeholder alt-2">
+                        <span>C</span>
+                    </div>
+                    <h3>Anatomy and Physiology: Foundations of Forensic Science with Collins</h3>
+                    <p class="author-name">Anatomy & Physiology</p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="grid-card">
+                    <div class="avatar-placeholder alt-1">
+                        <span>GO</span>
+                    </div>
+                    <h3>Biochemistry and Environmental Forensics: Exploring the Sub-disciplines with G.O</h3>
+                    <p class="author-name">Biochemistry & Environmental</p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="grid-card">
+                    <div class="avatar-placeholder alt-3">
+                        <span>GO</span>
+                    </div>
+                    <h3>Forensic Engineering and the Importance of Communication Skills with G.O</h3>
+                    <p class="author-name">Forensic Engineering</p>
                 </div>
             </div>
         </section>
