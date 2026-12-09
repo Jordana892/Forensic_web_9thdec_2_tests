@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expert Interviews</title>
+    <style>
+        /* --- Base Styles --- */
+        :root {
+            --primary-orange: #f05a28;
+            --dark-navy: #1a1a2e;
+            --text-gray: #666;
+            --bg-light: #f9f9f9;
+            --border-color: #eaeaea;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: var(--dark-navy);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Header Nav --- */
+        header {
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            margin-bottom: 30px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            font-weight: 500;
+            color: var(--dark-navy);
+        }
+
+        /* Added to style the link back to home */
+        .nav-links a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-orange);
+        }
+
+        .nav-links li.active {
+            color: var(--primary-orange);
+        }
+
+        /* --- Filter Pills --- */
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-gray);
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary-orange);
+            color: white;
+            border-color: var(--primary-orange);
+        }
+
+        /* --- Section Titles --- */
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary-orange);
+            padding-left: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- The "No Image" Placeholder --- */
+        .avatar-placeholder {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #4b134f 0%, #c94b4b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Adds a subtle pattern overlay so it doesn't look flat */
+        .avatar-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 2px, transparent 2px, transparent 10px);
+        }
+
+        .avatar-placeholder span {
+            color: white;
+            font-size: 4rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1;
+        }
+
+        /* Alternate colors for variety */
+        .avatar-placeholder.alt-1 { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); }
+        .avatar-placeholder.alt-2 { background: linear-gradient(135deg, #134e5e 0%, #71b280 100%); }
+        .avatar-placeholder.alt-3 { background: linear-gradient(135deg, #b92b27 0%, #1565C0 100%); }
+
+        /* --- Featured Layout (Left large, right list) --- */
+        .featured-section {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .featured-main .avatar-placeholder {
+            height: 400px; /* Taller for the main feature */
+        }
+
+        .category-tag {
+            background-color: #e0f2f1;
+            color: #00796b;
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+            margin: 15px 0 10px 0;
+        }
+
+        .category-tag.leadership { background-color: #e8eaf6; color: #3949ab; }
+        .category-tag.marketing { background-color: #fff3e0; color: #e65100; }
+
+        .featured-main h2 {
+            font-size: 26px;
+            color: var(--dark-navy);
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .featured-main h2:hover { color: var(--primary-orange); cursor: pointer; }
+
+        .author-name {
+            color: var(--text-gray);
+            font-size: 15px;
+        }
+
+        /* Right side list */
+        .featured-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .list-item {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .list-item .avatar-placeholder {
+            width: 120px;
+            height: 120px;
+            min-width: 120px;
+            border-radius: 8px;
+        }
+
+        .list-item .avatar-placeholder span { font-size: 2rem; }
+
+        .list-item h3 {
+            font-size: 18px;
+            color: var(--dark-navy);
+            margin-bottom: 5px;
+            line-height: 1.3;
+        }
+
+        .list-item h3:hover { color: var(--primary-orange); cursor: pointer; }
+
+        /* --- Grid Layout --- */
+        .grid-section {
+            margin-bottom: 60px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .grid-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .grid-card h3 {
+            font-size: 20px;
+            color: var(--dark-navy);
+            margin: 15px 0 8px 0;
+            line-height: 1.3;
+        }
+
+        .grid-card h3:hover { color: var(--primary-orange); cursor: pointer; }
+
+        .grid-card .author-name {
+            font-size: 14px;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 900px) {
+            .featured-section { grid-template-columns: 1fr; }
+            .grid-container { grid-template-columns: repeat(2, 1fr); }
+            .featured-main .avatar-placeholder { height: 300px; }
+        }
+
+        @media (max-width: 600px) {
+            .grid-container { grid-template-columns: 1fr; }
+            .list-item { flex-direction: column; align-items: flex-start; text-align: left; }
+            .list-item .avatar-placeholder { width: 100%; height: 180px; }
+            .filters { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#">Articles</a></li>
+                <li class="active">Interviews</li>
+                <li><a href="#">Webinars</a></li>
+                <li><a href="#">Directory</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Filter Pills -->
+        <div class="filters">
+            <button class="filter-btn active">All</button>
+            <button class="filter-btn">Leadership</button>
+            <button class="filter-btn">NDT Expert</button>
+            <button class="filter-btn">Marketing/HR</button>
+            <button class="filter-btn">Application Professionals</button>
+        </div>
+
+        <!-- Featured Interview Section -->
+        <section class="featured-section">
+            <div class="featured-main">
+                <!-- Gradient Placeholder instead of Image -->
+                <div class="avatar-placeholder">
+                    <span>TA</span>
+                </div>
+                <span class="category-tag">NDT Application Professionals</span>
+                <h2>Talal Al Nabhani on Balancing Technical Depth with People-First Leadership</h2>
+                <p class="author-name">Petroleum Development Oman (PDO)</p>
+            </div>
+
+            <div class="featured-list">
+                <!-- List Item 1 -->
+                <div class="list-item">
+                    <div class="avatar-placeholder alt-1">
+                        <span>RB</span>
+                    </div>
+                    <div>
+                        <span class="category-tag">Application Professionals</span>
+                        <h3>Turning Challenges into Solutions: Riky Bernardo on Advanced Corrosion Management</h3>
+                        <p class="author-name">Daleel Petroleum</p>
+                    </div>
+                </div>
+                <!-- List Item 2 -->
+                <div class="list-item">
+                    <div class="avatar-placeholder alt-2">
+                        <span>NC</span>
+                    </div>
+                    <div>
+                        <span class="category-tag leadership">Leadership</span>
+                        <h3>Leadership, Innovation, and Ethics: A Conversation with Neal Couture, CEO of ASNT</h3>
+                        <p class="author-name">American Society for Nondestructive Testing</p>
+                    </div>
+                </div>
+                <!-- List Item 3 -->
+                <div class="list-item">
+                    <div class="avatar-placeholder alt-3">
+                        <span>BC</span>
+                    </div>
+                    <div>
+                        <span class="category-tag marketing">Marketing/HR</span>
+                        <h3>Harnessing Adaptability: Insights from Bianca Cappelluzzi</h3>
+                        <p class="author-name">SciAps</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grid Section -->
+        <section class="grid-section">
+            <h2 class="section-title">Leadership Interviews</h2>
+            
+            <div class="grid-container">
+                <!-- Card 1 -->
+                <div class="grid-card">
+                    <div class="avatar-placeholder alt-1">
+                        <span>NC</span>
+                    </div>
+                    <h3>Leadership, Innovation, and Ethics: A Conversation with Neal Couture, CEO of ASNT</h3>
+                    <p class="author-name">American Society for Nondestructive Testing</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="grid-card">
+                    <div class="avatar-placeholder alt-2">
+                        <span>KV</span>
+                    </div>
+                    <h3>Echoes of a Legacy: K.S. Venkataraman in His Own Words</h3>
+                    <p class="author-name">Dhvani Research & Development Solutions</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="grid-card">
+                    <div class="avatar-placeholder alt-3">
+                        <span>JS</span>
+                    </div>
+                    <h3>HotSense Technology and NDT: Insights from John Stevenson</h3>
+                    <p class="author-name">Ionix Advanced Technologies</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
