@@ -1,3 +1,6 @@
+/* =========================================
+   1. ROOT VARIABLES & BASE STYLES
+   ========================================= */
 :root {
     --navy: #15143C;
     --navy-light: #232155;
@@ -35,7 +38,9 @@ a {
     padding: 0 2rem;
 }
 
-/* --- Top Bar --- */
+/* =========================================
+   2. TOP BAR & HEADER & LOGO
+   ========================================= */
 .top-bar {
     background-color: var(--navy);
     color: #ffffff;
@@ -59,7 +64,6 @@ a {
     color: #ffffff;
 }
 
-/* --- Main Header --- */
 .main-header {
     padding: 1.5rem 0;
     border-bottom: 1px solid var(--border-color);
@@ -72,32 +76,40 @@ a {
     gap: 2rem;
 }
 
+/* =========================================
+   NDT-STYLE LOGO
+   ========================================= */
 .logo {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 15px; /* Space between the logo image and text */
+    text-decoration: none;
 }
 
-.logo-mark {
-    background: var(--orange);
-    color: white;
-    padding: 0.6rem;
-    border-radius: 50%;
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 1.2rem;
-    line-height: 1;
+/* Make the logo image much bigger to match the text */
+.logo img, .header-logo {
+    height: 75px; /* Increase this to 80px or 85px if you want it even bigger */
+    width: auto;
+    object-fit: contain;
 }
 
 .logo-text {
-    font-family: var(--font-heading);
-    font-weight: 700;
-    color: var(--navy);
-    line-height: 1.1;
-    font-size: 1.1rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    color: #0096FF; /* Bright Blue from Image 1 */
+    font-size: 32px; 
+    line-height: 1.1; /* Fixes the squished look from Image 2 */
     letter-spacing: 0.5px;
 }
 
+.footer-logo {
+    height: 90px;
+    width: auto;
+    filter: brightness(0) invert(1); /* Makes logo white */
+    margin-bottom: 20px;
+}
+
+/* Search */
 .search-container {
     flex: 1;
     max-width: 500px;
@@ -134,6 +146,7 @@ a {
     font-size: 0.9rem;
 }
 
+/* Buttons */
 .btn {
     padding: 0.6rem 1.5rem;
     border-radius: 2rem;
@@ -166,37 +179,117 @@ a {
     color: white;
 }
 
-/* --- Navigation Bar --- */
+/* =========================================
+   3. NAVIGATION BAR (NDT STYLE)
+   ========================================= */
 .main-nav {
     border-bottom: 1px solid var(--border-color);
+    background: #ffffff;
 }
 
 .nav-inner {
     display: flex;
-    gap: 2rem;
-    padding: 1rem 0;
-    overflow-x: auto;
+    justify-content: space-between;
+    align-items: stretch; /* Stretches the links to fill the height */
+    width: 100%;
+    padding: 0; /* Remove vertical padding */
 }
 
-.nav-inner a {
+.nav-left-links {
+    display: flex;
+    gap: 32px; /* Wider gap for that airy NDT look */
+    align-items: stretch;
+}
+
+/* The Magic Trick: Links are flex containers that stretch */
+.nav-inner a, .nav-inner .dropdown-toggle {
+    display: flex;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
     font-weight: 500;
-    font-size: 0.95rem;
+    font-size: 15px;
     color: var(--text-main);
+    text-decoration: none;
     white-space: nowrap;
-    padding-bottom: 0.5rem;
+    padding: 1.25rem 0; /* Height of the nav bar */
+    border-bottom: 2px solid transparent; /* Invisible border to prevent jumping */
+    margin-bottom: -1px; /* Pulls it down over the grey line */
+    transition: all 0.2s ease;
+    cursor: pointer;
 }
 
-.nav-inner a:hover,
-.nav-inner a.active {
+/* Active/Hover state replaces the invisible border */
+.nav-inner a:hover, 
+.nav-inner a.active, 
+.nav-inner .dropdown-toggle:hover {
     color: var(--orange);
-    border-bottom: 2px solid var(--orange);
+    border-bottom-color: var(--orange);
 }
 
-.more-link {
-    margin-left: auto;
+/* Dropdown Container */
+.nav-dropdown {
+    position: relative;
+    display: flex;
+    align-items: stretch;
 }
 
-/* --- Homepage Hero --- */
+/* Dropdown Menu */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #ffffff;
+    min-width: 220px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    z-index: 1000;
+    flex-direction: column;
+    padding: 10px 0;
+    margin-top: -1px; /* Align perfectly with nav bar bottom */
+}
+
+/* Show Dropdown */
+.nav-dropdown:hover .dropdown-menu {
+    display: flex;
+}
+
+/* Dropdown Links */
+.dropdown-menu a {
+    padding: 10px 20px !important; /* Overrides the tall nav padding */
+    font-size: 14px;
+    color: var(--text-main) !important;
+    white-space: normal;
+    border-bottom: none !important;
+    margin-bottom: 0 !important;
+    transition: background 0.2s, color 0.2s;
+}
+
+.dropdown-menu a:hover {
+    background-color: var(--bg-light);
+    color: var(--orange) !important;
+}
+
+/* Right Side 'More' Specifics */
+.nav-more-dropdown {
+    margin-left: auto; /* Pushes it to the far right */
+}
+
+.dropdown-menu-right {
+    left: auto;
+    right: 0;
+}
+
+.hamburger-icon {
+    font-size: 18px;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+/* =========================================
+   4. HOMEPAGE & HERO SECTIONS
+   ========================================= */
 .hero-section {
     display: flex;
     align-items: center;
@@ -208,21 +301,22 @@ a {
     flex: 1;
 }
 
-.tag-label {
-    color: var(--orange);
-    font-weight: 600;
+.hero-kicker {
+    color: var(--orange) !important;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 1rem !important;
+    letter-spacing: 2px;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    font-size: 0.85rem;
     display: block;
-    margin-bottom: 1rem;
+    margin-bottom: 1rem; /* Merged this from your stray line */
 }
 
 .hero-content h1 {
     font-family: var(--font-heading);
-    font-size: 3.5rem;
+    font-size: 2.8rem !important; /* Reduced from 3.5rem */
     color: var(--navy);
-    line-height: 1.1;
+    line-height: 1.2;
     margin-bottom: 1.5rem;
 }
 
@@ -248,10 +342,16 @@ a {
     box-shadow: 0 20px 40px rgba(0,0,0,0.1);
 }
 
-/* --- Latest Articles Grid --- */
-.latest-articles {
+/* =========================================
+   5. CARDS & GRIDS (Articles, Events, About)
+   ========================================= */
+.latest-articles, .upcoming-events, .about-section {
     padding: 3rem 0;
     border-top: 1px solid var(--border-color);
+}
+
+.about-section {
+    background-color: var(--bg-light);
 }
 
 .section-header {
@@ -261,7 +361,7 @@ a {
     margin-bottom: 2rem;
 }
 
-.section-header h2 {
+.section-header h2, .about-content h2 {
     font-family: var(--font-heading);
     font-size: 2rem;
     color: var(--navy);
@@ -272,7 +372,7 @@ a {
     font-weight: 600;
 }
 
-.article-grid {
+.article-grid, .event-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 2rem;
@@ -305,7 +405,6 @@ a {
     font-weight: 700;
     color: var(--orange);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
 }
 
 .card-content h3 {
@@ -324,18 +423,7 @@ a {
     color: var(--text-muted);
 }
 
-/* --- Upcoming Events Section --- */
-.upcoming-events {
-    padding: 3rem 0 4rem;
-    border-top: 1px solid var(--border-color);
-}
-
-.event-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-}
-
+/* Event Cards */
 .event-card {
     background-color: var(--bg-light);
     border-left: 4px solid var(--orange);
@@ -356,7 +444,6 @@ a {
 .event-type {
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
     padding: 0.2rem 0.6rem;
     border-radius: 1rem;
     background-color: var(--navy);
@@ -366,33 +453,15 @@ a {
 .event-type.webinar { background-color: var(--orange); }
 .event-type.event { background-color: #2E7D32; } 
 
-.event-date {
-    color: var(--text-muted);
-    font-weight: 600;
-}
-
-.event-card h3 {
-    font-family: var(--font-heading);
-    font-size: 1.25rem;
-    color: var(--navy);
-    margin-bottom: 0.5rem;
-}
-
-.event-card p {
-    font-size: 0.95rem;
-    color: var(--text-muted);
-    margin-bottom: 1.5rem;
-    flex-grow: 1; 
-}
+.event-date { color: var(--text-muted); font-weight: 600; }
+.event-card h3 { font-family: var(--font-heading); font-size: 1.25rem; color: var(--navy); margin-bottom: 0.5rem; }
+.event-card p { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.5rem; flex-grow: 1; }
 
 .btn-event {
     display: inline-block;
-    background-color: transparent;
     color: var(--orange);
     font-weight: 600;
-    font-size: 0.9rem;
     border-bottom: 2px solid transparent;
-    transition: all 0.2s;
     align-self: flex-start;
 }
 
@@ -400,7 +469,9 @@ a {
     border-bottom-color: var(--orange);
 }
 
-/* --- Article Layout (for article.html) --- */
+/* =========================================
+   6. ARTICLE PAGE LAYOUT
+   ========================================= */
 .article-layout {
     max-width: 900px;
     padding: 3rem 0 5rem;
@@ -412,14 +483,9 @@ a {
     margin-bottom: 2rem;
 }
 
-.breadcrumbs a {
-    color: var(--text-main);
-}
+.breadcrumbs a { color: var(--text-main); }
 
-.article-header {
-    text-align: center;
-    margin-bottom: 2rem;
-}
+.article-header { text-align: center; margin-bottom: 2rem; }
 
 .publish-date {
     background-color: var(--green);
@@ -458,42 +524,18 @@ a {
     transition: all 0.2s;
 }
 
-.share-icons a:hover {
-    background-color: var(--navy);
-    color: white;
-}
+.share-icons a:hover { background-color: var(--navy); color: white; }
 
-.featured-image img {
-    width: 100%;
-    height: auto;
-    border-radius: 1rem;
-    margin-bottom: 2rem;
-}
+.featured-image img { width: 100%; height: auto; border-radius: 1rem; margin-bottom: 2rem; }
 
-.article-body h2 {
-    font-family: var(--font-heading);
-    color: var(--navy);
-    margin: 2rem 0 1rem;
-    font-size: 1.8rem;
-}
+.article-body h2 { font-family: var(--font-heading); color: var(--navy); margin: 2rem 0 1rem; font-size: 1.8rem; }
+.article-body p { margin-bottom: 1.5rem; font-size: 1.1rem; color: #444; }
+.article-body ul { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+.article-body li { margin-bottom: 0.5rem; font-size: 1.1rem; }
 
-.article-body p {
-    margin-bottom: 1.5rem;
-    font-size: 1.1rem;
-    color: #444;
-}
-
-.article-body ul {
-    margin-bottom: 1.5rem;
-    padding-left: 1.5rem;
-}
-
-.article-body li {
-    margin-bottom: 0.5rem;
-    font-size: 1.1rem;
-}
-
-/* --- Footer --- */
+/* =========================================
+   7. FOOTER
+   ========================================= */
 .site-footer {
     background-color: var(--navy);
     color: #ffffff;
@@ -509,23 +551,10 @@ a {
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.footer-brand .logo-text {
-    color: white;
-}
+.footer-brand .logo-text { color: white; }
+.footer-brand p { color: #a1a1aa; margin: 1.5rem 0; font-size: 0.95rem; max-width: 400px; }
 
-.footer-brand p {
-    color: #a1a1aa;
-    margin: 1.5rem 0;
-    font-size: 0.95rem;
-    max-width: 400px;
-}
-
-.footer-socials {
-    display: flex;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-}
-
+.footer-socials { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 .footer-socials a {
     border: 1px solid rgba(255, 255, 255, 0.2);
     padding: 0.4rem 1rem;
@@ -533,35 +562,13 @@ a {
     font-size: 0.85rem;
     color: #d1d5db;
 }
+.footer-socials a:hover { border-color: white; color: white; }
 
-.footer-socials a:hover {
-    border-color: white;
-    color: white;
-}
+.footer-newsletter { background: var(--navy-light); padding: 2rem; border-radius: 1rem; }
+.footer-newsletter h3 { font-family: var(--font-heading); margin-bottom: 0.5rem; }
+.footer-newsletter p { color: #a1a1aa; font-size: 0.9rem; margin-bottom: 1.5rem; }
 
-.footer-newsletter {
-    background: var(--navy-light);
-    padding: 2rem;
-    border-radius: 1rem;
-}
-
-.footer-newsletter h3 {
-    font-family: var(--font-heading);
-    margin-bottom: 0.5rem;
-}
-
-.footer-newsletter p {
-    color: #a1a1aa;
-    font-size: 0.9rem;
-    margin-bottom: 1.5rem;
-}
-
-.newsletter-form {
-    display: flex;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-}
-
+.newsletter-form { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
 .newsletter-form input {
     flex: 1;
     padding: 0.75rem 1rem;
@@ -572,20 +579,6 @@ a {
     outline: none;
 }
 
-.app-downloads {
-    display: flex;
-    gap: 1rem;
-}
-
-.app-btn {
-    background: #000;
-    color: white;
-    padding: 0.5rem 1rem;
-    border-radius: 0.5rem;
-    font-size: 0.8rem;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
 .footer-links {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -593,53 +586,9 @@ a {
     padding: 3rem 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
-
-.footer-col h4 {
-    font-size: 1rem;
-    margin-bottom: 1.2rem;
-    color: #ffffff;
-}
-
-.footer-col a {
-    display: block;
-    color: #a1a1aa;
-    font-size: 0.9rem;
-    margin-bottom: 0.8rem;
-}
-
-.footer-col a:hover {
-    color: var(--orange);
-}
-
-.footer-stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 2rem;
-    padding: 3rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.stat-item {
-    border-right: 1px solid rgba(255, 255, 255, 0.1);
-    padding-right: 2rem;
-}
-
-.stat-item:last-child {
-    border-right: none;
-}
-
-.stat-number {
-    display: block;
-    font-family: var(--font-heading);
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-}
-
-.stat-label {
-    color: #a1a1aa;
-    font-size: 0.9rem;
-}
+.footer-col h4 { font-size: 1rem; margin-bottom: 1.2rem; color: #ffffff; }
+.footer-col a { display: block; color: #a1a1aa; font-size: 0.9rem; margin-bottom: 0.8rem; }
+.footer-col a:hover { color: var(--orange); }
 
 .footer-bottom-grid {
     display: grid;
@@ -649,69 +598,20 @@ a {
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.footer-faq h4, .footer-contact h4 {
-    font-family: var(--font-heading);
-    font-size: 1.2rem;
-    margin-bottom: 1.5rem;
-}
+.footer-faq h4, .footer-contact h4 { font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 1.5rem; }
+.footer-faq details { border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding: 1rem 0; }
+.footer-faq summary { cursor: pointer; font-weight: 500; list-style: none; display: flex; justify-content: space-between; }
+.footer-faq summary::after { content: '+'; color: var(--orange); font-size: 1.2rem; }
+.footer-faq details[open] summary::after { content: '-'; }
+.footer-faq p { color: #a1a1aa; margin-top: 1rem; font-size: 0.9rem; }
 
-.footer-faq details {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 1rem 0;
-}
+.footer-contact p { color: #a1a1aa; margin-bottom: 1.5rem; }
+.contact-buttons { display: flex; gap: 1rem; }
 
-.footer-faq summary {
-    cursor: pointer;
-    font-weight: 500;
-    list-style: none;
-    display: flex;
-    justify-content: space-between;
-}
-
-.footer-faq summary::after {
-    content: '+';
-    color: var(--orange);
-    font-size: 1.2rem;
-}
-
-.footer-faq details[open] summary::after {
-    content: '-';
-}
-
-.footer-faq p {
-    color: #a1a1aa;
-    margin-top: 1rem;
-    font-size: 0.9rem;
-}
-
-.footer-contact p {
-    color: #a1a1aa;
-    margin-bottom: 1.5rem;
-}
-
-.contact-buttons {
-    display: flex;
-    gap: 1rem;
-}
-
-.btn-outline {
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: white;
-}
-
-.btn-outline:hover {
-    background: rgba(255, 255, 255, 0.1);
-}
-
-.btn-green {
-    background-color: var(--green);
-    color: var(--navy);
-}
-
-.btn-green:hover {
-    background-color: #bce363;
-}
+.btn-outline { background: transparent; border: 1px solid rgba(255, 255, 255, 0.3); color: white; }
+.btn-outline:hover { background: rgba(255, 255, 255, 0.1); }
+.btn-green { background-color: var(--green); color: var(--navy); }
+.btn-green:hover { background-color: #bce363; }
 
 .footer-copyright {
     display: flex;
@@ -721,260 +621,95 @@ a {
     font-size: 0.85rem;
     color: #a1a1aa;
 }
+.legal-links a { margin-left: 1.5rem; }
+.legal-links a:hover { color: white; }
 
-.legal-links a {
-    margin-left: 1.5rem;
-}
-
-.legal-links a:hover {
-    color: white;
-}
-
-/* --- Responsive Design --- */
+/* =========================================
+   8. RESPONSIVE DESIGN
+   ========================================= */
 @media (max-width: 1024px) {
     .hero-section { flex-direction: column; gap: 2rem; }
     .hero-content h1 { font-size: 2.5rem; }
-    .article-grid { grid-template-columns: repeat(2, 1fr); }
-    .event-grid { grid-template-columns: repeat(2, 1fr); }
+    .article-grid, .event-grid { grid-template-columns: repeat(2, 1fr); }
     .footer-links { grid-template-columns: repeat(3, 1fr); }
     .footer-top, .footer-bottom-grid { grid-template-columns: 1fr; gap: 2rem; }
-    .footer-stats { grid-template-columns: repeat(2, 1fr); }
-    .stat-item { border-right: none; padding-right: 0; }
 }
 
+/* =========================================
+   MOBILE RESPONSIVE FIXES
+   ========================================= */
 @media (max-width: 768px) {
-    .top-bar { display: none; }
-    .header-inner { flex-wrap: wrap; }
-    .search-container { order: 3; max-width: 100%; margin-top: 1rem; }
+    /* 1. Header adjustments (Stack logo, search, and buttons) */
+    .header-inner {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    .search-container {
+        max-width: 100%;
+        width: 100%;
+    }
+    .header-actions {
+        justify-content: center;
+        width: 100%;
+    }
+
+    /* 2. Navigation Pill Layout */
+    .nav-inner {
+        flex-direction: column;
+        padding: 15px 0;
+        gap: 15px;
+    }
+
+    .nav-left-links {
+        display: flex;
+        flex-wrap: wrap; /* Allows links to wrap to the next line */
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .nav-inner a, .nav-inner .dropdown-toggle {
+        padding: 8px 14px;
+        background-color: #f4f4f4; /* Light grey pill background */
+        border-radius: 20px;
+        border-bottom: none !important;
+        font-size: 14px;
+    }
+
+    .nav-inner a:hover, .nav-inner a.active, .nav-inner .dropdown-toggle:hover {
+        background-color: var(--orange);
+        color: white;
+    }
+
+    /* 3. Fix Dropdowns for Mobile */
+    .nav-dropdown {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .dropdown-menu {
+        position: static; /* Makes the menu push content down instead of overlapping */
+        width: 100%;
+        max-width: 300px;
+        margin-top: 10px;
+        box-shadow: none;
+        border: 1px solid var(--border-color);
+    }
+
+    .nav-more-dropdown {
+        margin-left: 0;
+        margin-top: 10px;
+        border-top: 1px solid var(--border-color);
+        padding-top: 15px;
+    }
+
+    /* 4. General Text Adjustments */
+    .hero-content h1 { font-size: 2.2rem; }
     .article-header h1 { font-size: 2rem; }
-    .article-grid { grid-template-columns: 1fr; }
-    .event-grid { grid-template-columns: 1fr; }
-    .sessions-banner { flex-direction: column; text-align: center; gap: 1.5rem; }
-    .footer-links { grid-template-columns: repeat(2, 1fr); }
-    .footer-stats { grid-template-columns: 1fr; }
-    .footer-copyright { flex-direction: column; gap: 1rem; text-align: center; }
-    .legal-links a { margin: 0 0.5rem; }
-}
-
-/* --- Upcoming Events Section --- */
-.upcoming-events {
-    padding: 3rem 0 4rem;
-    border-top: 1px solid var(--border-color);
-}
-
-.event-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-}
-
-.event-card {
-    background-color: var(--bg-light);
-    border-left: 4px solid var(--orange);
-    padding: 1.5rem;
-    border-radius: 0.5rem;
-    display: flex;
-    flex-direction: column;
-}
-
-.event-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 1rem;
-    font-size: 0.8rem;
-}
-
-.event-type {
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    padding: 0.2rem 0.6rem;
-    border-radius: 1rem;
-    background-color: var(--navy);
-    color: white;
-}
-
-.event-type.webinar { background-color: var(--orange); }
-.event-type.event { background-color: #2E7D32; } /* A green for journal clubs */
-
-.event-date {
-    color: var(--text-muted);
-    font-weight: 600;
-}
-
-.event-card h3 {
-    font-family: var(--font-heading);
-    font-size: 1.25rem;
-    color: var(--navy);
-    margin-bottom: 0.5rem;
-}
-
-.event-card p {
-    font-size: 0.95rem;
-    color: var(--text-muted);
-    margin-bottom: 1.5rem;
-    flex-grow: 1; /* Pushes the button to the bottom */
-}
-
-.btn-event {
-    display: inline-block;
-    background-color: transparent;
-    color: var(--orange);
-    font-weight: 600;
-    font-size: 0.9rem;
-    border-bottom: 2px solid transparent;
-    transition: all 0.2s;
-    align-self: flex-start;
-}
-
-.btn-event:hover {
-    border-bottom-color: var(--orange);
-}
-
-/* Responsive adjustment for event grid */
-@media (max-width: 1024px) {
-    .event-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 768px) {
-    .event-grid { grid-template-columns: 1fr; }
-}
-
-/* --- About Section --- */
-.about-section {
-    padding: 4rem 0;
-    border-top: 1px solid var(--border-color);
-    background-color: var(--bg-light);
-}
-
-.about-content {
-    max-width: 800px;
-    margin: 0 auto;
-    text-align: center;
-}
-
-.about-content h2 {
-    font-family: var(--font-heading);
-    font-size: 2rem;
-    color: var(--navy);
-    margin-bottom: 1.5rem;
-}
-
-.about-content p {
-    font-size: 1.1rem;
-    color: var(--text-muted);
-    margin-bottom: 1.5rem;
-    line-height: 1.8;
-}
-
-
-
-/* forensic branches 101 */
-
-/* --- Navigation Dropdown --- */
-.nav-dropdown {
-    position: relative;
-    display: inline-block;
-}
-
-/* Make sure the main toggle gets the active line on hover */
-.nav-inner .dropdown-toggle:hover {
-    color: var(--orange);
-    border-bottom: 2px solid var(--orange);
-}
-
-.dropdown-menu {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    background-color: #ffffff;
-    min-width: 280px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-    border: 1px solid var(--border-color);
-    border-radius: 0.5rem;
-    z-index: 1000;
-    padding: 0.5rem 0;
-    margin-top: 0.5rem;
-}
-
-/* Show dropdown on hover */
-.nav-dropdown:hover .dropdown-menu {
-    display: flex;
-    flex-direction: column;
-}
-
-/* Style the links inside the dropdown */
-.dropdown-menu a {
-    padding: 0.75rem 1.5rem;
-    color: var(--text-main);
-    font-size: 0.9rem;
-    white-space: normal; /* Allows long names to wrap if needed */
-    border-bottom: none !important; /* Overrides the default nav underline */
-    transition: background-color 0.2s;
-}
-
-.dropdown-menu a:hover {
-    background-color: var(--bg-light);
-    color: var(--orange);
-}
-
-.footer-logo {
-    height: 90px; /* Makes the logo bigger */
-    width: auto;
-    filter: brightness(0) invert(1); /* This magically turns the dark logo pure white */
-    margin-bottom: 20px; /* Gives it some space below it */
-}
-
-.header-logo {
-    height: 65px; /* Adjust this number (e.g., 60px or 70px) until it fits perfectly */
-    width: auto;
-    object-fit: contain;
-}
-
-.logo {
-    display: flex;
-    align-items: center; /* Centers the image and text vertically */
-    gap: 12px; /* Adds space between the image and the text */
-}
-.header-logo {
-    height: 65px; /* Bump this up slightly to match the bigger text */
-    width: auto;
-    object-fit: contain;
-}
-
-.logo-text {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 700;      
-    font-size: 28px;       
-    line-height: 0.95;     
-    color: #FF5A00;        /* Changed to vibrant orange */
-    letter-spacing: -0.5px; 
-}
-/*interviews html*/
-.nav-links a {
-    text-decoration: none;
-    color: inherit;
-}
-
-/*forensic branches logo */
-.logo {
-    display: flex;
-    align-items: center; /* Vertically centers the logo and text */
-    gap: 10px; /* Controls the space between the image and text. Adjust as needed (e.g., 5px, 15px) */
-    /* Remove justify-content: space-between; if it is there */
-}
-
-.logo img {
-    height: 60px; /* Make the logo slightly bigger to match the text better */
-    width: auto;
-    display: block;
-}
-
-.logo-text {
-    font-size: 24px; /* Adjust text size as needed */
-    font-weight: bold;
-    color: #ff5722; /* Your orange color */
-    line-height: 1.1; /* Helps if the text wraps to two lines */
+    .article-grid, .event-grid { grid-template-columns: 1fr; }
+    .footer-links { grid-template-columns: 1fr; }
+    .footer-copyright { flex-direction: column; gap: 10px; text-align: center; }
+    .legal-links a { margin: 0 5px; }
 }
