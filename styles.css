@@ -38,6 +38,14 @@ a {
     padding: 0 2rem;
 }
 
+/* FIX: the page sections sit inside <main class="container">, and each one
+   also has its own inner .container. Without this, the side padding was
+   applied twice, so the articles/events/about content was indented more
+   than the hero. */
+.main-content .container {
+    padding: 0;
+}
+
 /* =========================================
    2. TOP BAR & HEADER & LOGO
    ========================================= */
@@ -97,7 +105,7 @@ a {
     font-family: 'Poppins', sans-serif;
     font-weight: 800;
     color: #0096FF; /* Bright Blue from Image 1 */
-    font-size: 32px; 
+    font-size: 32px;
     line-height: 1.1; /* Fixes the squished look from Image 2 */
     letter-spacing: 0.5px;
 }
@@ -182,17 +190,23 @@ a {
 /* =========================================
    3. NAVIGATION BAR (NDT STYLE)
    ========================================= */
+.hamburger {
+    display: none;
+}
+
 .main-nav {
     border-bottom: 1px solid var(--border-color);
     background: #ffffff;
 }
 
+/* FIX: removed "padding: 0" here. This element is also a .container, and that
+   rule wiped out its side padding, so the nav links touched the screen edge
+   on mid-size screens and didn't line up with the logo on wide screens. */
 .nav-inner {
     display: flex;
     justify-content: space-between;
     align-items: stretch; /* Stretches the links to fill the height */
     width: 100%;
-    padding: 0; /* Remove vertical padding */
 }
 
 .nav-left-links {
@@ -219,8 +233,8 @@ a {
 }
 
 /* Active/Hover state replaces the invisible border */
-.nav-inner a:hover, 
-.nav-inner a.active, 
+.nav-inner a:hover,
+.nav-inner a.active,
 .nav-inner .dropdown-toggle:hover {
     color: var(--orange);
     border-bottom-color: var(--orange);
@@ -301,7 +315,10 @@ a {
     flex: 1;
 }
 
-.hero-kicker {
+/* FIX: ".hero-content p" (further down) is more specific than ".hero-kicker",
+   so it was overriding the kicker's margin and max-width. Prefixing the
+   selector makes the kicker's own values win. */
+.hero-content .hero-kicker {
     color: var(--orange) !important;
     font-family: 'Poppins', sans-serif;
     font-weight: 700;
@@ -309,7 +326,8 @@ a {
     letter-spacing: 2px;
     text-transform: uppercase;
     display: block;
-    margin-bottom: 1rem; /* Merged this from your stray line */
+    margin-bottom: 1rem;
+    max-width: none;
 }
 
 .hero-content h1 {
@@ -451,7 +469,7 @@ a {
 }
 
 .event-type.webinar { background-color: var(--orange); }
-.event-type.event { background-color: #2E7D32; } 
+.event-type.event { background-color: #2E7D32; }
 
 .event-date { color: var(--text-muted); font-weight: 600; }
 .event-card h3 { font-family: var(--font-heading); font-size: 1.25rem; color: var(--navy); margin-bottom: 0.5rem; }
@@ -579,9 +597,11 @@ a {
     outline: none;
 }
 
+/* FIX: this was repeat(6, 1fr), but the footer only has 3 link columns,
+   so they were bunched into the left half of the footer. */
 .footer-links {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 2rem;
     padding: 3rem 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -626,90 +646,406 @@ a {
 
 /* =========================================
    8. RESPONSIVE DESIGN
+   (the duplicate 1024px block that used to sit above this was merged in)
    ========================================= */
+
+/* Tablet and below.
+   FIX: the navigation now collapses into the hamburger menu at 1024px
+   instead of 768px. The full link row needs roughly 990px, so between
+   769px and about 1040px it ran off the edge of the screen. */
 @media (max-width: 1024px) {
-    .hero-section { flex-direction: column; gap: 2rem; }
-    .hero-content h1 { font-size: 2.5rem; }
-    .article-grid, .event-grid { grid-template-columns: repeat(2, 1fr); }
-    .footer-links { grid-template-columns: repeat(3, 1fr); }
-    .footer-top, .footer-bottom-grid { grid-template-columns: 1fr; gap: 2rem; }
-}
+    .container {
+        padding: 0 1.5rem;
+    }
 
-/* =========================================
-   MOBILE RESPONSIVE FIXES
-   ========================================= */
-@media (max-width: 768px) {
-    /* 1. Header adjustments (Stack logo, search, and buttons) */
-    .header-inner {
+    /* ----- Hamburger navigation ----- */
+    .main-nav {
+        position: relative;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .hamburger {
+        display: flex;
         flex-direction: column;
-        gap: 15px;
-        text-align: center;
-    }
-    .search-container {
-        max-width: 100%;
-        width: 100%;
-    }
-    .header-actions {
         justify-content: center;
-        width: 100%;
+        align-items: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        margin: 0.45rem 1.5rem 0.45rem auto;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        background: #ffffff;
+        cursor: pointer;
     }
 
-    /* 2. Navigation Pill Layout */
+    .hamburger span {
+        width: 20px;
+        height: 2px;
+        background: var(--navy);
+        transition: 0.2s;
+    }
+
+    .hamburger.open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
     .nav-inner {
+        display: none;
         flex-direction: column;
-        padding: 15px 0;
-        gap: 15px;
+        width: 100%;
+        padding: 0.75rem 1.5rem 1rem;
+    }
+
+    .main-nav.open .nav-inner {
+        display: flex;
     }
 
     .nav-left-links {
         display: flex;
-        flex-wrap: wrap; /* Allows links to wrap to the next line */
-        justify-content: center;
-        gap: 10px;
-    }
-
-    .nav-inner a, .nav-inner .dropdown-toggle {
-        padding: 8px 14px;
-        background-color: #f4f4f4; /* Light grey pill background */
-        border-radius: 20px;
-        border-bottom: none !important;
-        font-size: 14px;
-    }
-
-    .nav-inner a:hover, .nav-inner a.active, .nav-inner .dropdown-toggle:hover {
-        background-color: var(--orange);
-        color: white;
-    }
-
-    /* 3. Fix Dropdowns for Mobile */
-    .nav-dropdown {
-        width: 100%;
-        display: flex;
         flex-direction: column;
-        align-items: center;
+        width: 100%;
+        gap: 0.25rem;
+    }
+
+    .nav-inner a,
+    .nav-inner .dropdown-toggle {
+        justify-content: space-between;
+        width: 100%;
+        min-height: 44px;
+        padding: 0.75rem 0.9rem;
+        border: 0;
+        border-radius: 6px;
+        background: #f7f7f9;
+        margin: 0;
+    }
+
+    .nav-inner a:hover,
+    .nav-inner a.active,
+    .nav-inner .dropdown-toggle:hover {
+        background: var(--orange);
+        color: #ffffff;
+    }
+
+    /* FIX: .nav-dropdown is a row flex container on desktop, so when a
+       dropdown opened on mobile the sub-menu appeared squeezed beside its
+       toggle. Stack them vertically instead. */
+    .nav-dropdown,
+    .nav-more-dropdown {
+        flex-direction: column;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border: 0;
     }
 
     .dropdown-menu {
-        position: static; /* Makes the menu push content down instead of overlapping */
+        position: static;
         width: 100%;
-        max-width: 300px;
-        margin-top: 10px;
+        max-width: none;
+        margin-top: 0.35rem;
+        border: 0;
         box-shadow: none;
-        border: 1px solid var(--border-color);
+    }
+
+    /* FIX: turn off the desktop hover rule here. On touch screens a tap leaves
+       the element "hovered", so the menu stayed open and a second tap on the
+       toggle couldn't close it. The menu is now controlled only by .open. */
+    .nav-dropdown:hover .dropdown-menu {
+        display: none;
+    }
+
+    /* Show dropdown when parent has .open class */
+    .nav-dropdown.open .dropdown-menu {
+        display: flex;
+    }
+
+    /* FIX: sub-menu links showed orange text on an orange background when
+       hovered or tapped. Keep the light background for them. */
+    .nav-inner .dropdown-menu a:hover {
+        background: var(--bg-light);
     }
 
     .nav-more-dropdown {
         margin-left: 0;
-        margin-top: 10px;
+        margin-top: 0.5rem;
+        padding-top: 0.75rem;
         border-top: 1px solid var(--border-color);
-        padding-top: 15px;
+        width: 100%;
     }
 
-    /* 4. General Text Adjustments */
-    .hero-content h1 { font-size: 2.2rem; }
-    .article-header h1 { font-size: 2rem; }
-    .article-grid, .event-grid { grid-template-columns: 1fr; }
-    .footer-links { grid-template-columns: 1fr; }
-    .footer-copyright { flex-direction: column; gap: 10px; text-align: center; }
-    .legal-links a { margin: 0 5px; }
+    /* ----- Hero ----- */
+    .hero-section {
+        flex-direction: column;
+        gap: 2.5rem;
+        padding: 3rem 0;
+    }
+
+    .hero-content h1 {
+        font-size: 2.4rem;
+    }
+
+    /* ----- Cards & grids ----- */
+    .article-grid,
+    .event-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    /* ----- Footer ----- */
+    .footer-links {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .footer-top,
+    .footer-bottom-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 1rem;
+    }
+
+    /* Top utility bar */
+    .top-bar {
+        padding: 0.55rem 0;
+    }
+
+    .top-bar-inner {
+        justify-content: center;
+    }
+
+    .top-bar .date {
+        text-align: center;
+    }
+
+    .utility-links {
+        display: none;
+    }
+
+    /* Compact header */
+    .main-header {
+        padding: 0.75rem 0;
+    }
+
+    .header-inner {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.75rem;
+    }
+
+    .logo {
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+    .logo img,
+    .header-logo {
+        height: 48px;
+    }
+
+    .logo-text {
+        font-size: 20px;
+        line-height: 1.05;
+    }
+
+    .header-actions {
+        width: auto;
+        gap: 0.5rem;
+    }
+
+    .header-actions .sign-in {
+        display: none;
+    }
+
+    .header-actions .btn {
+        padding: 0.55rem 0.85rem;
+        white-space: nowrap;
+    }
+
+    .search-container {
+        grid-column: 1 / -1;
+        max-width: none;
+        width: 100%;
+        order: initial;
+    }
+
+    /* Navigation: tighter side spacing on phones */
+    .hamburger {
+        margin-right: 1rem;
+    }
+
+    .nav-inner {
+        padding: 0.75rem 1rem 1rem;
+    }
+
+    /* ----- Hero ----- */
+    .hero-section {
+        padding: 2.5rem 0;
+        gap: 2rem;
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+        line-height: 1.25;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+        max-width: 100%;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* ----- Cards & grids ----- */
+    .latest-articles,
+    .upcoming-events,
+    .about-section {
+        padding: 2.5rem 0;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .section-header h2,
+    .about-content h2 {
+        font-size: 1.6rem;
+    }
+
+    .article-grid,
+    .event-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .card-img img {
+        height: 180px;
+    }
+
+    /* ----- Article page ----- */
+    .article-layout {
+        padding: 2rem 0 3rem;
+    }
+
+    .article-header h1 {
+        font-size: 1.75rem;
+    }
+
+    .article-body h2 {
+        font-size: 1.4rem;
+    }
+
+    .article-body p,
+    .article-body li {
+        font-size: 1rem;
+    }
+
+    /* ----- Footer ----- */
+    .site-footer {
+        padding: 3rem 0 1.5rem;
+        margin-top: 3rem;
+    }
+
+    .footer-top {
+        gap: 2rem;
+        padding-bottom: 2rem;
+    }
+
+    .footer-newsletter {
+        padding: 1.5rem;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+    }
+
+    .newsletter-form input,
+    .newsletter-form .btn {
+        width: 100%;
+    }
+
+    .footer-links {
+        grid-template-columns: 1fr 1fr;   /* 2 columns instead of 1 */
+        gap: 1.5rem 1rem;
+        padding: 2rem 0;
+    }
+
+    .footer-bottom-grid {
+        gap: 2rem;
+        padding: 2rem 0;
+    }
+
+    .contact-buttons {
+        flex-direction: column;
+    }
+
+    .contact-buttons .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .footer-copyright {
+        flex-direction: column;
+        gap: 0.75rem;
+        text-align: center;
+        padding-top: 1.5rem;
+    }
+
+    .legal-links a {
+        margin: 0 0.6rem;
+    }
+}
+
+/* Extra small phones */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 1rem;
+    }
+
+    .logo img,
+    .header-logo {
+        height: 48px;
+    }
+
+    .logo-text {
+        font-size: 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 1.75rem;
+    }
+
+    .footer-links {
+        grid-template-columns: 1fr;     /* single column on very small screens */
+    }
+
+    .nav-inner a,
+    .nav-inner .dropdown-toggle {
+        font-size: 0.8125rem;
+        padding: 0.5rem 0.9rem;
+    }
 }

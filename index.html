@@ -1,15 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Forensic Connect - Home</title>
+    <meta name="description" content="Forensic Connect links forensic science students, researchers and practitioners in Kenya and beyond. Read guides, join webinars and find opportunities.">
 <meta name="google-site-verification" content="SfNWCZGjjFe95ADkiJbDEF7m5UCSdYvgcgHg1Ryff5g" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- FIX: added Poppins 800, which the logo text uses (it was silently falling back to 700) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="styles.css">
 
@@ -71,7 +72,14 @@
 
 
     <!-- Navigation Bar -->
-    <nav class="main-nav">
+    <nav class="main-nav" id="main-navigation">
+        <button class="hamburger" type="button" aria-label="Open menu"
+                aria-controls="main-navigation" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
         <div class="container nav-inner">
 
             <div class="nav-left-links">
@@ -82,16 +90,7 @@
                 <div class="nav-dropdown">
                     <a href="forensicbranches.html" class="dropdown-toggle">Forensic Branches &#9662;</a>
 
-                    <div class="dropdown-menu">
-                        <a href="digital-forensics.html">Digital Forensics</a>
-                        <a href="environmental-forensics.html">Environmental Forensics</a>
-                        <a href="data-science.html">Data Science</a>
-                        <a href="forensic-toxicology.html">Forensic Toxicology</a>
-                        <a href="forensic-chemistry.html">Forensic Chemistry</a>
-                        <a href="lab-techniques.html">Lab Techniques & Instrumentation</a>
-                        <a href="forensic-engineering.html">Forensic Engineering</a>
-                    </div>
-                </div>
+                     </div>
 
                 <a href="interviews.html">Interviews</a>
                 <a href="webinars.html">Webinars</a>

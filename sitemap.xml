@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+    <!-- Main pages -->
+    <url><loc>https://forensicconnect.podu.dev/</loc></url>
+    <url><loc>https://forensicconnect.podu.dev/about.html</loc></url>
+    <url><loc>https://forensicconnect.podu.dev/article.html</loc></url>
+    <url><loc>https://forensicconnect.podu.dev/interviews.html</loc></url>
+    <url><loc>https://forensicconnect.podu.dev/webinars.html</loc></url>
+    <url><loc>https://forensicconnect.podu.dev/resources.html</loc></url>
+
+    <!-- Forensic branches -->
+    <url><loc>https://forensicconnect.podu.dev/forensicbranches.html</loc></url>
+   
+
+    <!-- More menu -->
+    <url><loc>https://forensicconnect.podu.dev/blogs.html</loc></url>
+    <url><loc>https://forensicconnect.podu.dev/book-club.html</loc></url>
+    <url><loc>https://forensicconnect.podu.dev/terminologies.html</loc></url>
+    <url><loc>https://forensicconnect.podu.dev/watch-list.html</loc></url>
+    <url><loc>https://forensicconnect.podu.dev/research.html</loc></url>
+    <url><loc>https://forensicconnect.podu.dev/learning-hub.html</loc></url>
+
+</urlset>
