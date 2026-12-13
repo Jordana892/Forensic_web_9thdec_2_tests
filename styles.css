@@ -1214,3 +1214,53 @@ footer > div {
         gap: 10px; 
     }
 }
+
+
+/* =========================================
+   MOBILE FIXES (Phones & Small Tablets)
+   ========================================= */
+@media (max-width: 768px) {
+    
+    /* 1. Fix the Header Collision */
+    .header-inner {
+        flex-wrap: wrap;        /* Allows items to drop to a new line if they don't fit */
+        justify-content: center; /* Centers the logo and button */
+        gap: 15px;
+    }
+    
+    .logo {
+        flex-shrink: 1;        /* Allows the logo to shrink slightly on phones */
+    }
+
+    .logo-text {
+        font-size: 1.25rem;    /* Makes the brand name smaller on mobile so it fits */
+        white-space: normal;   /* Allows it to wrap if it's still too long */
+    }
+
+    .header-actions {
+        flex-shrink: 1;
+        width: 100%;           /* Pushes the subscribe button to a new line */
+        justify-content: center;
+    }
+
+    /* Optional: Hide the subscribe button on mobile to save space */
+    /* Uncomment the lines below if you want it completely gone */
+    /* .header-actions { display: none; } */
+
+    /* 2. Fix the Giant Hero Text */
+    .hero-content h1 {
+        font-size: clamp(2.2rem, 8vw, 3.5rem) !important; /* Scales perfectly on phones */
+        line-height: 1.1;
+        margin-bottom: 1rem;
+    }
+
+    .hero-content p {
+        font-size: 1rem; /* Normal readable size */
+    }
+    
+    /* 3. Fix the padding on the edges */
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+}
