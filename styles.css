@@ -1,3 +1,10 @@
+/* Prevent images from ever overflowing their containers */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+
 /* =========================================
    1. ROOT VARIABLES & BASE STYLES
    ========================================= */
@@ -90,30 +97,33 @@ a {
 .logo {
     display: flex;
     align-items: center;
-    gap: 15px; /* Space between the logo image and text */
+    gap: 12px;
     text-decoration: none;
+    flex-shrink: 0;          /* prevents the search bar/buttons squeezing it */
 }
 
 /* Make the logo image much bigger to match the text */
-.logo img, .header-logo {
-    height: 75px; /* Increase this to 80px or 85px if you want it even bigger */
+.header-logo {
+    height: clamp(38px, 8vw, 75px);   /* 38px on phones → 75px on desktop */
     width: auto;
     object-fit: contain;
+    flex-shrink: 0;
 }
 
 .logo-text {
     font-family: 'Poppins', sans-serif;
     font-weight: 800;
-    color: #0096FF; /* Bright Blue from Image 1 */
-    font-size: 42px; /* <--- CHANGE THIS */
-    line-height: 1.1; 
+    color: #0096FF;
+    font-size: clamp(1.15rem, 4.5vw, 42px);  /* ~18px floor → 42px ceiling */
+    line-height: 1.1;
     letter-spacing: 0.5px;
+    white-space: nowrap;     /* "FORENSIC CONNECT" stays on one line */
 }
 
 .footer-logo {
-    height: 90px;
+    height: clamp(60px, 12vw, 90px);
     width: auto;
-    filter: brightness(0) invert(1); /* Makes logo white */
+    filter: brightness(0) invert(1);
     margin-bottom: 20px;
 }
 
@@ -1175,5 +1185,32 @@ footer > div {
     
     .footer-legal-links {
         justify-content: center;
+    }
+}
+
+
+/* =========================================
+   9. MOBILE OPTIMIZATIONS
+   ========================================= */
+@media (max-width: 768px) {
+    /* 1. Hide the search bar on mobile (or move it below the header) */
+    .search-container {
+        display: none; 
+    }
+
+    /* 2. Hide "Sign in" to save space */
+    .sign-in {
+        display: none; 
+    }
+
+    /* 3. Make the Subscribe button a bit smaller */
+    .btn-orange {
+        font-size: 0.85rem; 
+        padding: 8px 12px;
+    }
+    
+    /* 4. Optional: Adjust the gap */
+    .header-inner {
+        gap: 10px; 
     }
 }
