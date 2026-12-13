@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self';">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore 220+ forensic science disciplines, specialisations and career pathways across the forensic sciences.">
+    <title>Explore 220+ Forensic Fields | Forensic Connect</title>
+    
+    <!-- Embedded CSS for immediate styling -->
+    <style>
+        /* Updated to match the dark blue background from your image */
+        body.dark-mode {
+            background-color: #12132b; /* Deep navy blue */
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .career-directory-page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .directory-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .directory-eyebrow {
+            display: block;
+            font-size: 0.8rem;
+            color: #a3a3c2; /* Muted lavender/gray */
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .directory-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .directory-header p {
+            color: #a3a3c2;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        /* Search Bar */
+        .career-search-wrapper {
+            margin-bottom: 20px;
+        }
+
+        .career-search {
+            width: 100%;
+            max-width: 600px;
+            padding: 15px 25px;
+            border-radius: 30px;
+            border: 1px solid #2c2d54;
+            background-color: #1c1d3b; /* Lighter blue for the input */
+            color: #ffffff;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .career-search:focus {
+            border-color: #ffffff;
+        }
+
+        .career-search::placeholder {
+            color: #6a6a8a;
+        }
+
+        /* Filter Tags */
+        .filter-tags {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .filter-tags button {
+            background: transparent;
+            border: 1px solid #2c2d54;
+            color: #a3a3c2;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .filter-tags button:hover,
+        .filter-tags button.active {
+            background: #ffffff;
+            color: #12132b; /* Dark text on white button */
+            border-color: #ffffff;
+        }
+
+        .career-count {
+            color: #a3a3c2;
+            font-size: 0.9rem;
+            margin-bottom: 40px;
+        }
+
+        /* Sections & Grid */
+        .career-section {
+            margin-bottom: 60px;
+            scroll-margin-top: 100px;
+        }
+
+        .career-section h2 {
+            font-size: 1.5rem;
+            border-bottom: 1px solid #2c2d54;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            color: #ffffff;
+        }
+
+        .career-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        /* Career Cards */
+        .career-card {
+            background: #1c1d3b; /* Slightly lighter blue for contrast */
+            padding: 18px 20px;
+            border-radius: 8px;
+            border: 1px solid #2c2d54;
+            transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+            cursor: pointer;
+            font-weight: 500;
+            color: #e0e0e0; /* Light gray text */
+            font-size: 0.95rem;
+        }
+
+        .career-card:hover {
+    transform: translateY(-4px); /* Slightly higher lift */
+    border-color: #ffffff; /* Crisp white border */
+    background-color: #2a2c59; /* Noticeably lighter blue */
+    color: #ffffff;
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.1); /* Soft white glow */
+}
+
+        .career-empty {
+            text-align: center;
+            padding: 50px 0;
+            color: #a3a3c2;
+        }
+    </style>
+</head>
+
+<body class="dark-mode">
+
+<div class="career-directory-page">
+
+    <header class="directory-header">
+        <span class="directory-eyebrow">FORENSIC CONNECT · CAREER DIRECTORY</span>
+        <h1>Explore Forensic Fields</h1>
+        <p>Discover 220+ disciplines, specialisations and career pathways across the forensic sciences.</p>
+
+        <div class="career-search-wrapper">
+            <input
+                type="search"
+                placeholder="Search fields (e.g. DNA, Cybercrime, Toxicology...)"
+                class="career-search"
+                id="careerSearch"
+                aria-label="Search forensic fields">
+        </div>
+
+        <div class="filter-tags" id="filterTags">
+            <button class="active" data-filter="all">All Fields</button>
+            <button data-filter="laboratory">Laboratory</button>
+            <button data-filter="field">Field Investigation</button>
+            <button data-filter="digital">Digital & Cyber</button>
+            <button data-filter="medical">Medical</button>
+            <button data-filter="engineering">Engineering</button>
+            <button data-filter="environmental">Environmental</button>
+            <button data-filter="financial">Financial & Legal</button>
+        </div>
+
+        <p class="career-count" id="careerCount">218 forensic fields</p>
+    </header>
+
+
+    <!-- 01. BIOLOGICAL AND DNA FORENSICS -->
+    <section class="career-section" id="biological">
+        <h2>01. Biological & DNA Forensics</h2>
+        <div class="career-grid">
+            <div class="career-card" data-category="laboratory">DNA Analyst</div>
+            <div class="career-card" data-category="laboratory">Forensic Biologist</div>
+            <div class="career-card" data-category="laboratory">Forensic Serologist</div>
+            <div class="career-card" data-category="laboratory">Forensic Geneticist</div>
+            <div class="career-card" data-category="laboratory">Forensic Molecular Biologist</div>
+            <div class="career-card" data-category="laboratory">Forensic Microbiologist</div>
+            <div class="career-card" data-category="laboratory">Forensic Bacteriologist</div>
+            <div class="career-card" data-category="laboratory">Forensic Virologist</div>
+            <div class="career-card" data-category="laboratory">Forensic Proteomics Specialist</div>
+            <div class="career-card" data-category="laboratory">Wildlife Forensic Biologist</div>
+        </div>
+    </section>
+
+    <!-- 02. ANTHROPOLOGY AND HUMAN IDENTIFICATION -->
+    <section class="career-section" id="anthropology">
+        <h2>02. Forensic Anthropology & Human Identification</h2>
+        <div class="career-grid">
+            <div class="career-card" data-category="laboratory">Forensic Anthropologist</div>
+            <div class="career-card" data-category="laboratory">Forensic Osteologist</div>
+            <div class="career-card" data-category="laboratory">Forensic Odontologist</div>
+            <div class="career-card" data-category="laboratory">Forensic Dental Anthropologist</div>
+            <div class="career-card" data-category="laboratory">Forensic Facial Reconstruction Specialist</div>
+            <div class="career-card" data-category="laboratory">Forensic Morphologist</div>
+            <div class="career-card" data-category="laboratory">Forensic Podiatrist</div>
+            <div class="career-card" data-category="laboratory">Forensic Gait Analyst</div>
+            <div class="career-card" data-category="laboratory">Forensic Age Estimation Specialist</div>
+            <div class="career-card" data-category="laboratory">Forensic Taphonomist</div>
+        </div>
+    </section>
+
+    <!-- 03. ENTOMOLOGY AND ECOLOGICAL FORENSICS -->
+    <section class="career-section" id="entomology">
+        <h2>03. Forensic Entomology & Ecological Forensics</h2>
+        <div class="career-grid">
+            <div class="career-card" data-category="laboratory">Forensic Entomologist</div>
+            <div class="career-card" data-category="laboratory">Forensic Botanist</div>
+            <div class="career-card" data-category="laboratory">Forensic Palynologist</div>
+            <div class="career-card" data-category="laboratory">Forensic Ecologist</div>
+            <div class="career-card" data-category="laboratory">Forensic Zoologist</div>
+            <div class="career-card" data-category="laboratory">Wildlife Forensic Scientist</div>
+            <div class="career-card" data-category="laboratory">Forensic Ornithologist</div>
+            <div class="career-card" data-category="laboratory">Forensic Herpetologist</div>
+            <div class="career-card" data-category="laboratory">Forensic Marine Biologist</div>
+            <div class="career-card" data-category="laboratory">Forensic Mycologist</div>
+        </div>
+    </section>
+
+    <!-- 04. CHEMISTRY AND TOXICOLOGY -->
+    <section class="career-section" id="chemical">
+        <h2>04. Forensic Chemistry & Toxicology</h2>
+        <div class="career-grid">
+            <div class="career-card" data-category="laboratory">Forensic Chemist</div>
+            <div class="career-card" data-category="laboratory">Forensic Toxicologist</div>
+            <div class="career-card" data-category="laboratory">Analytical Forensic Chemist</div>
+            <div class="career-card" data-category="laboratory">Controlled Substances Analyst</div>
+            <div class="career-card" data-category="laboratory">Forensic Pharmacologist</div>
+            <div class="career-card" data-category="laboratory">Forensic Alcohol Analyst</div>
+            <div class="career-card" data-category="laboratory">Forensic Drug Analyst</div>
+            <div class="career-card" data-category="laboratory">Forensic Poisons Specialist</div>
+            <div class="career-card" data-category="laboratory">Forensic Metabolomics Specialist</div>
+            <div class="career-card" data-category="laboratory">Forensic Biochemical Analyst</div>
+        </div>
+    </section>
+
+    <!-- 05. TRACE EVIDENCE -->
+    <section class="career-section" id="trace">
+        <h2>05. Trace Evidence & Materials Analysis</h2>
+        <div class="career-grid">
+            <div class="career-card" data-category="laboratory">Trace Evidence Examiner</div>
+            <div class="career-card" data-category="laboratory">Forensic Fiber Analyst</div>
+            <div class="career-card" data-category="laboratory">Forensic Hair Analyst</div>
+            <div class="career-card" data-category="laboratory">Forensic Glass Analyst</div>
+            <div class="career-card" data-category="laboratory">Forensic Paint Analyst</div>
+            <div class="career-card" data-category="laboratory">Forensic Soil Analyst</div>
+            <div class="career-card" data-category="laboratory">Forensic Polymer Analyst</div>
+            <div class="career-card" data-category="laboratory">Forensic Materials Scientist</div>
+            <div class="career-card" data-category="laboratory">Forensic Textile Analyst</div>
+            <div class="career-card" data-category="laboratory">Forensic Particle Analyst</div>
+        </div>
+    </section>
+
+    <!-- 06. FIREARMS AND TOOLMARKS -->
+    <section class="career-section" id="firearms">
+        <h2>06. Firearms & Toolmarks Forensics</h2>
+        <div class="career-grid">
+            <div class="career-card" data-category="laboratory">Firearms Examiner</div>
+            <div class="career-card" data-category="laboratory">Firearms Identification Specialist</div>
+            <div class="career-card" data-category="laboratory">Bullet & Cartridge Case Examiner</div>
+            <div class="career-card" data-category="laboratory">Toolmark Examiner</div>
+            <div class="career-card" data-category="laboratory">Gunshot Residue Analyst</div>
+            <div class="career-card" data-category="laboratory">Serial Number Restoration Specialist</div>
+            <div class="career-card" data-category="field">Shooting Reconstruction Specialist</div>
+            <div class="career-card" data-category="laboratory">Firearm Functionality Examiner</div>
+        </div>
+    </section>
+
+    <!-- 07. DIGITAL FORENSICS -->
+    <section class="career-section" id="digital">
+        <h2>07. Digital & Computer Forensics</h2>
+        <div class="career-grid">
+            <div class="career-card" data-category="digital">Computer Forensics Examiner</div>
+            <div class="career-card" data-category="digital">Mobile Device Forensics Analyst</div>
+            <div class="career-card" data-category="digital">Digital Evidence Technician</div>
+            <div class="career-card" data-category="digital">Digital Data Recovery Specialist</div>
+            <div class="career-card" data-category="digital">Cloud Forensics Specialist</div>
+            <div class="career-card" data-category="digital">IoT Forensics Specialist</div>
+            <div class="career-card" data-category="digital">Memory Forensics Analyst</div>
+            <div class="career-card" data-category="digital">Database Forensics Analyst</div>
+            <div class="career-card" data-category="digital">Operating System Forensics Analyst</div>
+            <div class="career-card" data-category="digital">Digital Forensic Examiner</div>
+        </div>
+    </section>
+
+    <!-- 08. CYBER AND NETWORK FORENSICS -->
+    <section class="career-section" id="cyber">
+        <h2>08. Cybercrime, Network & Emerging Technology Forensics</h2>
+        <div class="career-grid">
+            <div class="career-card" data-category="digital">Cybercrime Investigator</div>
+            <div class="career-card" data-category="digital">Network Forensics Analyst</div>
+            <div class="career-card" data-category="digital">Malware Analyst</div>
+            <div class="career-card" data-category="digital">Blockchain Forensics Analyst</div>
+            <div class="career-card" data-category="digital">Cryptocurrency Investigator</div>
+            <div class="career-card" data-category="digital">Dark Web Investigator</div>
+            <div class="career-card" data-category="digital">Email Forensics Specialist</div>
+            <div class="career-card" data-category="digital">Social Media Forensics Analyst</div>
+            <div class="career-card" data-category="digital">Artificial Intelligence Forensics Specialist</div>
+            <div class="career-card" data-category="digital">Digital Fraud Investigator</div>
+        </div>
+    </section>
+
+    <!-- 09. CRIME SCENE -->
+    <section class="career-section" id="crime-scene">
+        <h2>09. Crime Scene Investigation & Evidence Recovery</h2>
+        <div class="career-grid">
+            <div class="career-card" data-category="field">Crime Scene Investigator</div>
+            <div class="career-card" data-category="field">Crime Scene Manager</div>
+            <div class="career-card" data-category="field">Evidence Collection Technician</div>
+            <div class="career-card" data-category="field">Fingerprint Examiner</div>
+            <div class="career-card" data-category="field">Latent Print Examiner</div>
+            <div class="career-card" data-category="field">Bloodstain Pattern Analyst</div>
+            <div class="career-card" data-category="field">Forensic Reconstructionist</div>
+            <div class="career-card" data-category="field">Forensic Archaeologist</div>
+            <div class="career-card" data-category="field">Forensic Surveyor</div>
+            <div class="career-card" data-category="field">Forensic Evidence Manager</div>
+        </div>
+    </section>
+
+    <!-- 10. FORENSIC IMAGING -->
+    <section class="career-section" id="imaging">
+        <h2>10. Forensic Photography, Imaging & Audio</h2>
+        <div class="career-grid">
+            <div class="career-card" data-category="field">Forensic Photographer</div>
+            <div class="career-card" data-category="field">Forensic Videographer</div>
+            <div class="career-card" data-category="field">Forensic Image Analyst</div>
+            <div class="career-card" data-category="field">Forensic Video Analyst</div>
+            <div class="career-card" data-category="field">Forensic Audio Analyst</div>
+            <div class="career-card" data-category="field">Voice Comparison Specialist</div>
+            <div class="career-card" data-category="field">Forensic Photogrammetry Specialist</div>
+            <div class="career-card" data-category="field">Forensic 3D Imaging Specialist</div>
+            <div class="career-card" data-category="field">Forensic Drone Operator</div>
+            <div class="career-card" data-category="field">Forensic Image Authentication Specialist</div>
+        </div>
+    </section>
+
+    <!-- 11. MEDICAL FORENSICS -->
+    <section class="career-section" id="medical">
+        <h2>11. Medical & Pathological Forensics</h2>
+        <div class="career-grid">
+            <div class="career-card" data-category="medical">Forensic Pathologist</div>
+            <div class="career-card" data-category="medical">Forensic Neuropathologist</div>
+            <div class="career-card" data-category="medical">Forensic Radiologist</div>
+            <div class="career-card" data-category="medical">Forensic Histopathologist</div>
+            <div class="career-card" data-category="medical">Forensic Anatomical Pathologist</div>
+            <div class="career-card" data-category="medical">Medicolegal Death Investigator</div>
+            <div class="career-card" data-category="medical">Forensic Medical Examiner</div>
+            <div class="career-card" data-category="medical">Forensic Ophthalmologist</div>
+            <div class="career-card" data-category="medical">Forensic Clinical Specialist</div>
+            <div class="career-card" data-category="medical">Forensic Physician</div>
+        </div>
+    </section>
+
+    <!-- 12. PSYCHOLOGICAL FORENSICS -->
+    <section class="career-section" id="psychological">
+        <h2>12. Forensic Psychology & Psychiatry</h2>
+        <div class="career-grid">
+            <div class="career-card" data-category="medical">Forensic Psychologist</div>
+            <div class="career-card" data-category="medical">Forensic Psychiatrist</div>
+            <div class="career-card" data-category="medical">Forensic Neuropsychologist</div>
+            <div class="career-card" data-category="medical">Criminal Behaviour Analyst</div>
+            <div class="career-card" data-category="medical">Investigative Psychologist</div>
+            <div class="career-card" data-category="medical">Forensic Behavioural Scientist</div>
+            <div class="career-card" data-category="medical">Forensic Social Worker</div>
+            <div class="career-card" data-category="medical">Correctional Psychologist</div>
+            <div class="career-card" data-category="medical">Forensic Rehabilitation Specialist</div>
+            <div class="career-card" data-category="medical">Victimology Specialist</div>
+        </div>
+    </section>
+
+    <!-- 13. FORENSIC NURSING -->
+    <section class="career-section" id="nursing">
+        <h2>13. Forensic Nursing & Clinical Practice</h2>
+        <div class="career-grid">
+            <div class="career-card" data-category="medical">Forensic Nurse Examiner</div>
+            <div class="career-card" data-category="medical">Sexual Assault Nurse Examiner (SANE)</div>
+            <div class="career-card" data-category="medical">Forensic Pediatric Nurse</div>
+            <div class="career-card" data-category="medical">Correctional Forensic Nurse</div>
+            <div class="career-card" data-category="medical">Forensic Psychiatric Nurse</div>
+            <div class="career-card" data-category="medical">Forensic Nursing Specialist</div>
+            <div class="career-card" data-category="medical">Forensic Clinical Researcher</div>
+            <div class="career-card" data-category="medical">Forensic Injury Documentation Specialist</div>
+            <div class="career-card" data-category="medical">Forensic Sexual Violence Examiner</div>
+            <div class="career-card" data-category="medical">Forensic Healthcare Practitioner</div>
+        </div>
+    </section>
+
+    <!-- 14. ENGINEERING -->
+    <section class="career-section" id="engineering">
+        <h2>14. Forensic Engineering & Structural Failure Analysis</h2>
+        <div class="career-grid">
+            <div class="career-card" data-category="engineering">Forensic Engineer</div>
+            <div class="career-card" data-category="engineering">Structural Failure Analyst</div>
+            <div class="career-card" data-category="engineering">Mechanical Failure Analyst</div>
+            <div class="career-card" data-category="engineering">Electrical Forensic Engineer</div>
+            <div class="career-card" data-category="engineering">Electronic Forensics Specialist</div>
+            <div class="career-card" data-category="engineering">Materials Failure Analyst</div>
+            <div class="career-card" data-category="engineering">Metallurgical Failure Analyst</div>
+            <div class="career-card" data-category="engineering">Corrosion Engineer</div>
+            <div class="career-card" data-category="engineering">Civil Forensic Engineer</div>
+            <div class="career-card" data-category="engineering">Industrial Forensic Engineer</div>
+        </div>
+    </section>
+
+    <!-- 15. TRANSPORTATION FORENSICS -->
+    <section class="career-section" id="transportation">
+        <h2>15. Transportation & Accident Forensics</h2>
+        <div class="career-grid">
+            <div class="career-card" data-category="engineering">Aviation Accident Investigator</div>
+            <div class="career-card" data-category="engineering">Marine Accident Investigator</div>
+            <div class="career-card" data-category="engineering">Railway Accident Investigator</div>
+            <div class="career-card" data-category="engineering">Vehicle Accident Reconstruction Specialist</div>
+            <div class="career-card" data-category="engineering">Transportation Safety Investigator</div>
+            <div class="career-card" data-category="engineering">Forensic Crash Data Analyst</div>
+            <div class="career-card" data-category="engineering">Forensic Naval Architect</div>
+            <div class="career-card" data-category="engineering">Forensic Aerospace Engineer</div>
+            <div class="career-card" data-category="engineering">Forensic Accident Reconstructionist</div>
+            <div class="career-card" data-category="engineering">Forensic Human Factors Specialist</div>
+        </div>
+    </section>
+
+    <!-- 16. FIRE AND EXPLOSION -->
+    <section class="career-section" id="fire">
+        <h2>16. Fire, Explosion & Arson Investigation</h2>
+        <div class="career-grid">
+            <div class="career-card" data-category="field">Fire Investigator</div>
+            <div class="career-card" data-category="field">Arson Investigator</div>
+            <div class="career-card" data-category="laboratory">Fire Debris Analyst</div>
+            <div class="career-card" data-category="field">Explosion Investigator</div>
+            <div class="career-card" data-category="engineering">Blast Effects Analyst</div>
+            <div class="career-card" data-category="laboratory">Explosives Residue Analyst</div>
+            <div class="career-card" data-category="engineering">Fire Protection Engineer</div>
+            <div class="career-card" data-category="engineering">Fire Dynamics Analyst</div>
+            <div class="career-card" data-category="engineering">Industrial Explosion Investigator</div>
+            <div class="career-card" data-category="field">Fire Scene Reconstruction Specialist</div>
+        </div>
+    </section>
+
+    <!-- 17. ENVIRONMENTAL FORENSICS -->
+    <section class="career-section" id="environmental">
+        <h2>17. Environmental & Pollution Forensics</h2>
+        <div class="career-grid">
+            <div class="career-card" data-category="environmental">Environmental Forensic Scientist</div>
+            <div class="career-card" data-category="environmental">Forensic Hydrologist</div>
+            <div class="career-card" data-category="environmental">Forensic Hydrogeologist</div>
+            <div class="career-card" data-category="environmental">Forensic Geochemist</div>
+            <div class="career-card" data-category="environmental">Forensic Geologist</div>
+            <div class="career-card" data-category="environmental">Forensic Soil Scientist</div>
+            <div class="career-card" data-category="environmental">Water Pollution Investigator</div>
+            <div class="career-card" data-category="environmental">Environmental Contamination Analyst</div>
+            <div class="career-card" data-category="environmental">Forensic Oceanographer</div>
+            <div class="career-card" data-category="environmental">Environmental Compliance Investigator</div>
+        </div>
+    </section>
+
+    <!-- 18. DOCUMENTS AND LINGUISTICS -->
+    <section class="career-section" id="documents">
+        <h2>18. Document Examination & Forensic Linguistics</h2>
+        <div class="career-grid">
+            <div class="career-card" data-category="laboratory">Questioned Document Examiner</div>
+            <div class="career-card" data-category="laboratory">Forensic Handwriting Examiner</div>
+            <div class="career-card" data-category="laboratory">Forensic Ink Analyst</div>
+            <div class="career-card" data-category="laboratory">Forensic Paper Analyst</div>
+            <div class="career-card" data-category="laboratory">Forensic Linguist</div>
+            <div class="career-card" data-category="laboratory">Forensic Phonetics Specialist</div>
+            <div class="career-card" data-category="laboratory">Forensic Authorship Analyst</div>
+            <div class="career-card" data-category="laboratory">Forensic Translation Specialist</div>
+            <div class="career-card" data-category="laboratory">Document Authentication Specialist</div>
+            <div class="career-card" data-category="laboratory">Forensic Signature Examiner</div>
+        </div>
+    </section>
+
+    <!-- 19. FINANCIAL FORENSICS -->
+    <section class="career-section" id="financial">
+        <h2>19. Financial, Accounting & Fraud Forensics</h2>
+        <div class="career-grid">
+            <div class="career-card" data-category="financial">Forensic Accountant</div>
+            <div class="career-card" data-category="financial">Fraud Examiner</div>
+            <div class="career-card" data-category="financial">Financial Crime Investigator</div>
+            <div class="career-card" data-category="financial">Insurance Fraud Investigator</div>
+            <div class="career-card" data-category="financial">Forensic Auditor</div>
+            <div class="career-card" data-category="financial">Forensic Economist</div>
+            <div class="career-card" data-category="financial">Anti-Money Laundering Investigator</div>
+            <div class="career-card" data-category="financial">Forensic Banking Analyst</div>
+            <div class="career-card" data-category="financial">Corporate Fraud Investigator</div>
+            <div class="career-card" data-category="financial">Forensic Financial Analyst</div>
+        </div>
+    </section>
+
+    <!-- 20. DISASTER VICTIM IDENTIFICATION -->
+    <section class="career-section" id="disaster">
+        <h2>20. Disaster Victim Identification & Humanitarian Forensics</h2>
+        <div class="career-grid">
+            <div class="career-card" data-category="field">Disaster Victim Identification Specialist</div>
+            <div class="career-card" data-category="field">Humanitarian Forensic Specialist</div>
+            <div class="career-card" data-category="field">Mass Fatality Management Specialist</div>
+            <div class="career-card" data-category="field">Forensic Disaster Archaeologist</div>
+            <div class="career-card" data-category="field">Human Remains Recovery Specialist</div>
+            <div class="career-card" data-category="field">Forensic Identification Coordinator</div>
+            <div class="career-card" data-category="field">Missing Persons Investigator</div>
+            <div class="career-card" data-category="field">Forensic Repatriation Specialist</div>
+            <div class="career-card" data-category="field">Humanitarian Forensic Anthropologist</div>
+            <div class="career-card" data-category="field">Mass Disaster DNA Identification Specialist</div>
+        </div>
+    </section>
+
+    <!-- 21. CRIMINOLOGY AND INVESTIGATION -->
+    <section class="career-section" id="criminology">
+        <h2>21. Criminology, Intelligence & Criminal Investigation</h2>
+        <div class="career-grid">
+            <div class="career-card" data-category="field">Criminologist</div>
+            <div class="career-card" data-category="field">Criminal Investigator</div>
+            <div class="career-card" data-category="field">Crime Analyst</div>
+            <div class="career-card" data-category="field">Criminal Intelligence Analyst</div>
+            <div class="career-card" data-category="field">Investigative Researcher</div>
+            <div class="career-card" data-category="field">Forensic Intelligence Specialist</div>
+            <div class="career-card" data-category="field">Organised Crime Investigator</div>
+            <div class="career-card" data-category="field">Human Trafficking Investigator</div>
+            <div class="career-card" data-category="field">Forensic Interview Specialist</div>
+            <div class="career-card" data-category="field">Criminal Justice Researcher</div>
+        </div>
+    </section>
+
+    <!-- 22. LEGAL, RESEARCH AND LABORATORY MANAGEMENT -->
+    <section class="career-section" id="professional">
+        <h2>22. Forensic Law, Research & Professional Practice</h2>
+        <div class="career-grid">
+            <div class="career-card" data-category="financial">Forensic Expert Witness</div>
+            <div class="career-card" data-category="financial">Forensic Legal Consultant</div>
+            <div class="career-card" data-category="financial">Forensic Science Consultant</div>
+            <div class="career-card" data-category="laboratory">Forensic Laboratory Manager</div>
+            <div class="career-card" data-category="laboratory">Forensic Quality Assurance Specialist</div>
+            <div class="career-card" data-category="laboratory">Forensic Accreditation Specialist</div>
+            <div class="career-card" data-category="laboratory">Forensic Research Scientist</div>
+            <div class="career-card" data-category="laboratory">Forensic Science Educator</div>
+            <div class="career-card" data-category="laboratory">Forensic Method Validation Specialist</div>
+            <div class="career-card" data-category="laboratory">Forensic Laboratory Information Systems Specialist</div>
+        </div>
+    </section>
+
+    <div class="career-empty" id="careerEmpty" hidden>
+        <h3>No matching fields found</h3>
+        <p>Try another search term or select a different category.</p>
+    </div>
+
+</div>
+
+<!-- SEARCH AND FILTER FUNCTIONALITY -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("careerSearch");
+    const filterButtons = document.querySelectorAll("#filterTags button");
+    const sections = document.querySelectorAll(".career-section");
+    const cards = document.querySelectorAll(".career-card");
+    const countDisplay = document.getElementById("careerCount");
+    const emptyMessage = document.getElementById("careerEmpty");
+
+    let activeFilter = "all";
+
+    function filterCareers() {
+
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        sections.forEach(section => {
+
+            const sectionCards = section.querySelectorAll(".career-card");
+            let sectionVisible = 0;
+
+            sectionCards.forEach(card => {
+
+                const name = card.textContent.toLowerCase();
+                const category = card.dataset.category;
+
+                const matchesSearch = name.includes(searchTerm);
+                const matchesFilter =
+                    activeFilter === "all" ||
+                    category === activeFilter;
+
+                const visible = matchesSearch && matchesFilter;
+
+                card.style.display = visible ? "" : "none";
+
+                if (visible) {
+                    visibleCount++;
+                    sectionVisible++;
+                }
+            });
+
+            section.style.display =
+                sectionVisible > 0 ? "" : "none";
+        });
+
+        countDisplay.textContent =
+            visibleCount + " fields found";
+
+        emptyMessage.hidden = visibleCount !== 0;
+    }
+
+    searchInput.addEventListener("input", filterCareers);
+
+    filterButtons.forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            filterButtons.forEach(btn =>
+                btn.classList.remove("active")
+            );
+
+            this.classList.add("active");
+
+            activeFilter = this.dataset.filter;
+
+            filterCareers();
+        });
+
+    });
+
+    countDisplay.textContent =
+        cards.length + " forensic fields";
+
+});
+</script>
+
+</body>
+</html>

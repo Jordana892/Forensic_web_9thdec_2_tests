@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self';">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <style>
+        /* Base page styling to match the dark theme */
+        body {
+            background-color: #120d2b; /* Dark navy background */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 60px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* Centers vertically */
+            box-sizing: border-box;
+        }
+
+        .contact-section {
+            width: 100%;
+            max-width: 700px;
+        }
+
+        .contact-section h2 {
+            color: #ffffff;
+            font-size: 48px; /* Much bigger */
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+
+        .intro-text {
+            color: #8b92a5;
+            font-size: 22px;
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+
+        .label {
+            color: #8b92a5;
+            font-size: 20px;
+            margin: 20px 0 5px 0;
+        }
+
+        .detail {
+            margin: 0 0 10px 0;
+        }
+
+        /* Make the email and phone huge and clickable */
+        .detail a {
+            color: #d4ff7e; /* Light green to stand out */
+            font-size: 32px; /* Very big */
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .detail a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        /* Messaging links styling */
+        .message-links {
+            margin-top: 10px;
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+
+        .message-links a {
+            color: #d4ff7e;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .message-links a:hover {
+            border-bottom: 1px solid #d4ff7e;
+        }
+
+        .message-links span {
+            color: #8b92a5;
+            margin: 0 10px;
+        }
+
+        /* Responsive adjustments for mobile screens */
+        @media (max-width: 600px) {
+            .contact-section h2 { font-size: 36px; }
+            .detail a { font-size: 24px; }
+            .intro-text { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CONTACT SECTION START -->
+    <div class="contact-section">
+        <h2>Get in Touch</h2>
+        
+        <p class="intro-text">Have a question, want to contribute, or just want to say hi? We'd love to hear from you.</p>
+        
+        <p class="label">You can email us at:</p>
+        <p class="detail"><a href="mailto:forensicconnect@outlook.com">forensicconnect@outlook.com</a></p>
+        
+        <!-- Updated the text to include messaging -->
+        <p class="label">Call or message us (WhatsApp/Signal) at:</p>
+        <p class="detail"><a href="tel:+254714637744">+254714637744</a></p>
+        
+       
+    </div>
+    <!-- CONTACT SECTION END -->
+
+</body>
+</html>

@@ -1049,3 +1049,30 @@ a {
         padding: 0.5rem 0.9rem;
     }
 }
+
+/* Styling for the footer column links */
+.footer-col a {
+    display: block;
+    color: #a0a0b0; /* The muted gray from your image */
+    text-decoration: none;
+    margin-bottom: 14px;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+/* Hover effect for all links */
+.footer-col a:hover {
+    color: #ffffff;
+}
+
+/* Specific styling for the "View All" link */
+.footer-col .view-all-link {
+    margin-top: 20px; /* A bit of extra space to separate it */
+    color: #c0c0d0; /* Slightly lighter gray to make it noticeable */
+    font-weight: 500;
+}
+
+.footer-col .view-all-link:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
