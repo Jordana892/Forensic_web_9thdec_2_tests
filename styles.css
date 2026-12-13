@@ -1344,3 +1344,20 @@ footer > div {
         display: none; 
     }
 }
+
+
+/* =========================================
+   PHONE ONLY: MASSIVE LOGO
+   ========================================= */
+@media (max-width: 768px) {
+    .logo-text {
+        font-size: clamp(2.5rem, 11vw, 4.5rem) !important; /* BIG BIG ONLY ON PHONE */
+        line-height: 0.95; 
+        letter-spacing: -1px; 
+        white-space: normal !important;
+    }
+    
+    .header-logo {
+        height: 55px !important; /* Makes the icon match the huge text */
+    }
+}
