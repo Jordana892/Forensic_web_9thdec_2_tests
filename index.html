@@ -71,7 +71,7 @@
     </div>
 
 
-    <!-- Main Header -->
+        <!-- Main Header -->
     <header class="main-header">
         <div class="container header-inner">
 
@@ -85,7 +85,6 @@
                     <circle cx="11" cy="11" r="8"></circle>
                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
-
                 <input type="text" id="search-input" placeholder="Search news, articles, researchers, jobs">
             </div>
 
@@ -94,18 +93,19 @@
                 <a href="#" class="btn btn-orange js-link" data-name="Subscribe">Subscribe free</a>
             </div>
 
+            <!-- FIX 1: MOVED THE HAMBURGER HERE (Next to the logo) -->
+            <button class="hamburger" type="button" aria-label="Open menu" aria-controls="main-navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
         </div>
     </header>
 
-
     <!-- Navigation Bar -->
     <nav class="main-nav" id="main-navigation">
-        <button class="hamburger" type="button" aria-label="Open menu"
-                aria-controls="main-navigation" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+        <!-- REMOVED THE BUTTON FROM INSIDE HERE -->
 
         <div class="container nav-inner">
 
@@ -116,8 +116,19 @@
 
                 <div class="nav-dropdown">
                     <a href="forensicbranches.html" class="dropdown-toggle">Forensic Branches &#9662;</a>
-
-                     </div>
+                    
+                    <!-- FIX 2: ADDED THE MISSING DROPDOWN MENU LINKS -->
+                    <div class="dropdown-menu">
+                        <a href="digital-forensics.html">Digital Forensics</a>
+                        <a href="environmental-forensics.html">Environmental Forensics</a>
+                        <a href="data-science.html">Data Science</a>
+                        <a href="forensic-toxicology.html">Forensic Toxicology</a>
+                        <a href="forensic-chemistry.html">Forensic Chemistry</a>
+                        <a href="lab-techniques.html">Lab Techniques & Instrumentation</a>
+                        <a href="forensic-engineering.html">Forensic Engineering</a>
+                    </div>
+                    
+                </div>
 
                 <a href="interviews.html">Interviews</a>
                 <a href="webinars.html">Webinars</a>
@@ -139,7 +150,7 @@
                     <a href="#" class="js-link" data-name="Forensic Writing">Forensic Writing</a>
                     <a href="book-club.html">Book Club (Forensic Books)</a>
                     <a href="terminologies.html">Forensic Terminologies 101</a>
-                    <a href="watch-list.html">Watch List (YouTube/Tubi)</a>
+                    <a href="#" class="js-link" data-name="Watch List">Watch List</a>
                     <a href="research.html">Research in Forensics</a>
                     <a href="learning-hub.html">External Learning Sites</a>
                 </div>
@@ -148,7 +159,6 @@
 
         </div>
     </nav>
-
 
     <!-- Main Content Area -->
     <main class="container main-content">
