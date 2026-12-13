@@ -1346,18 +1346,26 @@ footer > div {
 }
 
 
+
 /* =========================================
    PHONE ONLY: MASSIVE LOGO
    ========================================= */
 @media (max-width: 768px) {
     .logo-text {
-        font-size: clamp(2.5rem, 11vw, 4.5rem) !important; /* BIG BIG ONLY ON PHONE */
-        line-height: 0.95; 
-        letter-spacing: -1px; 
+        /* INCREASED from 11vw to 14vw */
+        font-size: clamp(3.2rem, 14vw, 5.5rem) !important; 
+        line-height: 0.85 !important; /* Tightened so the lines don't spread apart */
+        letter-spacing: -1.5px !important; 
         white-space: normal !important;
+        color: #0096FF;
     }
     
     .header-logo {
-        height: 55px !important; /* Makes the icon match the huge text */
+        height: 60px !important; /* Slightly bigger icon to match */
+    }
+
+    .logo {
+        gap: 8px !important; /* Reduced gap between icon and text to give text more room */
+        max-width: 85% !important; /* Allows text to stretch further towards the hamburger */
     }
 }
