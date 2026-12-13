@@ -105,8 +105,8 @@ a {
     font-family: 'Poppins', sans-serif;
     font-weight: 800;
     color: #0096FF; /* Bright Blue from Image 1 */
-    font-size: 32px;
-    line-height: 1.1; /* Fixes the squished look from Image 2 */
+    font-size: 42px; /* <--- CHANGE THIS */
+    line-height: 1.1; 
     letter-spacing: 0.5px;
 }
 
@@ -322,7 +322,7 @@ a {
     color: var(--orange) !important;
     font-family: 'Poppins', sans-serif;
     font-weight: 700;
-    font-size: 1rem !important;
+    font-size: 1.4rem !important; /* <--- CHANGE THIS */
     letter-spacing: 2px;
     text-transform: uppercase;
     display: block;
@@ -1076,3 +1076,7 @@ a {
     color: #ffffff;
     text-decoration: underline;
 }
+
+
+
+
