@@ -1080,3 +1080,100 @@ a {
 
 
 
+
+/*After adding terms of use, need to style the ways those legal links looks like*/
+footer {
+    border-top: 1px solid #2a284a; /* Matches your subtle divider line */
+    padding: 30px 20px;
+    font-size: 0.85rem;
+    color: #8b8b9f; /* Muted color from your screenshot */
+    background-color: #12102a; /* Matches your dark background */
+}
+
+.footer-container {
+    /* This is the magic part: it constrains the width so items sit closer together */
+    max-width: 1200px; 
+    margin: 0 auto; /* Centers the whole block on the screen */
+    
+    display: flex;
+    justify-content: space-between; /* Puts copyright on left, links on right */
+    align-items: center;
+    flex-wrap: wrap; /* Allows stacking on mobile */
+    gap: 20px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 25px; /* Spacing between the links */
+    flex-wrap: wrap; /* Prevents awkward wrapping */
+}
+
+.footer-links a {
+    color: #8b8b9f;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #c4f05a; /* Your lime green accent color on hover */
+}
+
+
+
+/* The dark background and padding for the whole footer */
+footer {
+    background-color: #12102a;
+    padding-top: 40px;
+}
+
+/* This keeps all your footer content (columns, FAQ, copyright) in a centered box */
+footer > div {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* The new bottom bar container */
+.footer-bottom-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 30px 0;
+    margin-top: 40px; /* Space between FAQ section and copyright */
+    border-top: 1px solid #2a284a; /* The subtle divider line */
+    font-size: 0.85rem;
+    color: #8b8b9f;
+}
+
+/* The legal links container */
+.footer-legal-links {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+/* The links themselves */
+.footer-legal-links a {
+    color: #8b8b9f;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-legal-links a:hover {
+    color: #c4f05a; /* Lime green hover effect */
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .footer-bottom-bar {
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+    }
+    
+    .footer-legal-links {
+        justify-content: center;
+    }
+}

@@ -112,7 +112,7 @@
         /* --- Grid Layout --- */
         .resources-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
             gap: 2rem;
             padding: 2rem 2rem 6rem;
             max-width: 1280px;
@@ -229,6 +229,242 @@
             border-bottom-color: var(--brand-blue);
             transform: translateY(-2px);
         }
+
+        /* ==========================================================
+           MOBILE & RESPONSIVE FIXES (does not affect desktop)
+           ========================================================== */
+
+        /* Global safety: prevent sideways scrolling on small screens */
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        img, svg { max-width: 100%; }
+
+        /* ---------- TABLET (<= 1024px) ---------- */
+        @media (max-width: 1024px) {
+            .nav-inner {
+                flex-wrap: wrap;
+                row-gap: 0.6rem;
+                padding-top: 0.75rem;
+                padding-bottom: 0.75rem;
+            }
+            .nav-left-links {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                column-gap: 1rem;
+                row-gap: 0.35rem;
+                font-size: 0.95rem;
+            }
+            .nav-left-links a { white-space: nowrap; }
+            .nav-more-dropdown { margin-left: auto; }
+
+            .resources-grid {
+                padding: 2rem 1.5rem 4rem;
+                gap: 1.5rem;
+            }
+        }
+
+        /* ---------- MOBILE (<= 768px) ---------- */
+        @media (max-width: 768px) {
+            /* Hero */
+            .resources-hero {
+                padding: 3.25rem 1.25rem 2.5rem;
+                margin-bottom: 1rem;
+            }
+            .resources-hero h1 {
+                font-size: 2.15rem;
+                line-height: 1.15;
+                letter-spacing: -0.02em;
+            }
+            .resources-hero p {
+                font-size: 1rem;
+                line-height: 1.6;
+                max-width: 100%;
+            }
+
+            /* Grid: single column, comfortable padding */
+            .resources-grid {
+                grid-template-columns: 1fr;
+                padding: 1.25rem 1.1rem 3.5rem;
+                gap: 1.1rem;
+            }
+
+            /* Cards */
+            .resource-card {
+                padding: 1.6rem 1.4rem 3.4rem; /* extra bottom room for arrow */
+                border-radius: 0.9rem;
+            }
+            .resource-card h3 {
+                font-size: 1.15rem;
+                line-height: 1.3;
+                margin-bottom: 0.5rem;
+                padding-right: 2.5rem; /* keeps title clear of the big number */
+            }
+            .resource-card p {
+                font-size: 0.92rem;
+                line-height: 1.55;
+            }
+            .resource-number {
+                font-size: 3.5rem;
+                top: 0.7rem;
+                right: 0.9rem;
+                opacity: 0.9;
+            }
+
+            /* Arrows are invisible on hover-less devices - always show them */
+            .resource-arrow {
+                opacity: 1;
+                transform: translateX(0);
+                color: rgba(0, 150, 255, 0.55);
+                width: 20px;
+                height: 20px;
+                bottom: 1.15rem;
+                right: 1.15rem;
+            }
+
+            /* Back to top */
+            .back-to-top-container { padding: 2.25rem 1rem; }
+            .back-to-top { font-size: 0.9rem; }
+
+            /* Footer - stack everything */
+            .footer-top {
+                display: flex !important;
+                flex-direction: column;
+                gap: 2rem;
+            }
+            .footer-brand p { font-size: 0.95rem; }
+            .footer-logo, .footer-brand img { max-width: 170px; height: auto; }
+
+            .footer-socials {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .newsletter-form {
+                display: flex;
+                flex-direction: column;
+                gap: 0.75rem;
+                width: 100%;
+            }
+            .newsletter-form input,
+            .newsletter-form .btn,
+            .newsletter-form button {
+                width: 100%;
+            }
+
+            .footer-links {
+                grid-template-columns: 1fr 1fr !important;
+                gap: 1.75rem 1.25rem;
+            }
+            .footer-links a { font-size: 0.9rem; line-height: 1.9; }
+
+            .footer-bottom-grid {
+                grid-template-columns: 1fr !important;
+                gap: 1.75rem;
+            }
+
+            .contact-buttons {
+                display: flex;
+                flex-direction: column;
+                gap: 0.6rem;
+            }
+            .contact-buttons .btn { width: 100%; text-align: center; }
+
+            .footer-copyright {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 0.75rem;
+            }
+            .legal-links {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.4rem 1rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* ---------- SMALL PHONES (<= 420px) ---------- */
+        @media (max-width: 420px) {
+            .resources-hero { padding: 2.5rem 1rem 2rem; }
+            .resources-hero h1 { font-size: 1.8rem; }
+            .resources-hero p { font-size: 0.95rem; }
+
+            .resources-grid { padding: 1rem 0.85rem 3rem; gap: 1rem; }
+
+            .resource-card { padding: 1.4rem 1.15rem 3.2rem; }
+            .resource-card h3 { font-size: 1.05rem; padding-right: 2rem; }
+            .resource-card p { font-size: 0.88rem; }
+            .resource-number { font-size: 2.9rem; right: 0.75rem; top: 0.55rem; }
+
+            .footer-links { grid-template-columns: 1fr !important; }
+            .footer-brand img { max-width: 145px; }
+        }
+
+        /* ---------- TOUCH DEVICES ---------- */
+        @media (hover: none) {
+            /* Show arrows without hover */
+            .resource-arrow {
+                opacity: 1;
+                transform: translateX(0);
+                color: rgba(0, 150, 255, 0.55);
+            }
+            /* Stop "sticky" hover styles after tapping a card */
+            .resource-card:hover {
+                transform: none;
+                background: var(--card-bg);
+                border-color: rgba(255, 255, 255, 0.05);
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            }
+            .resource-card:hover h3 { color: #ffffff; }
+            .resource-card:hover .resource-number {
+                color: rgba(255, 255, 255, 0.03);
+                transform: none;
+            }
+
+            /* Open dropdowns on tap (focus) instead of hover */
+            .nav-dropdown:focus-within .dropdown-menu {
+                display: block !important;
+                opacity: 1 !important;
+                visibility: visible !important;
+                pointer-events: auto !important;
+                transform: none !important;
+            }
+
+            /* Make tap targets comfortable */
+            .nav-left-links a,
+            .nav-more-dropdown > a {
+                padding: 0.4rem 0;
+                display: inline-block;
+            }
+        }
+
+        /* Dropdowns never wider than the screen */
+        @media (max-width: 600px) {
+            .dropdown-menu {
+                max-width: calc(100vw - 1.75rem);
+                min-width: 200px;
+            }
+            .nav-dropdown .dropdown-menu {
+                left: 0;
+                right: auto;
+            }
+            .nav-more-dropdown .dropdown-menu-right {
+                left: auto;
+                right: 0;
+            }
+            .dropdown-menu a {
+                padding: 0.6rem 0.9rem;
+                display: block;
+            }
+        }
     </style>
 </head>
 <body>
@@ -285,149 +521,219 @@
     <!-- Main Content Area -->
     <main>
         <div class="resources-hero">
-            <h1>Top 20 Forensic Resources</h1>
+            <h1>30 Essential Forensic Resources</h1>
             <p>The definitive global directory of standards, databases, and professional organizations for forensic scientists.</p>
         </div>
 
         <div class="resources-grid">
-            <!-- 1 -->
+            <!-- 01 -->
             <a href="https://www.nist.gov/forensic-science" target="_blank" rel="noopener" class="resource-card">
                 <span class="resource-number">01</span>
                 <h3>NIST</h3>
-                <p>Forensic DNA, rapid DNA, toxicology, trace evidence, fingerprints and scientific standards.</p>
+                <p>Forensic DNA, trace evidence, toxicology, firearms, digital evidence, fingerprints, forensic statistics and scientific standards.</p>
                 <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
-            <!-- 2 -->
-            <a href="https://www.dea.gov/forensic-sciences" target="_blank" rel="noopener" class="resource-card">
-                <span class="resource-number">02</span>
-                <h3>DEA</h3>
-                <p>Controlled substances, forensic drug chemistry, drug identification and laboratory analysis.</p>
-                <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </a>
-            <!-- 3 -->
-            <a href="https://www.unodc.org/unodc/index.html" target="_blank" rel="noopener" class="resource-card">
-                <span class="resource-number">03</span>
-                <h3>UNODC</h3>
-                <p>Forensic laboratory manuals, drug analysis, analytical methods and laboratory quality assurance.</p>
-                <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </a>
-            <!-- 4 -->
+            <!-- 02 -->
             <a href="https://nij.ojp.gov/topics/forensics" target="_blank" rel="noopener" class="resource-card">
-                <span class="resource-number">04</span>
+                <span class="resource-number">02</span>
                 <h3>NIJ</h3>
-                <p>Forensic research, DNA evidence, crime-scene investigation, toxicology and digital evidence.</p>
+                <p>Forensic research, funded projects, technical publications, training materials and developments in evidence examination.</p>
                 <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
-            <!-- 5 -->
-            <a href="https://www.fbi.gov/how-we-can-help-you/more-fbi-services-and-information/fbi-laboratory" target="_blank" rel="noopener" class="resource-card">
-                <span class="resource-number">05</span>
-                <h3>FBI Laboratory</h3>
-                <p>DNA profiling, fingerprints, firearms, trace evidence and questioned documents.</p>
+            <!-- 03 -->
+            <a href="https://www.aafs.org/" target="_blank" rel="noopener" class="resource-card">
+                <span class="resource-number">03</span>
+                <h3>AAFS</h3>
+                <p>Multidisciplinary professional organisation for forensic scientists, researchers, medical professionals and legal practitioners.</p>
                 <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
-            <!-- 6 -->
+            <!-- 04 -->
+            <a href="https://enfsi.eu/" target="_blank" rel="noopener" class="resource-card">
+                <span class="resource-number">04</span>
+                <h3>ENFSI</h3>
+                <p>European forensic science institutions: collaboration, quality assurance, best practices, proficiency testing and methodology development.</p>
+                <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <!-- 05 -->
             <a href="https://www.interpol.int/en/How-we-work/Forensics" target="_blank" rel="noopener" class="resource-card">
-                <span class="resource-number">06</span>
+                <span class="resource-number">05</span>
                 <h3>INTERPOL</h3>
-                <p>International forensic investigations, DNA identification, fingerprints and disaster victim identification.</p>
+                <p>International forensic cooperation, disaster victim identification, DNA, fingerprints and cross-border investigations.</p>
                 <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
-            <!-- 7 -->
-            <a href="https://www.swgdam.org/" target="_blank" rel="noopener" class="resource-card">
+            <!-- 06 -->
+            <a href="https://www.unodc.org/unodc/en/scientists/index.html" target="_blank" rel="noopener" class="resource-card">
+                <span class="resource-number">06</span>
+                <h3>UNODC</h3>
+                <p>Forensic laboratory manuals, drug analysis, controlled substances, analytical techniques and laboratory quality assurance.</p>
+                <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <!-- 07 -->
+            <a href="https://www.fbi.gov/how-we-can-help-you/more-fbi-services-and-information/fbi-laboratory" target="_blank" rel="noopener" class="resource-card">
                 <span class="resource-number">07</span>
-                <h3>SWGDAM</h3>
-                <p>DNA analysis methods, STR profiling, DNA mixtures, interpretation and validation guidelines.</p>
+                <h3>FBI Laboratory</h3>
+                <p>DNA, chemistry, trace evidence, fingerprints, questioned documents, digital evidence and scientific examinations.</p>
                 <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
-            <!-- 8 -->
-            <a href="https://www.swgdrug.org/" target="_blank" rel="noopener" class="resource-card">
+            <!-- 08 -->
+            <a href="https://www.dea.gov/forensic-sciences" target="_blank" rel="noopener" class="resource-card">
                 <span class="resource-number">08</span>
-                <h3>SWGDRUG</h3>
-                <p>Forensic drug chemistry, seized drug identification and analytical techniques.</p>
+                <h3>DEA Forensic Sciences</h3>
+                <p>Seized drug analysis, forensic drug chemistry, drug identification, laboratory operations and scientific working groups.</p>
                 <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
-            <!-- 9 -->
-            <a href="https://www.swgde.org/" target="_blank" rel="noopener" class="resource-card">
+            <!-- 09 -->
+            <a href="https://www.nist.gov/osac" target="_blank" rel="noopener" class="resource-card">
                 <span class="resource-number">09</span>
-                <h3>SWGDE</h3>
-                <p>Digital evidence acquisition, computer forensics, mobile devices and multimedia examination.</p>
+                <h3>OSAC</h3>
+                <p>Scientifically sound forensic standards across crime scene investigation, biology, chemistry, digital evidence and friction ridge examination.</p>
                 <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
             <!-- 10 -->
-            <a href="https://www.nist.gov/osac" target="_blank" rel="noopener" class="resource-card">
+            <a href="https://www.swgde.org/" target="_blank" rel="noopener" class="resource-card">
                 <span class="resource-number">10</span>
-                <h3>OSAC</h3>
-                <p>Organization of Scientific Area Committees: Forensic science standards, technical guidelines and laboratory best practices.</p>
+                <h3>SWGDE</h3>
+                <p>Digital evidence acquisition, preservation, examination, reporting best practices and technical recommendations.</p>
                 <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
             <!-- 11 -->
-            <a href="https://enfsi.eu/" target="_blank" rel="noopener" class="resource-card">
+            <a href="https://www.swgdrug.org/" target="_blank" rel="noopener" class="resource-card">
                 <span class="resource-number">11</span>
-                <h3>ENFSI</h3>
-                <p>European Network of Forensic Science Institutes: Forensic biology, DNA, toxicology, fingerprints, firearms and best practice manuals.</p>
+                <h3>SWGDRUG</h3>
+                <p>Seized drug identification, analytical instrumentation, controlled substances and scientific guidance for forensic chemists.</p>
                 <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
             <!-- 12 -->
-            <a href="https://www.forensicsciencesimplified.org/" target="_blank" rel="noopener" class="resource-card">
+            <a href="https://www.swgdam.org/" target="_blank" rel="noopener" class="resource-card">
                 <span class="resource-number">12</span>
-                <h3>Forensic Science Simplified</h3>
-                <p>Beginner-friendly explanations of DNA, fingerprints, bloodstain patterns, trace evidence and drug analysis.</p>
+                <h3>SWGDAM</h3>
+                <p>Forensic DNA analysis, validation, interpretation, quality assurance and DNA profiling methods.</p>
                 <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
             <!-- 13 -->
-            <a href="https://strbase.nist.gov/" target="_blank" rel="noopener" class="resource-card">
+            <a href="https://www.gov.uk/government/organisations/forensic-science-regulator" target="_blank" rel="noopener" class="resource-card">
                 <span class="resource-number">13</span>
-                <h3>NIST STRBase</h3>
-                <p>Short tandem repeats, DNA markers, alleles, PCR and forensic DNA profiling.</p>
+                <h3>UK Forensic Science Regulator</h3>
+                <p>Codes of practice, quality requirements, laboratory competence, reliability and regulatory guidance.</p>
                 <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
             <!-- 14 -->
-            <a href="https://pubchem.ncbi.nlm.nih.gov/" target="_blank" rel="noopener" class="resource-card">
+            <a href="https://www.iso.org/home.html" target="_blank" rel="noopener" class="resource-card">
                 <span class="resource-number">14</span>
-                <h3>PubChem</h3>
-                <p>Chemical structures, molecular properties, toxicological information and chemical identification.</p>
+                <h3>ISO</h3>
+                <p>ISO/IEC 17025 laboratory competence and ISO 21043 forensic sciences standards for quality management.</p>
                 <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
             <!-- 15 -->
-            <a href="https://www.ncbi.nlm.nih.gov/" target="_blank" rel="noopener" class="resource-card">
+            <a href="https://www.nist.gov/forensic-science/forensic-scientific-working-groups" target="_blank" rel="noopener" class="resource-card">
                 <span class="resource-number">15</span>
-                <h3>NCBI</h3>
-                <p>National Center for Biotechnology Information: Molecular biology, genetics, DNA sequences and biological research publications.</p>
+                <h3>SWGMAT</h3>
+                <p>Trace evidence, paint, fibres, glass, materials analysis and legacy documents for forensic materials examination.</p>
                 <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
             <!-- 16 -->
-            <a href="https://www.aafs.org/" target="_blank" rel="noopener" class="resource-card">
+            <a href="https://www.isfg.org/" target="_blank" rel="noopener" class="resource-card">
                 <span class="resource-number">16</span>
-                <h3>AAFS</h3>
-                <p>American Academy of Forensic Sciences: Forensic biology, chemistry, toxicology, odontology, anthropology and engineering.</p>
+                <h3>ISFG</h3>
+                <p>Forensic genetics, DNA profiling, human identification, kinship testing, population genetics and genetic markers.</p>
                 <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
             <!-- 17 -->
-            <a href="https://soft-tox.org/" target="_blank" rel="noopener" class="resource-card">
+            <a href="https://ncfs.ucf.edu/" target="_blank" rel="noopener" class="resource-card">
                 <span class="resource-number">17</span>
-                <h3>SOFT</h3>
-                <p>Society of Forensic Toxicologists: Forensic toxicology, drug analysis, postmortem toxicology and laboratory practices.</p>
+                <h3>NCFS</h3>
+                <p>Forensic science research and education: fire debris, explosives, forensic analysis and educational resources.</p>
                 <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
             <!-- 18 -->
-            <a href="https://www.gov.uk/government/organisations/forensic-science-regulator" target="_blank" rel="noopener" class="resource-card">
+            <a href="https://www.thename.org/" target="_blank" rel="noopener" class="resource-card">
                 <span class="resource-number">18</span>
-                <h3>UK Forensic Science Regulator</h3>
-                <p>Forensic laboratory standards, quality assurance, validation and professional codes of practice.</p>
+                <h3>NAME</h3>
+                <p>Medicolegal death investigation, autopsy practice, death certification and professional standards for medical examiners.</p>
                 <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
             <!-- 19 -->
-            <a href="https://forensicstats.org/" target="_blank" rel="noopener" class="resource-card">
+            <a href="https://abfo.org/" target="_blank" rel="noopener" class="resource-card">
                 <span class="resource-number">19</span>
-                <h3>CSAFE</h3>
-                <p>Center for Statistics and Applications in Forensic Evidence: Forensic statistics, probability, likelihood ratios and scientific interpretation of evidence.</p>
+                <h3>ABFO</h3>
+                <p>Forensic dental identification, professional standards, education and the role of dental evidence in human identification.</p>
                 <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
             <!-- 20 -->
-            <a href="#" target="_blank" rel="noopener" class="resource-card">
+            <a href="https://www.icmp.int/" target="_blank" rel="noopener" class="resource-card">
                 <span class="resource-number">20</span>
-                <h3>Forensic Research Library</h3>
-                <p>Collection of forensic science publications, technical documents, drug monographs and research resources.</p>
+                <h3>ICMP</h3>
+                <p>DNA-led identification, forensic anthropology and humanitarian approaches to missing-person cases.</p>
+                <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <!-- 21 -->
+            <a href="https://www.tiaft.org/" target="_blank" rel="noopener" class="resource-card">
+                <span class="resource-number">21</span>
+                <h3>TIAFT</h3>
+                <p>Forensic toxicology research, drug analysis, analytical methods, professional collaboration and scientific conferences.</p>
+                <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <!-- 22 -->
+            <a href="https://soft-tox.org/" target="_blank" rel="noopener" class="resource-card">
+                <span class="resource-number">22</span>
+                <h3>SOFT</h3>
+                <p>Postmortem toxicology, drug testing, interpretation of toxicological findings and professional resources for toxicologists.</p>
+                <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <!-- 23 -->
+            <a href="https://echa.europa.eu/" target="_blank" rel="noopener" class="resource-card">
+                <span class="resource-number">23</span>
+                <h3>ECHA</h3>
+                <p>Chemical substances, properties, hazards, classification and safety for forensic chemistry and toxicological investigations.</p>
+                <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <!-- 24 -->
+            <a href="https://www.theiai.org/" target="_blank" rel="noopener" class="resource-card">
+                <span class="resource-number">24</span>
+                <h3>IAI</h3>
+                <p>Fingerprints, footwear impressions, bloodstain pattern analysis, crime scene investigation and forensic photography.</p>
+                <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <!-- 25 -->
+            <a href="https://www.crime-scene-investigator.net/" target="_blank" rel="noopener" class="resource-card">
+                <span class="resource-number">25</span>
+                <h3>Crime Scene Investigator Network</h3>
+                <p>Evidence collection, documentation, photography, fingerprint examination and investigative procedures.</p>
+                <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <!-- 26 -->
+            <a href="https://theabfa.org/" target="_blank" rel="noopener" class="resource-card">
+                <span class="resource-number">26</span>
+                <h3>ABFA</h3>
+                <p>Skeletal identification, human remains examination, professional qualifications and forensic anthropology applications.</p>
+                <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <!-- 27 -->
+            <a href="https://www.forensicresources.org/" target="_blank" rel="noopener" class="resource-card">
+                <span class="resource-number">27</span>
+                <h3>Forensic Resources</h3>
+                <p>DNA, digital evidence, toxicology, arson, trace evidence and crime scene investigation educational resources by subject.</p>
+                <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <!-- 28 -->
+            <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener" class="resource-card">
+                <span class="resource-number">28</span>
+                <h3>PubMed</h3>
+                <p>Peer-reviewed publications on forensic pathology, biology, toxicology, DNA analysis and medicolegal research.</p>
+                <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <!-- 29 -->
+            <a href="https://scholar.google.com/" target="_blank" rel="noopener" class="resource-card">
+                <span class="resource-number">29</span>
+                <h3>Google Scholar</h3>
+                <p>Research articles, theses, books, conference papers and citations for forensic literature reviews and proposals.</p>
+                <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <!-- 30 -->
+            <a href="https://forensicstats.org/" target="_blank" rel="noopener" class="resource-card">
+                <span class="resource-number">30</span>
+                <h3>CSAFE</h3>
+                <p>Forensic statistics, probability, uncertainty, likelihood ratios and interpretation of scientific evidence.</p>
                 <svg class="resource-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
         </div>
@@ -485,7 +791,7 @@
                     <a href="article.html">Articles & Guides</a>
                     <a href="webinars.html">Webinars & Talks</a>
                     <a href="#" class="js-link" data-name="Events calendar">Events Calendar</a>
-                    <a href="#" class="js-link" data-name="Institution directory">Kenyan Institutions</a>
+                    <a href="#" class="js-link" data-name="Institution directory">African Institutions</a>
                 </div>
                 <div class="footer-col">
                     <h4>Community</h4>
@@ -506,7 +812,7 @@
                     </details>
                     <details>
                         <summary>Who reads Forensic Connect?</summary>
-                        <p>Students, researchers, and practicing professionals in Kenya and beyond.</p>
+                        <p>Students, researchers, and practicing professionals in Africa and beyond.</p>
                     </details>
                     <details>
                         <summary>Can I contribute an article?</summary>
