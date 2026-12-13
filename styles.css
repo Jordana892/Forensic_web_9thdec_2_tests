@@ -1221,7 +1221,7 @@ footer > div {
    ========================================= */
 @media (max-width: 1024px) {
     
-    /* Header & Huge Title */
+    /* Keep header in a row */
     .header-inner {
         display: flex !important;
         flex-wrap: nowrap !important;
@@ -1238,32 +1238,37 @@ footer > div {
         display: flex;
         align-items: center;
         gap: 10px;
-        max-width: 85%;
+        flex: 1; 
+        min-width: 0; 
     }
 
     .header-logo { 
-        height: 55px !important; 
+        height: 45px !important; 
         width: auto; 
+        flex-shrink: 0;
     }
 
+    /* 🚨 ONLY THIS TEXT SIZE CHANGES ON MOBILE 🚨 */
     .logo-text {
-        font-size: clamp(2.2rem, 8vw, 3rem) !important; 
-        line-height: 1.05;
-        white-space: normal !important;
+        font-size: 1.2rem !important; /* About 19px - perfect for mobile */
+        line-height: 1.1;
+        white-space: nowrap !important; /* Keeps it on one line */
+        color: #0096FF;
     }
 
-    /* The Hamburger Button */
+    /* Hamburger Button */
     .hamburger {
         display: flex !important;
         flex-direction: column;
         justify-content: space-between;
-        width: 35px;
-        height: 26px;
+        width: 30px;
+        height: 22px;
         background: transparent !important;
         border: none;
         cursor: pointer;
         padding: 0;
-        z-index: 1001;
+        flex-shrink: 0; 
+        margin-left: 10px;
     }
 
     .hamburger span {
@@ -1275,11 +1280,11 @@ footer > div {
         transition: 0.3s;
     }
 
-    .hamburger.open span:nth-child(1) { transform: translateY(11px) rotate(45deg); }
+    .hamburger.open span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
     .hamburger.open span:nth-child(2) { opacity: 0; }
-    .hamburger.open span:nth-child(3) { transform: translateY(-11px) rotate(-45deg); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
 
-    /* 🚨 THE FIX: Mobile Menu drops down naturally below the header */
+    /* Mobile Menu - Drops down normally below header */
     .main-nav {
         display: none; 
         width: 100%;
@@ -1292,7 +1297,6 @@ footer > div {
         display: block;
     }
 
-    /* Clean up the links */
     .nav-inner {
         display: block;
         padding: 0;
@@ -1316,7 +1320,6 @@ footer > div {
         box-sizing: border-box;
     }
 
-    /* Sub-Dropdowns (Forensic Branches) */
     .dropdown-menu {
         display: none !important;
         position: static;
@@ -1342,30 +1345,5 @@ footer > div {
 
     .nav-more-dropdown { 
         display: none; 
-    }
-}
-
-
-
-/* =========================================
-   PHONE ONLY: MASSIVE LOGO
-   ========================================= */
-@media (max-width: 768px) {
-    .logo-text {
-        /* INCREASED from 11vw to 14vw */
-        font-size: clamp(3.2rem, 14vw, 5.5rem) !important; 
-        line-height: 0.85 !important; /* Tightened so the lines don't spread apart */
-        letter-spacing: -1.5px !important; 
-        white-space: normal !important;
-        color: #0096FF;
-    }
-    
-    .header-logo {
-        height: 60px !important; /* Slightly bigger icon to match */
-    }
-
-    .logo {
-        gap: 8px !important; /* Reduced gap between icon and text to give text more room */
-        max-width: 85% !important; /* Allows text to stretch further towards the hamburger */
     }
 }
