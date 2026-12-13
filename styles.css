@@ -1220,12 +1220,15 @@ footer > div {
    MOBILE FIXES (Phones & Small Tablets)
    ========================================= */
 @media (max-width: 1024px) {
+    
+    /* 1. Header & Huge Logo */
     .header-inner {
         display: flex !important;
         flex-wrap: nowrap !important;
         justify-content: space-between !important;
         align-items: center !important;
         padding: 15px 0 !important;
+        position: relative;
     }
 
     .search-container, .header-actions {
@@ -1236,18 +1239,21 @@ footer > div {
         display: flex;
         align-items: center;
         gap: 10px;
-        max-width: 85%;
+        max-width: 80%; /* Prevents the huge title from hitting the X button */
     }
 
-    .header-logo { height: 45px !important; width: auto; }
+    .header-logo { 
+        height: 55px !important; /* Made the icon bigger too */
+        width: auto; 
+    }
 
     .logo-text {
-        font-size: clamp(1.6rem, 7vw, 2.2rem) !important; 
+        font-size: clamp(2.2rem, 8vw, 3rem) !important; /* MASSIVE TITLE */
         line-height: 1.05;
         white-space: normal !important;
     }
 
-    /* FORCE HAMBURGER TO SHOW */
+    /* 2. The Hamburger Button (3 lines) */
     .hamburger {
         display: flex !important;
         flex-direction: column;
@@ -1266,51 +1272,97 @@ footer > div {
         display: block !important;
         width: 100% !important;
         height: 3px !important;
-        background-color: #001f3f !important;
+        background-color: #001f3f !important; 
         border-radius: 3px;
+        transition: 0.3s;
     }
 
+    /* Animate the hamburger into an X when menu is open */
+    .hamburger.open span:nth-child(1) {
+        transform: translateY(11px) rotate(45deg);
+    }
+    .hamburger.open span:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.open span:nth-child(3) {
+        transform: translateY(-11px) rotate(-45deg);
+    }
+
+    /* 3. The Dropdown Menu Container */
     .main-nav {
         display: none; 
         position: absolute;
         top: 100%;
         left: 0;
         width: 100%;
-        background: #fff;
+        background: #ffffff;
         z-index: 1000;
         box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        border-top: 1px solid #eee;
     }
 
-    .main-nav.open { display: block; }
+    .main-nav.open {
+        display: block;
+    }
+
+    /* 4. Styling the Links */
+    .nav-inner {
+        display: block; /* Overrides desktop flex */
+        width: 100%;
+        padding: 0;
+    }
 
     .nav-left-links {
+        display: flex;
         flex-direction: column;
         width: 100%;
-        align-items: flex-start;
+        align-items: stretch; /* Makes links full width */
     }
 
-    .nav-left-links > a, .nav-dropdown > a {
+    .nav-left-links > a, 
+    .nav-dropdown > a {
         display: block;
         padding: 15px 20px;
         width: 100%;
-        border-bottom: 1px solid #eee;
+        border-bottom: 1px solid #f0f0f0;
+        font-size: 1.1rem;
+        font-weight: 500;
+        color: #333; /* Normal text color */
+        background: #ffffff;
+        box-sizing: border-box;
     }
 
+    /* Remove the weird orange active background, just color the text */
+    .nav-left-links > a.active {
+        color: #ff5c00; /* Your orange brand color */
+        font-weight: 700;
+        background: transparent;
+    }
+
+    /* 5. Sub-Dropdowns (Forensic Branches) */
     .dropdown-menu {
         position: static;
         display: none; 
         box-shadow: none;
         background: #f9f9f9;
         width: 100%;
+        padding: 0;
     }
 
-    .nav-dropdown.open .dropdown-menu { display: block; }
+    .nav-dropdown.open .dropdown-menu { 
+        display: block; 
+    }
 
     .dropdown-menu a {
-        padding: 12px 20px 12px 40px; 
+        padding: 12px 20px 12px 40px; /* Indent sub-links */
         display: block;
         width: 100%;
+        color: #555;
+        border-bottom: 1px solid #eee;
+        box-sizing: border-box;
     }
 
-    .nav-more-dropdown { display: none; }
+    .nav-more-dropdown { 
+        display: none; /* Hide desktop "More" menu */
+    }
 }
