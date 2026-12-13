@@ -1221,7 +1221,7 @@ footer > div {
    ========================================= */
 @media (max-width: 1024px) {
     
-    /* Keep header in a row */
+    /* 1. Keep header layout intact */
     .header-inner {
         display: flex !important;
         flex-wrap: nowrap !important;
@@ -1234,35 +1234,38 @@ footer > div {
         display: none !important;
     }
 
+    /* 2. Let the logo take up space */
     .logo {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 12px;
         flex: 1; 
         min-width: 0; 
     }
 
     .header-logo { 
-        height: 45px !important; 
+        height: 55px !important; /* Bigger icon to match the huge text */
         width: auto; 
         flex-shrink: 0;
     }
 
-    /* 🚨 ONLY THIS TEXT SIZE CHANGES ON MOBILE 🚨 */
+    /* 3. 🚨 THE HUGE TITLE 🚨 */
     .logo-text {
-        font-size: 1.2rem !important; /* About 19px - perfect for mobile */
-        line-height: 1.1;
-        white-space: nowrap !important; /* Keeps it on one line */
+        font-size: clamp(2.2rem, 9vw, 3.5rem) !important; /* Massive size (approx 35px - 56px) */
+        line-height: 0.95 !important; /* Tight spacing between the two lines */
+        white-space: normal !important; /* Forces "FORENSIC" and "CONNECT" onto two lines */
         color: #0096FF;
+        letter-spacing: -1px !important;
+        text-align: left;
     }
 
-    /* Hamburger Button */
+    /* 4. Hamburger Button */
     .hamburger {
         display: flex !important;
         flex-direction: column;
         justify-content: space-between;
-        width: 30px;
-        height: 22px;
+        width: 32px;
+        height: 24px;
         background: transparent !important;
         border: none;
         cursor: pointer;
@@ -1280,11 +1283,11 @@ footer > div {
         transition: 0.3s;
     }
 
-    .hamburger.open span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+    .hamburger.open span:nth-child(1) { transform: translateY(10px) rotate(45deg); }
     .hamburger.open span:nth-child(2) { opacity: 0; }
-    .hamburger.open span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-10px) rotate(-45deg); }
 
-    /* Mobile Menu - Drops down normally below header */
+    /* 5. Mobile Menu - Drops down right below the header */
     .main-nav {
         display: none; 
         width: 100%;
