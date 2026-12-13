@@ -1221,44 +1221,43 @@ footer > div {
    ========================================= */
 @media (max-width: 768px) {
     
-    /* 1. Fix the Header Collision */
-    .header-inner {
-        flex-wrap: wrap;        /* Allows items to drop to a new line if they don't fit */
-        justify-content: center; /* Centers the logo and button */
-        gap: 15px;
-    }
-    
-    .logo {
-        flex-shrink: 1;        /* Allows the logo to shrink slightly on phones */
-    }
-
-    .logo-text {
-        font-size: 1.25rem;    /* Makes the brand name smaller on mobile so it fits */
-        white-space: normal;   /* Allows it to wrap if it's still too long */
-    }
-
+    /* 1. Remove the Subscribe and Sign In buttons on mobile */
     .header-actions {
-        flex-shrink: 1;
-        width: 100%;           /* Pushes the subscribe button to a new line */
-        justify-content: center;
+        display: none !important;
     }
 
-    /* Optional: Hide the subscribe button on mobile to save space */
-    /* Uncomment the lines below if you want it completely gone */
-    /* .header-actions { display: none; } */
+    /* 2. Let the logo take up the full width */
+    .header-inner {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        padding: 15px 0;
+    }
 
-    /* 2. Fix the Giant Hero Text */
+    .logo {
+        flex-shrink: 0;
+        width: 100%;
+        gap: 12px;
+    }
+
+    /* 3. Make the text much bigger, one line, and stretch it */
+    .logo-text {
+        font-size: clamp(1.5rem, 6.5vw, 2rem); /* Scales up beautifully on phones */
+        white-space: nowrap; /* Forces it to stay on one line */
+        letter-spacing: 0.5px;
+        line-height: 1;
+    }
+
+    .header-logo {
+        height: clamp(40px, 10vw, 55px); /* Slightly larger logo to match the text */
+    }
+
+    /* 4. Fix the Giant Hero Text (Kept from before) */
     .hero-content h1 {
-        font-size: clamp(2.2rem, 8vw, 3.5rem) !important; /* Scales perfectly on phones */
+        font-size: clamp(2.2rem, 8vw, 3.5rem) !important; 
         line-height: 1.1;
         margin-bottom: 1rem;
     }
-
-    .hero-content p {
-        font-size: 1rem; /* Normal readable size */
-    }
     
-    /* 3. Fix the padding on the edges */
     .container {
         padding-left: 15px;
         padding-right: 15px;
