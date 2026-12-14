@@ -1493,3 +1493,34 @@ footer > div {
         line-height: 1.7 !important;
     }
 }
+
+
+
+
+/* =========================================
+   FORENSIC CONNECT — GLOBAL EDITION BAR
+   ========================================= */
+
+.edition-bar,
+.edition-banner,
+.global-edition {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #001f3f !important;
+    border-bottom: 1px solid #e8edf2 !important;
+}
+
+.edition-bar *,
+.edition-banner *,
+.global-edition * {
+    color: #001f3f !important;
+}
+
+@media (max-width: 1024px) {
+    .edition-bar,
+    .edition-banner,
+    .global-edition {
+        background: #ffffff !important;
+        color: #001f3f !important;
+    }
+}
