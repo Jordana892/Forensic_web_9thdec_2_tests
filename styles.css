@@ -1217,17 +1217,16 @@ footer > div {
 
 
 
+
 /* =========================================
    FORENSIC CONNECT — MOBILE HEADER
    Modern ChatGPT-inspired typography
    ========================================= */
 
-/* ChatGPT-style font */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 @media (max-width: 1024px) {
 
-    /* 1. HEADER */
     .header-inner {
         display: flex !important;
         flex-wrap: nowrap !important;
@@ -1244,7 +1243,6 @@ footer > div {
         display: none !important;
     }
 
-    /* 2. LOGO CONTAINER */
     .logo {
         display: flex !important;
         align-items: center !important;
@@ -1254,7 +1252,6 @@ footer > div {
         overflow: visible;
     }
 
-    /* 3. LOGO ICON */
     .header-logo {
         width: 65px !important;
         height: 65px !important;
@@ -1262,10 +1259,10 @@ footer > div {
         flex-shrink: 0;
     }
 
-    /* 4. FORENSIC CONNECT BRAND NAME */
+    /* FORENSIC CONNECT — BIGGER TEXT */
     .logo-text {
         font-family: 'Inter', sans-serif !important;
-        font-size: clamp(2.5rem, 10vw, 4rem) !important;
+        font-size: clamp(2.9rem, 11.5vw, 4.5rem) !important;
         font-weight: 900 !important;
         line-height: 0.88 !important;
         letter-spacing: -2.5px !important;
@@ -1278,7 +1275,6 @@ footer > div {
         flex: 1;
     }
 
-    /* 5. HAMBURGER MENU */
     .hamburger {
         display: flex !important;
         flex-direction: column;
@@ -1303,7 +1299,6 @@ footer > div {
         transition: all 0.3s ease;
     }
 
-    /* Hamburger animation */
     .hamburger.open span:nth-child(1) {
         transform: translateY(11px) rotate(45deg);
     }
@@ -1316,7 +1311,6 @@ footer > div {
         transform: translateY(-11px) rotate(-45deg);
     }
 
-    /* 6. MOBILE NAVIGATION */
     .main-nav {
         display: none;
         width: 100%;
@@ -1360,7 +1354,6 @@ footer > div {
         text-decoration: none;
     }
 
-    /* 7. DROPDOWN MENU */
     .dropdown-menu {
         display: none !important;
         position: static !important;
@@ -1412,7 +1405,7 @@ footer > div {
     }
 
     .logo-text {
-        font-size: clamp(2rem, 9.5vw, 2.5rem) !important;
+        font-size: clamp(2.4rem, 10.5vw, 3rem) !important;
         letter-spacing: -1.5px !important;
     }
 
