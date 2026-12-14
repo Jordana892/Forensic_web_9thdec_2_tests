@@ -1414,3 +1414,82 @@ footer > div {
         height: 25px;
     }
 }
+
+
+/*If it doesn't look good on mobile I'll delete*/
+
+/* =========================================
+   FORENSIC CONNECT — MOBILE HOMEPAGE POLISH
+   Uses existing CSS class names
+   ========================================= */
+
+@media (max-width: 1024px) {
+
+    /* 1. CLEAN WHITE HEADER */
+    .main-header,
+    .header-inner {
+        background-color: #ffffff !important;
+    }
+
+    /* 2. ORANGE WELCOME TEXT */
+    .hero-content .hero-kicker {
+        font-family: 'Poppins', sans-serif !important;
+        font-size: clamp(1.25rem, 4.5vw, 1.8rem) !important;
+        font-weight: 800 !important;
+        letter-spacing: 1.5px !important;
+        line-height: 1.4 !important;
+        color: #FF5A1F !important;
+        text-transform: uppercase;
+        max-width: 100% !important;
+    }
+
+    /* 3. MAIN HERO HEADING */
+    .hero-content h1 {
+        font-family: 'Poppins', sans-serif !important;
+        font-size: clamp(2.8rem, 9vw, 4rem) !important;
+        font-weight: 800 !important;
+        line-height: 1.13 !important;
+        letter-spacing: -1.8px !important;
+        color: #15143C !important;
+        max-width: 100% !important;
+        text-wrap: balance;
+    }
+
+    /* 4. HERO DESCRIPTION */
+    .hero-content p {
+        font-family: 'Inter', sans-serif !important;
+        font-size: 1.05rem !important;
+        line-height: 1.7 !important;
+        letter-spacing: 0 !important;
+        color: #666666 !important;
+        max-width: 100% !important;
+    }
+}
+
+/* =========================================
+   EXTRA SMALL PHONES
+   ========================================= */
+
+@media (max-width: 420px) {
+
+    /* Welcome text */
+    .hero-content .hero-kicker {
+        font-size: 1.25rem !important;
+        letter-spacing: 1px !important;
+        line-height: 1.4 !important;
+    }
+
+    /* Main heading */
+    .hero-content h1 {
+        font-size: 2.65rem !important;
+        line-height: 1.16 !important;
+        letter-spacing: -1.5px !important;
+        text-wrap: balance;
+    }
+
+    /* Description */
+    .hero-content p {
+        font-size: 1rem !important;
+        line-height: 1.7 !important;
+    }
+}
