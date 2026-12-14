@@ -257,3 +257,11 @@ document.addEventListener("DOMContentLoaded", () => {
     mobileNav.addEventListener('change', closeAllMenus);
 
 });
+
+
+
+/* DUCKDUCKGO BROWSER DETECTION */
+
+if (navigator.userAgent.toLowerCase().includes("duckduckgo")) {
+    document.documentElement.classList.add("duckduckgo-browser");
+}

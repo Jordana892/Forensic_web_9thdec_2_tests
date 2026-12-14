@@ -1524,3 +1524,27 @@ footer > div {
         color: #001f3f !important;
     }
 }
+
+
+
+/* =========================================
+   DUCKDUCKGO ONLY — FORENSIC CONNECT BRAND
+   ========================================= */
+
+.duckduckgo-browser .header-inner .logo .logo-text {
+    font-family: 'Inter', sans-serif !important;
+    font-size: clamp(3rem, 12vw, 4.5rem) !important;
+    font-weight: 900 !important;
+    line-height: 0.88 !important;
+    letter-spacing: -2.5px !important;
+    color: #0096FF !important;
+    text-transform: uppercase !important;
+    white-space: normal !important;
+}
+
+@media (max-width: 480px) {
+    .duckduckgo-browser .header-inner .logo .logo-text {
+        font-size: 3rem !important;
+        letter-spacing: -2px !important;
+    }
+}
