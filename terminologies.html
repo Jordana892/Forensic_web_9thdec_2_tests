@@ -127,17 +127,17 @@
         }
 
         .branch-tab:hover {
-            border-color: var(--fc-orange);
-            color: var(--fc-orange);
-            background: var(--fc-orange-soft);
-        }
+    border-color: #ff5500;
+    color: #ff5500;
+    background: var(--fc-orange-soft);
+}
 
         .branch-tab.active {
-            background: linear-gradient(90deg, #ff5c00, #ff7a1a);
-            border-color: var(--fc-orange);
-            color: #ffffff;
-            box-shadow: 0 4px 12px rgba(255, 92, 0, 0.35);
-        }
+    background: #ff5500;
+    border-color: #ff5500;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(255, 85, 0, 0.35);
+}
 
         /* PANELS */
         .branch-panel {
@@ -451,7 +451,7 @@
                 <a href="#forensic-biology" class="branch-tab" data-target="forensic-biology">Forensic Biology</a>
                 <a href="#forensic-chemistry" class="branch-tab" data-target="forensic-chemistry">Forensic Chemistry</a>
                 <a href="#environmental-forensics" class="branch-tab" data-target="environmental-forensics">Environmental Forensics</a>
-                <a href="#data-science" class="branch-tab" data-target="data-science">Data Science & Bioinformatics</a>
+                <a href="data-science-terminologies.html" class="branch-tab" data-external="true">Data Science & Bioinformatics</a>
             </div>
         </section>
 
@@ -1759,16 +1759,19 @@
         </section>
 
         <section id="data-science" class="branch-panel">
-            <div class="branch-header">
-                <h2>Data Science & Bioinformatics</h2>
-                <span class="part-pill">Coming Soon</span>
-            </div>
-            <div class="coming-soon-box">
-                <h3>Data Science & Bioinformatics Terminologies</h3>
-                <p>Algorithmic bias, validation datasets, genomic pipelines, and statistical confidence terminology coming soon.</p>
-                <a href="forensicbranches.html#data-science" class="btn btn-outline-navy">Explore Data Science & Bioinformatics</a>
-            </div>
-        </section>
+    <div class="branch-header">
+        <h2>Data Science & Bioinformatics</h2>
+        <span class="part-pill">100 Terms</span>
+    </div>
+
+    <div class="coming-soon-box">
+        <h3>Data Science & Bioinformatics Terminologies</h3>
+        <p>Explore 100 essential terms in data science, Python, machine learning, statistics, and MLOps.</p>
+        <a href="data-science-terminologies.html" class="btn btn-orange">
+            Open Data Science Glossary &rarr;
+        </a>
+    </div>
+</section>
 
     </main>
 
@@ -1914,11 +1917,16 @@
             }
 
             tabs.forEach(tab => {
-                tab.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    activateBranch(tab.dataset.target);
-                });
-            });
+    tab.addEventListener('click', (e) => {
+        // Let Data Science tab open the separate page normally
+        if (tab.dataset.external === 'true') {
+            return;
+        }
+
+        e.preventDefault();
+        activateBranch(tab.dataset.target);
+    });
+});
 
             function openFromHash() {
                 const hash = window.location.hash.replace('#', '');
