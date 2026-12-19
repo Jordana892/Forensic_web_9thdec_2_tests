@@ -17,11 +17,14 @@
     <link rel="stylesheet" href="styles.css">
 
     <!-- Page-specific styles for Terminologies Hub -->
+        <!-- Page-specific styles for Terminologies Hub -->
+        <!-- Page-specific styles for Terminologies Hub (Forensic Engineering — Teal Theme) -->
     <style>
         :root {
-            --fc-orange: #ff5c00;
-            --fc-orange-bright: #ff7a1a;
-            --fc-orange-soft: #fff3ea;
+            --fc-accent: #0f766e;
+            --fc-accent-bright: #14b8a6;
+            --fc-accent-soft: #ecfdf5;
+            --fc-accent-border: #99f6e4;
             --fc-navy: #0d122b;
         }
 
@@ -33,13 +36,13 @@
             border-radius: 18px;
             margin: 30px 0;
             text-align: center;
-            border-bottom: 5px solid var(--fc-orange);
+            border-bottom: 5px solid var(--fc-accent);
             box-shadow: 0 14px 40px rgba(13, 18, 43, 0.25);
         }
 
         .term-hero .badge {
             display: inline-block;
-            background: linear-gradient(90deg, #ff5c00, #ff8a2a);
+            background: #0f766e;
             color: #fff;
             font-weight: 700;
             font-size: 0.82rem;
@@ -48,7 +51,7 @@
             margin-bottom: 16px;
             letter-spacing: 1px;
             text-transform: uppercase;
-            box-shadow: 0 4px 14px rgba(255, 92, 0, 0.45);
+            box-shadow: 0 4px 14px rgba(15, 118, 110, 0.45);
         }
 
         .term-hero h1 {
@@ -94,8 +97,8 @@
         }
 
         .term-search-wrap input:focus {
-            border-color: var(--fc-orange);
-            box-shadow: 0 0 0 4px rgba(255, 92, 0, 0.12);
+            border-color: var(--fc-accent);
+            box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.14);
         }
 
         .term-search-wrap svg {
@@ -127,17 +130,17 @@
         }
 
         .branch-tab:hover {
-    border-color: #ff5500;
-    color: #ff5500;
-    background: var(--fc-orange-soft);
-}
+            border-color: #0f766e;
+            color: #0f766e;
+            background: var(--fc-accent-soft);
+        }
 
         .branch-tab.active {
-    background: #ff5500;
-    border-color: #ff5500;
-    color: #ffffff;
-    box-shadow: 0 4px 12px rgba(255, 85, 0, 0.35);
-}
+            background: #0f766e;
+            border-color: #0f766e;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.35);
+        }
 
         /* PANELS */
         .branch-panel {
@@ -173,7 +176,7 @@
             left: 0;
             width: 90px;
             height: 3px;
-            background: linear-gradient(90deg, #ff5c00, #ff9a3c);
+            background: #0f766e;
             border-radius: 2px;
         }
 
@@ -185,14 +188,14 @@
         }
 
         .part-pill {
-            background: linear-gradient(90deg, #ff5c00, #ff7a1a);
+            background: #0f766e;
             color: #fff;
             padding: 6px 14px;
             border-radius: 999px;
             font-size: 0.8rem;
             font-weight: 700;
             letter-spacing: 0.4px;
-            box-shadow: 0 3px 10px rgba(255, 92, 0, 0.3);
+            box-shadow: 0 3px 10px rgba(15, 118, 110, 0.3);
         }
 
         /* TERM GRID */
@@ -202,12 +205,12 @@
             gap: 18px;
         }
 
-        /* TERM CARD — bright orange line on the left */
+        /* TERM CARD — teal line on the left */
         .term-card {
             position: relative;
             background: #ffffff;
             border: 1px solid #e8ecf5;
-            border-left: 6px solid var(--fc-orange);
+            border-left: 6px solid var(--fc-accent);
             border-radius: 12px;
             padding: 18px 18px 16px 20px;
             box-shadow: 0 3px 10px rgba(13, 18, 43, 0.05);
@@ -222,15 +225,15 @@
             left: 0;
             width: 100%;
             height: 3px;
-            background: linear-gradient(90deg, #ff5c00, #ff9a3c, transparent);
+            background: #0f766e;
             opacity: 0;
             transition: opacity 0.18s ease;
         }
 
         .term-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 12px 26px rgba(255, 92, 0, 0.16);
-            border-left-color: var(--fc-orange-bright);
+            box-shadow: 0 12px 26px rgba(15, 118, 110, 0.16);
+            border-left-color: var(--fc-accent-bright);
         }
 
         .term-card:hover::before {
@@ -251,20 +254,20 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            background: linear-gradient(90deg, #ff5c00, #ff7a1a);
+            background: #0f766e;
             color: #fff;
             padding: 4px 10px;
             border-radius: 999px;
-            box-shadow: 0 2px 6px rgba(255, 92, 0, 0.28);
+            box-shadow: 0 2px 6px rgba(15, 118, 110, 0.28);
         }
 
         .term-num {
             font-family: 'Poppins', sans-serif;
             font-size: 0.72rem;
             font-weight: 700;
-            color: #ff5c00;
-            background: #fff4ec;
-            border: 1px solid #ffd4b8;
+            color: #0f766e;
+            background: var(--fc-accent-soft);
+            border: 1px solid var(--fc-accent-border);
             padding: 2px 8px;
             border-radius: 6px;
             flex-shrink: 0;
@@ -376,7 +379,7 @@
                 <div class="nav-dropdown">
                     <a href="forensicbranches.html" class="dropdown-toggle">Forensic Branches &#9662;</a>
                     <div class="dropdown-menu">
-                        <a href="forensicbranches.html" style="font-weight: bold; color: #ff5c00; border-bottom: 2px solid #eee;">View All Branches &rarr;</a>
+                        <a href="forensicbranches.html" style="font-weight: bold; color:#ff5722; border-bottom: 2px solid #eee;">View All Branches &rarr;</a>
                         <a href="forensicbranches.html#digital-forensics">Digital Forensics</a>
                         <a href="forensicbranches.html#forensic-pathology">Forensic Pathology</a>
                         <a href="forensicbranches.html#crime-scene">Crime Scene Investigation</a>
@@ -408,7 +411,7 @@
                     <a href="blogs.html">Blogs</a>
                     <a href="#" class="js-link" data-name="Writing">Writing</a>
                     <a href="book-club.html">Book Club</a>
-                    <a href="terminologies.html" style="color:#ff5c00; font-weight:600;">Terminologies 101</a>
+                   <a href="terminologies.html" style="color:#ff5722; font-weight:600;">Terminologies 101</a>
                     <a href="#" class="js-link" data-name="Watch List">Watch List</a>
                     <a href="research.html">Research</a>
                     <a href="learning-hub.html">External Learning Sites</a>
