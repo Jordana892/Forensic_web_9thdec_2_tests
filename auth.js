@@ -6,7 +6,7 @@
        Supabase Dashboard -> Project Settings -> API
        Leave as YOUR_... to run in demo mode without a backend. */
     var SUPABASE_URL  = 'https://kezjpocqapojwbvljcxs.supabase.co';
-var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtlempwb2NxYXBvandidmxqY3hzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3MDk0NDUsImV4cCI6MjExMzI4NTQ0NX0.2odKI56En4A0LwbqVT48BgpcKEdOP-aygkcHlN_y63E';
+    var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtlempwb2NxYXBvandidmxqY3hzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3MDk0NDUsImV4cCI6MjExMzI4NTQ0NX0.2odKI56En4A0LwbqVT48BgpcKEdOP-aygkcHlN_y63E';
 
     var configured =
         SUPABASE_URL.indexOf('YOUR_') !== 0 &&
