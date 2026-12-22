@@ -22,6 +22,123 @@
             --fc-navy: #0d122b;
         }
 
+        body {
+            background: #f5f7fb;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            color: var(--fc-navy);
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Main content spacing (including space below) */
+        .main-content {
+            padding-bottom: 96px;
+        }
+
+        /* Simplified top bar */
+        .simple-nav {
+            background: #0d122b;
+            border-bottom: 1px solid #1e2a4a;
+            position: sticky;
+            top: 0;
+            z-index: 60;
+        }
+        .simple-nav__inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 20px;
+            min-height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .simple-nav__left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .simple-nav__link {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 12px;
+            border-radius: 8px;
+            color: #e6eefc;
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background .15s, color .15s;
+        }
+        .simple-nav__link:hover {
+            background: rgba(20, 184, 166, 0.16);
+            color: #5eead4;
+        }
+        .simple-nav__link.is-active {
+            background: rgba(20, 184, 166, 0.2);
+            color: #5eead4;
+        }
+
+        .simple-more {
+            position: relative;
+        }
+        .simple-more__toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 8px;
+            color: #e6eefc;
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+        }
+        .simple-more__toggle:hover {
+            background: rgba(20, 184, 166, 0.16);
+            color: #5eead4;
+        }
+        .simple-more__menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: calc(100% + 6px);
+            min-width: 210px;
+            background: #ffffff;
+            border: 1px solid #e5e9f2;
+            border-radius: 10px;
+            box-shadow: 0 12px 30px rgba(13, 18, 43, 0.18);
+            padding: 6px;
+            z-index: 80;
+        }
+        .simple-more.is-open .simple-more__menu {
+            display: block;
+        }
+        .simple-more__menu a {
+            display: block;
+            padding: 8px 12px;
+            border-radius: 7px;
+            color: #1a1a2e;
+            font-size: 0.86rem;
+            font-weight: 500;
+            text-decoration: none;
+        }
+        .simple-more__menu a:hover {
+            background: #f1f5ff;
+            color: #0f766e;
+        }
+        .simple-more__menu a.is-current {
+            color: #ff5722;
+            font-weight: 700;
+        }
+
+        /* Existing hub styles */
         .term-hero {
             background: radial-gradient(circle at top left, #1b2a5e 0%, #0d122b 62%);
             color: #ffffff;
@@ -180,7 +297,7 @@
         }
         .hub-card:hover .hub-cta { color: #14b8a6; }
 
-        /* Color variants for branch cards (kept, without color names in text) */
+        /* Color variants (kept, no color names in badges) */
         .hub-card.is-eng { border-left-color: #0f766e; }
         .hub-card.is-eng .hub-tag { background: #0f766e; }
         .hub-card.is-eng .hub-count { color: #0f766e; background: #ecfdf5; border-color: #99f6e4; }
@@ -224,96 +341,36 @@
         @media (max-width: 600px) {
             .term-hero h1 { font-size: 1.65rem; }
             .hub-grid { grid-template-columns: 1fr; }
+            .main-content { padding-bottom: 64px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Top Utility Bar -->
-    <div class="top-bar">
-        <div class="container top-bar-inner">
-            <span class="date">Global edition</span>
-            <div class="utility-links">
-                <a href="#" class="js-link" data-name="List your institution">List your institution</a>
-                <a href="#" class="js-link" data-name="Write for us">Write for us</a>
-                <a href="#" class="js-link" data-name="Submit a PR">Submit a PR</a>
-                <a href="#" class="js-link" data-name="Advertise">Advertise</a>
-                <a href="#" class="js-link" data-name="Get the app">Get the app</a>
+    <!-- Simplified Nav: Home + Forensic Terminologies + More -->
+    <header class="simple-nav">
+        <div class="simple-nav__inner">
+            <div class="simple-nav__left">
+                <a href="index.html" class="simple-nav__link">Home</a>
+                <a href="terminologies.html" class="simple-nav__link is-active">Forensic Terminologies</a>
             </div>
-        </div>
-    </div>
 
-    <!-- Main Header -->
-    <header class="main-header">
-        <div class="container header-inner">
-            <a href="index.html" class="logo" style="text-decoration: none;">
-                <img src="logo.jpeg" alt="Forensic Connect Logo" class="header-logo">
-                <span class="logo-text">FORENSIC CONNECT</span>
-            </a>
-            <div class="search-container">
-                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-                <input type="text" id="search-input" placeholder="Search news, articles, researchers, jobs">
-            </div>
-            <div class="header-actions">
-                <a href="#" class="sign-in js-link" data-name="Sign in">Sign in</a>
-                <a href="#" class="btn btn-orange js-link" data-name="Subscribe">Subscribe free</a>
-            </div>
-            <button class="hamburger" type="button" aria-label="Open menu" aria-controls="main-navigation" aria-expanded="false">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </header>
-
-    <!-- Navigation Bar -->
-    <nav class="main-nav" id="main-navigation">
-        <div class="container nav-inner">
-            <div class="nav-left-links">
-                <a href="index.html">Home</a>
-                <a href="about.html">About</a>
-                <div class="nav-dropdown">
-                    <a href="forensicbranches.html" class="dropdown-toggle">Forensic Branches &#9662;</a>
-                    <div class="dropdown-menu">
-                        <a href="forensicbranches.html" style="font-weight: bold; color:#ff5722; border-bottom: 2px solid #eee;">View All Branches &rarr;</a>
-                        <a href="forensicbranches.html#digital-forensics">Digital Forensics</a>
-                        <a href="forensicbranches.html#forensic-pathology">Forensic Pathology</a>
-                        <a href="forensicbranches.html#crime-scene">Crime Scene Investigation</a>
-                        <a href="forensicbranches.html#criminalistics">Criminalistics</a>
-                        <a href="forensicbranches.html#forensic-psychology">Forensic Psychology</a>
-                        <a href="forensicbranches.html#data-science">Data Science</a>
-                        <a href="forensicbranches.html#bioinformatics">Bioinformatics</a>
-                        <a href="forensicbranches.html#forensic-engineering">Forensic Engineering</a>
-                        <a href="forensicbranches.html#environmental-forensics">Environmental Forensics</a>
-                        <a href="forensicbranches.html#forensic-toxicology">Forensic Toxicology</a>
-                        <a href="forensicbranches.html#forensic-chemistry">Forensic Chemistry</a>
-                        <a href="forensicbranches.html#forensic-biology">Forensic Biology</a>
-                    </div>
-                </div>
-                <a href="interviews.html">Interviews</a>
-                <a href="webinars.html">Webinars</a>
-                <a href="#" class="js-link" data-name="FC Talks">FC Talks</a>
-                <a href="#" class="js-link" data-name="Events">Events</a>
-                <a href="article.html">Articles</a>
-                <a href="resources.html">Resources</a>
-            </div>
-            <div class="nav-dropdown nav-more-dropdown">
-                <a href="javascript:void(0);" class="dropdown-toggle">
-                    More <span class="hamburger-icon">&#9776;</span>
-                </a>
-                <div class="dropdown-menu dropdown-menu-right">
+            <div class="simple-more" id="simple-more">
+                <button type="button" class="simple-more__toggle" id="simple-more-toggle" aria-expanded="false" aria-controls="simple-more-menu">
+                    More &#9776;
+                </button>
+                <div class="simple-more__menu" id="simple-more-menu">
                     <a href="blogs.html">Blogs</a>
                     <a href="#" class="js-link" data-name="Writing">Writing</a>
                     <a href="book-club.html">Book Club</a>
-                    <a href="terminologies.html" style="color:#ff5722; font-weight:600;">Terminologies 101</a>
+                    <a href="terminologies.html" class="is-current">Terminologies 101</a>
                     <a href="#" class="js-link" data-name="Watch List">Watch List</a>
                     <a href="research.html">Research</a>
                     <a href="learning-hub.html">External Learning Sites</a>
                 </div>
             </div>
         </div>
-    </nav>
+    </header>
 
     <!-- Main Content -->
     <main class="container main-content">
@@ -500,105 +557,6 @@
 
     </main>
 
-    <!-- Dark Footer -->
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-top">
-                <div class="footer-brand" id="connect">
-                    <a href="index.html" class="logo" style="text-decoration: none;">
-                        <img src="logo2.png" alt="Forensic Connect Logo" class="footer-logo">
-                    </a>
-                    <p>
-                        The community platform for forensic science students in Africa.
-                        We connect students with resources, knowledge, and opportunities
-                        to bridge the gap between university and the professional world.
-                    </p>
-                    <div class="footer-socials">
-                        <a href="https://wa.me/254714637744" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
-                        <a href="https://whatsapp.com/channel/0029VbE1vyG8F2pDHZdVBX3q" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a>
-                        <a href="https://www.linkedin.com/in/forensic-connect-africa-04a340456" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                        <a href="https://www.youtube.com/@forensicconnectafrica" target="_blank" rel="noopener noreferrer">YouTube</a>
-                        <a href="https://x.com/forensicconnect" target="_blank" rel="noopener noreferrer">X</a>
-                        <a href="https://www.facebook.com/profile.php?id=61597588051922" target="_blank" rel="noopener noreferrer">Facebook</a>
-                        <a href="https://www.instagram.com/forensicconnectafrica/" target="_blank" rel="noopener noreferrer">Instagram</a>
-                        <a href="https://www.tiktok.com/@forensicconnectafrica" target="_blank" rel="noopener noreferrer">TikTok</a>
-                        <a href="mailto:forensicconnect@outlook.com">Email Us</a>
-                    </div>
-                </div>
-                <div class="footer-newsletter">
-                    <h3>Stay in the loop</h3>
-                    <p>Join our growing community. Get the latest articles, field insights, and event updates directly in your inbox.</p>
-                    <form class="newsletter-form" id="newsletter-form">
-                        <input type="email" placeholder="Email address" required>
-                        <button type="submit" class="btn btn-orange">Subscribe</button>
-                    </form>
-                </div>
-            </div>
-            <div class="footer-links">
-                <div class="footer-col">
-                    <h4>Explore Fields</h4>
-                    <a href="explore-fields.html#biological">Biological &amp; DNA</a>
-                    <a href="explore-fields.html#chemical">Chemical &amp; Toxicology</a>
-                    <a href="explore-fields.html#digital">Digital &amp; Cyber</a>
-                    <a href="explore-fields.html#crime-scene">Crime Scene &amp; Field</a>
-                    <a href="explore-fields.html#medical">Medical &amp; Behavioral</a>
-                    <a href="explore-fields.html#financial">Financial &amp; Legal</a>
-                    <a href="explore-fields.html" class="view-all-link">View All 30+ Careers &rarr;</a>
-                </div>
-                <div class="footer-col">
-                    <h4>Learn &amp; Connect</h4>
-                    <a href="article.html">Articles &amp; Guides</a>
-                    <a href="webinars.html">Webinars &amp; Talks</a>
-                    <a href="#" class="js-link" data-name="Events calendar">Events Calendar</a>
-                    <a href="#" class="js-link" data-name="Institution directory">African Institutions</a>
-                </div>
-                <div class="footer-col">
-                    <h4>Community</h4>
-                    <a href="about.html">About Us</a>
-                    <a href="#" class="js-link" data-name="Write for us">Write for Us</a>
-                    <a href="contact.html">Contact Us</a>
-                    <a href="#connect">Join the Network</a>
-                </div>
-            </div>
-            <div class="footer-bottom-grid">
-                <div class="footer-faq">
-                    <h4>Frequently asked</h4>
-                    <details>
-                        <summary>What is Forensic Connect?</summary>
-                        <p>Forensic Connect is a network bridging the gap between students and professionals.</p>
-                    </details>
-                    <details>
-                        <summary>Who reads Forensic Connect?</summary>
-                        <p>Students, researchers, and practicing professionals in Africa and beyond.</p>
-                    </details>
-                    <details>
-                        <summary>Can I contribute an article?</summary>
-                        <p>Yes, we are always looking for insights from the field.</p>
-                    </details>
-                </div>
-                <div class="footer-contact">
-                    <h4>Contact</h4>
-                    <p>Forensic Connect<br>forensicconnect@outlook.com</p>
-                    <div class="contact-buttons">
-                        <a href="contact.html" class="btn btn-outline">Contact us</a>
-                        <a href="resources.html" class="btn btn-green">Access Resource Library</a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom-bar">
-                <div class="footer-copyright-text">
-                    &copy; 2026 Forensic Connect. All rights reserved. Connecting Dots, Elevating Science.
-                </div>
-                <div class="footer-legal-links">
-                    <a href="privacy-policy.html">Privacy policy</a>
-                    <a href="terms-of-use.html">Terms of use</a>
-                    <a href="cookie-policy.html">Cookie policy</a>
-                    <a href="#">Sitemap</a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
     <script src="script.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -607,6 +565,21 @@
             const hubSearch = document.getElementById('hub-search');
             const hubCards = document.querySelectorAll('#hub-grid .hub-card');
             const hubGrid = document.getElementById('hub-grid');
+
+            const moreWrap = document.getElementById('simple-more');
+            const moreToggle = document.getElementById('simple-more-toggle');
+
+            if (moreToggle) {
+                moreToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const open = moreWrap.classList.toggle('is-open');
+                    moreToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+                });
+                document.addEventListener('click', () => {
+                    moreWrap.classList.remove('is-open');
+                    moreToggle.setAttribute('aria-expanded', 'false');
+                });
+            }
 
             function activatePanel(targetId) {
                 const panel = document.getElementById(targetId);
