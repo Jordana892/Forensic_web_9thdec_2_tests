@@ -6,12 +6,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Forensic Terminologies 101 - Forensic Connect</title>
-    <meta name="description" content="Forensic Terminologies 101 by Forensic Connect. Explore forensic glossaries: Forensic Engineering, Digital Forensics, Crime Scene Investigation, Lab Techniques & Instrumentation, and more.">
+    <meta name="description" content="Forensic Terminologies 101 by Forensic Connect. Explore forensic glossaries: Forensic Engineering, Digital Forensics, Crime Scene Investigation, Lab Techniques & Instrumentation, Data Science & Bioinformatics, and more.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="styles.css">
 
     <style>
@@ -69,17 +68,11 @@
             margin-bottom: 30px;
             box-shadow: 0 6px 18px rgba(13, 18, 43, 0.06);
         }
-        .term-search-wrap {
-            position: relative;
-            margin-bottom: 16px;
-        }
+        .term-search-wrap { position: relative; margin-bottom: 16px; }
         .term-search-wrap input {
-            width: 100%;
-            padding: 13px 16px 13px 44px;
-            border: 1.5px solid #cfd8ea;
-            border-radius: 12px;
-            font-size: 1rem;
-            outline: none;
+            width: 100%; padding: 13px 16px 13px 44px;
+            border: 1.5px solid #cfd8ea; border-radius: 12px;
+            font-size: 1rem; outline: none;
             transition: border-color 0.2s, box-shadow 0.2s;
             box-sizing: border-box;
         }
@@ -88,115 +81,68 @@
             box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.14);
         }
         .term-search-wrap svg {
-            position: absolute;
-            left: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #6b7694;
+            position: absolute; left: 15px; top: 50%;
+            transform: translateY(-50%); color: #6b7694;
         }
 
-        .branch-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
+        .branch-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
         .branch-tab {
-            padding: 8px 15px;
-            border-radius: 999px;
-            border: 1.5px solid #d7dfee;
-            background: #f7f9fc;
-            color: #1a1a2e;
-            font-size: 0.88rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
+            padding: 8px 15px; border-radius: 999px;
+            border: 1.5px solid #d7dfee; background: #f7f9fc;
+            color: #1a1a2e; font-size: 0.88rem; font-weight: 600;
+            cursor: pointer; transition: all 0.2s ease;
+            text-decoration: none; display: inline-flex;
+            align-items: center; gap: 6px;
         }
         .branch-tab:hover {
-            border-color: #0f766e;
-            color: #0f766e;
-            background: var(--fc-accent-soft);
-            transform: translateY(-1px);
+            border-color: #0f766e; color: #0f766e;
+            background: var(--fc-accent-soft); transform: translateY(-1px);
         }
         .branch-tab.active {
-            background: #0f766e;
-            border-color: #0f766e;
-            color: #ffffff;
+            background: #0f766e; border-color: #0f766e; color: #ffffff;
             box-shadow: 0 4px 12px rgba(15, 118, 110, 0.35);
         }
 
-        .branch-panel {
-            display: none;
-            animation: fadeIn 0.25s ease-in-out;
-        }
+        .branch-panel { display: none; animation: fadeIn 0.25s ease-in-out; }
         .branch-panel.active { display: block; }
-
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         .branch-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 22px;
-            padding-bottom: 14px;
-            border-bottom: 3px solid #eef1f7;
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 10px; margin-bottom: 22px;
+            padding-bottom: 14px; border-bottom: 3px solid #eef1f7;
             position: relative;
         }
         .branch-header::after {
-            content: "";
-            position: absolute;
-            bottom: -3px;
-            left: 0;
-            width: 90px;
-            height: 3px;
-            background: #0f766e;
-            border-radius: 2px;
+            content: ""; position: absolute; bottom: -3px; left: 0;
+            width: 90px; height: 3px; background: #0f766e; border-radius: 2px;
         }
         .branch-header h2 {
-            font-family: 'Poppins', sans-serif;
-            color: var(--fc-navy);
-            margin: 0;
-            font-size: 1.65rem;
+            font-family: 'Poppins', sans-serif; color: var(--fc-navy);
+            margin: 0; font-size: 1.65rem;
         }
         .part-pill {
-            background: #0f766e;
-            color: #fff;
-            padding: 6px 14px;
-            border-radius: 999px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 0.4px;
-            box-shadow: 0 3px 10px rgba(15, 118, 110, 0.3);
+            background: #0f766e; color: #fff; padding: 6px 14px;
+            border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+            letter-spacing: 0.4px; box-shadow: 0 3px 10px rgba(15, 118, 110, 0.3);
         }
 
-        /* Page-link cards */
         .hub-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-            gap: 18px;
-            margin-top: 8px;
+            gap: 18px; margin-top: 8px;
         }
         .hub-card {
-            position: relative;
-            background: #ffffff;
-            border: 1px solid #e8ecf5;
-            border-left: 6px solid var(--fc-accent);
-            border-radius: 12px;
-            padding: 20px 20px 18px 22px;
+            position: relative; background: #ffffff;
+            border: 1px solid #e8ecf5; border-left: 6px solid var(--fc-accent);
+            border-radius: 12px; padding: 20px 20px 18px 22px;
             box-shadow: 0 3px 10px rgba(13, 18, 43, 0.05);
             transition: transform 0.18s ease, box-shadow 0.18s ease, border-left-color 0.18s ease;
-            text-decoration: none;
-            color: inherit;
-            display: flex;
-            flex-direction: column;
+            text-decoration: none; color: inherit;
+            display: flex; flex-direction: column;
         }
         .hub-card:hover {
             transform: translateY(-3px);
@@ -204,91 +150,75 @@
             border-left-color: var(--fc-accent-bright);
         }
         .hub-card-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 10px;
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 8px; margin-bottom: 10px;
         }
         .hub-tag {
-            display: inline-block;
-            font-size: 0.68rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            background: #0f766e;
-            color: #fff;
-            padding: 4px 10px;
-            border-radius: 999px;
+            display: inline-block; font-size: 0.68rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.5px;
+            background: #0f766e; color: #fff;
+            padding: 4px 10px; border-radius: 999px;
             box-shadow: 0 2px 6px rgba(15, 118, 110, 0.28);
         }
         .hub-count {
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: #0f766e;
-            background: var(--fc-accent-soft);
+            font-family: 'Poppins', sans-serif; font-size: 0.72rem;
+            font-weight: 700; color: #0f766e; background: var(--fc-accent-soft);
             border: 1px solid var(--fc-accent-border);
-            padding: 2px 8px;
-            border-radius: 6px;
-            flex-shrink: 0;
+            padding: 2px 8px; border-radius: 6px; flex-shrink: 0;
         }
         .hub-card h3 {
-            margin: 0 0 8px;
-            font-size: 1.12rem;
-            color: var(--fc-navy);
-            font-family: 'Poppins', sans-serif;
-            line-height: 1.35;
+            margin: 0 0 8px; font-size: 1.12rem; color: var(--fc-navy);
+            font-family: 'Poppins', sans-serif; line-height: 1.35;
         }
         .hub-card p {
-            margin: 0 0 14px;
-            color: #4b5568;
-            font-size: 0.94rem;
-            line-height: 1.55;
-            flex-grow: 1;
+            margin: 0 0 14px; color: #4b5568;
+            font-size: 0.94rem; line-height: 1.55; flex-grow: 1;
         }
         .hub-card .hub-cta {
-            font-size: 0.86rem;
-            font-weight: 700;
-            color: #0f766e;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
+            font-size: 0.86rem; font-weight: 700; color: #0f766e;
+            display: inline-flex; align-items: center; gap: 6px;
         }
         .hub-card:hover .hub-cta { color: #14b8a6; }
 
-        /* Color variants for branch cards */
+        /* Color variants for branch cards (kept, without color names in text) */
         .hub-card.is-eng { border-left-color: #0f766e; }
+        .hub-card.is-eng .hub-tag { background: #0f766e; }
+        .hub-card.is-eng .hub-count { color: #0f766e; background: #ecfdf5; border-color: #99f6e4; }
+        .hub-card.is-eng .hub-cta { color: #0f766e; }
+
         .hub-card.is-digital { border-left-color: #4DA3FF; }
         .hub-card.is-digital .hub-tag { background: #4DA3FF; box-shadow: 0 2px 6px rgba(77,163,255,.3); }
         .hub-card.is-digital .hub-count { color: #0A2540; background: #eaf4ff; border-color: #b9d8ff; }
         .hub-card.is-digital .hub-cta { color: #2B7FD4; }
+        .hub-card.is-digital:hover { border-left-color: #7cc0ff; box-shadow: 0 12px 26px rgba(77,163,255,.18); }
+
         .hub-card.is-csi { border-left-color: #007FFF; }
         .hub-card.is-csi .hub-tag { background: #007FFF; box-shadow: 0 2px 6px rgba(0,127,255,.3); }
         .hub-card.is-csi .hub-count { color: #0A2540; background: #eaf4ff; border-color: #b9d8ff; }
         .hub-card.is-csi .hub-cta { color: #0059b3; }
+        .hub-card.is-csi:hover { border-left-color: #4da6ff; box-shadow: 0 12px 26px rgba(0,127,255,.18); }
+
         .hub-card.is-lab { border-left-color: #EC4899; }
         .hub-card.is-lab .hub-tag { background: #EC4899; box-shadow: 0 2px 6px rgba(236,72,153,.3); }
         .hub-card.is-lab .hub-count { color: #3B0764; background: #FDF2F8; border-color: #f9a8d4; }
         .hub-card.is-lab .hub-cta { color: #BE185D; }
+        .hub-card.is-lab:hover { border-left-color: #f472b6; box-shadow: 0 12px 26px rgba(236,72,153,.18); }
+
+        .hub-card.is-ds { border-left-color: #38BDF8; }
+        .hub-card.is-ds .hub-tag { background: #38BDF8; box-shadow: 0 2px 6px rgba(56,189,248,.3); }
+        .hub-card.is-ds .hub-count { color: #071B33; background: #e8f6ff; border-color: #bae6fd; }
+        .hub-card.is-ds .hub-cta { color: #0284C7; }
+        .hub-card.is-ds:hover { border-left-color: #7dd3fc; box-shadow: 0 12px 26px rgba(56,189,248,.18); }
 
         .coming-soon-box {
-            background: #f8faff;
-            border: 1.5px dashed #b9c6e4;
-            border-radius: 14px;
-            padding: 42px 24px;
-            text-align: center;
+            background: #f8faff; border: 1.5px dashed #b9c6e4;
+            border-radius: 14px; padding: 42px 24px; text-align: center;
         }
         .coming-soon-box h3 {
-            margin-top: 0;
-            color: var(--fc-navy);
-            font-family: 'Poppins', sans-serif;
+            margin-top: 0; color: var(--fc-navy); font-family: 'Poppins', sans-serif;
         }
         .coming-soon-box p {
-            color: #55617c;
-            max-width: 560px;
-            margin: 0 auto 20px;
-            line-height: 1.6;
+            color: #55617c; max-width: 560px; margin: 0 auto 20px; line-height: 1.6;
         }
 
         @media (max-width: 600px) {
@@ -388,24 +318,22 @@
     <!-- Main Content -->
     <main class="container main-content">
 
-        <!-- Hero -->
         <section class="term-hero">
             <span class="badge">Terminologies 101</span>
             <h1>Forensic Terminologies Hub</h1>
             <p>
-                Pick a forensic discipline below. Each branch now opens its own dedicated glossary page—complete
-                with search, filters, numbered terms, and references—so everything stays focused and easy to study.
+                Pick a forensic discipline below. Each glossary opens its own dedicated page—complete with search,
+                filters, numbered terms, and references—so everything stays focused and easy to study.
             </p>
         </section>
 
-        <!-- Controls: quick branch tabs -->
         <section class="term-controls">
             <div class="term-search-wrap">
                 <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
                     <circle cx="11" cy="11" r="8"></circle>
                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
-                <input type="text" id="hub-search" placeholder="Filter branches (e.g., engineering, digital, crime scene, lab, toxicology)...">
+                <input type="text" id="hub-search" placeholder="Filter branches (e.g., engineering, digital, crime scene, lab, data science)...">
             </div>
 
             <div class="branch-tabs" id="branch-tabs">
@@ -413,6 +341,7 @@
                 <a href="digital-forensics.html" class="branch-tab" style="border-color:#4DA3FF; color:#0A2540; background:#eaf4ff;">Digital Forensics →</a>
                 <a href="crime-scene.html" class="branch-tab" style="border-color:#007FFF; color:#0059b3; background:#eaf4ff;">Crime Scene Investigation →</a>
                 <a href="lab_techniques_Instrumentation.html" class="branch-tab" style="border-color:#EC4899; color:#3B0764; background:#FDF2F8;">Lab Techniques &amp; Instrumentation →</a>
+                <a href="data-science-terminologies.html" class="branch-tab" style="border-color:#38BDF8; color:#071B33; background:#e8f6ff;">Data Science &amp; Bioinformatics →</a>
                 <a href="#forensic-pathology" class="branch-tab">Forensic Pathology</a>
                 <a href="#criminalistics" class="branch-tab">Criminalistics</a>
                 <a href="#forensic-psychology" class="branch-tab">Forensic Psychology</a>
@@ -420,11 +349,9 @@
                 <a href="#forensic-biology" class="branch-tab">Forensic Biology</a>
                 <a href="#forensic-chemistry" class="branch-tab">Forensic Chemistry</a>
                 <a href="#environmental-forensics" class="branch-tab">Environmental Forensics</a>
-                <a href="data-science-terminologies.html" class="branch-tab">Data Science &amp; Bioinformatics →</a>
             </div>
         </section>
 
-        <!-- AVAILABLE PAGE CARDS -->
         <section id="forensic-engineering" class="branch-panel active">
             <div class="branch-header">
                 <h2>Available Glossaries</h2>
@@ -433,10 +360,9 @@
 
             <div class="hub-grid" id="hub-grid">
 
-                <!-- Forensic Engineering -->
                 <a href="forensic-engineering.html" class="hub-card is-eng">
                     <div class="hub-card-top">
-                        <span class="hub-tag">Teal · 118 Terms</span>
+                        <span class="hub-tag">118 Terms</span>
                         <span class="hub-count">01</span>
                     </div>
                     <h3>Forensic Engineering</h3>
@@ -444,10 +370,9 @@
                     <span class="hub-cta">Open Forensic Engineering Glossary →</span>
                 </a>
 
-                <!-- Digital Forensics -->
                 <a href="digital-forensics.html" class="hub-card is-digital">
                     <div class="hub-card-top">
-                        <span class="hub-tag">Ice Blue · 200 Terms</span>
+                        <span class="hub-tag">200 Terms</span>
                         <span class="hub-count">02</span>
                     </div>
                     <h3>Digital Forensics</h3>
@@ -455,10 +380,9 @@
                     <span class="hub-cta">Open Digital Forensics Glossary →</span>
                 </a>
 
-                <!-- Crime Scene Investigation -->
                 <a href="crime-scene.html" class="hub-card is-csi">
                     <div class="hub-card-top">
-                        <span class="hub-tag">Azure · 100 Terms</span>
+                        <span class="hub-tag">100 Terms</span>
                         <span class="hub-count">03</span>
                     </div>
                     <h3>Crime Scene Investigation</h3>
@@ -466,10 +390,9 @@
                     <span class="hub-cta">Open Crime Scene Glossary →</span>
                 </a>
 
-                <!-- Lab Techniques & Instrumentation -->
                 <a href="lab_techniques_Instrumentation.html" class="hub-card is-lab">
                     <div class="hub-card-top">
-                        <span class="hub-tag">Deep Purple · 200 Terms</span>
+                        <span class="hub-tag">200 Terms</span>
                         <span class="hub-count">04</span>
                     </div>
                     <h3>Forensic Lab Techniques &amp; Instrumentation</h3>
@@ -477,8 +400,7 @@
                     <span class="hub-cta">Open Lab Techniques Glossary →</span>
                 </a>
 
-                <!-- Data Science & Bioinformatics -->
-                <a href="data-science-terminologies.html" class="hub-card is-digital">
+                <a href="data-science-terminologies.html" class="hub-card is-ds">
                     <div class="hub-card-top">
                         <span class="hub-tag">100 Terms</span>
                         <span class="hub-count">05</span>
@@ -578,7 +500,7 @@
 
     </main>
 
-    <!-- Dark Footer Section (unchanged from your original) -->
+    <!-- Dark Footer -->
     <footer class="site-footer">
         <div class="container">
             <div class="footer-top">
