@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forensic Lab Techniques & Instrumentation · Terminologies 101</title>
+    <meta name="description" content="200 essential laboratory techniques and instrumentation terms for forensic scientists—curated from the Handbook of Analytical Techniques for Forensic Samples and GBI crime lab practice.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Main Stylesheet (relative to your site) -->
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* ============================================================
+           LAB TECHNIQUES HUB — Plum & Blush theme
+           Primary deep: #3B0764
+           Soft background: #FDF2F8
+           Accent bright: #EC4899
+        ============================================================ */
+        :root {
+            --lab-primary: #3B0764;
+            --lab-soft: #FDF2F8;
+            --lab-accent: #EC4899;
+            --lab-navy: #1A0B2E;
+            --lab-border: #FBCFE8;
+            --lab-bg-card: #FFFFFF;
+            --lab-text: #2D1B3A;
+            --lab-muted: #6B4E7A;
+        }
+
+        /* HERO */
+        .lab-hero {
+            background: radial-gradient(circle at top left, #4C1D95 0%, #2E1065 72%);
+            color: #ffffff;
+            padding: 54px 24px;
+            border-radius: 18px;
+            margin: 30px 0;
+            text-align: center;
+            border-bottom: 6px solid var(--lab-accent);
+            box-shadow: 0 14px 40px rgba(59, 7, 100, 0.28);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lab-hero::after {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            background: radial-gradient(circle, rgba(236,72,153,0.22) 0%, transparent 70%);
+            top: -140px;
+            right: -100px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .lab-hero .badge {
+            display: inline-block;
+            background: var(--lab-accent);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 7px 20px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 16px rgba(236, 72, 153, 0.45);
+        }
+
+        .lab-hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.4rem;
+            margin: 0 0 12px;
+            color: #fff;
+            letter-spacing: -0.6px;
+            line-height: 1.2;
+        }
+
+        .lab-hero h1 span {
+            color: #F9A8D4;
+        }
+
+        .lab-hero p {
+            max-width: 760px;
+            margin: 0 auto;
+            color: #E9D5FF;
+            line-height: 1.65;
+            font-size: 1.02rem;
+        }
+
+        /* CONTROLS */
+        .lab-controls {
+            background: #ffffff;
+            border: 1px solid #F3E8FF;
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 30px;
+            box-shadow: 0 6px 18px rgba(59, 7, 100, 0.07);
+        }
+
+        .lab-search-wrap {
+            position: relative;
+            margin-bottom: 18px;
+        }
+
+        .lab-search-wrap input {
+            width: 100%;
+            padding: 13px 16px 13px 46px;
+            border: 1.5px solid #E9D5FF;
+            border-radius: 12px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            box-sizing: border-box;
+            background: var(--lab-soft);
+            color: var(--lab-text);
+        }
+
+        .lab-search-wrap input:focus {
+            border-color: var(--lab-accent);
+            box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.18);
+            background: #fff;
+        }
+
+        .lab-search-wrap input::placeholder {
+            color: #A78BFA;
+        }
+
+        .lab-search-wrap svg {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--lab-primary);
+        }
+
+        /* CATEGORY TABS */
+        .lab-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .lab-tab {
+            padding: 8px 18px;
+            border-radius: 999px;
+            border: 1.5px solid #E9D5FF;
+            background: #FDF2F8;
+            color: var(--lab-primary);
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .lab-tab:hover {
+            border-color: var(--lab-accent);
+            color: #BE185D;
+            background: #FCE7F3;
+        }
+
+        .lab-tab.active {
+            background: var(--lab-primary);
+            border-color: var(--lab-primary);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(59, 7, 100, 0.35);
+        }
+
+        /* GRID */
+        .term-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 18px;
+        }
+
+        /* CARD */
+        .term-card {
+            position: relative;
+            background: var(--lab-bg-card);
+            border: 1px solid #F3E8FF;
+            border-left: 6px solid var(--lab-accent);
+            border-radius: 14px;
+            padding: 18px 18px 16px 20px;
+            box-shadow: 0 3px 12px rgba(59, 7, 100, 0.05);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-left-color 0.18s ease;
+            overflow: hidden;
+        }
+
+        .term-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--lab-accent);
+            opacity: 0;
+            transition: opacity 0.18s ease;
+        }
+
+        .term-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 26px rgba(236, 72, 153, 0.18);
+            border-left-color: var(--lab-primary);
+        }
+
+        .term-card:hover::before {
+            opacity: 1;
+        }
+
+        .term-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .term-tag {
+            display: inline-block;
+            font-size: 0.66rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: var(--lab-primary);
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 999px;
+            box-shadow: 0 2px 6px rgba(59, 7, 100, 0.3);
+        }
+
+        .term-num {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--lab-primary);
+            background: var(--lab-soft);
+            border: 1px solid #FBCFE8;
+            padding: 2px 8px;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        .term-card h3 {
+            margin: 0 0 8px;
+            font-size: 1.08rem;
+            color: var(--lab-navy);
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.35;
+        }
+
+        .term-card p {
+            margin: 0;
+            color: var(--lab-muted);
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
+        /* META / SOURCE */
+        .lab-source {
+            margin-top: 14px;
+            padding-top: 10px;
+            border-top: 1px dashed #F3E8FF;
+            font-size: 0.72rem;
+            color: #9D7DB5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .lab-source span {
+            background: #FDF2F8;
+            padding: 2px 8px;
+            border-radius: 6px;
+            color: var(--lab-primary);
+            font-weight: 600;
+        }
+
+        /* NO RESULTS */
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--lab-muted);
+            font-style: italic;
+            background: #FDF2F8;
+            border-radius: 14px;
+            border: 1px dashed #FBCFE8;
+        }
+
+        /* BACK LINK */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--lab-primary);
+            font-weight: 600;
+            text-decoration: none;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .back-link:hover {
+            color: var(--lab-accent);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .lab-hero h1 { font-size: 1.7rem; }
+            .term-grid { grid-template-columns: 1fr; }
+            .term-card { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Utility Bar (same as terminologies.html) -->
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <span class="date">Global edition</span>
+            <div class="utility-links">
+                <a href="#" class="js-link" data-name="List your institution">List your institution</a>
+                <a href="#" class="js-link" data-name="Write for us">Write for us</a>
+                <a href="#" class="js-link" data-name="Submit a PR">Submit a PR</a>
+                <a href="#" class="js-link" data-name="Advertise">Advertise</a>
+                <a href="#" class="js-link" data-name="Get the app">Get the app</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo" style="text-decoration: none;">
+                <img src="logo.jpeg" alt="Forensic Connect Logo" class="header-logo">
+                <span class="logo-text">FORENSIC CONNECT</span>
+            </a>
+
+            <div class="search-container">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="search-input" placeholder="Search news, articles, researchers, jobs">
+            </div>
+
+            <div class="header-actions">
+                <a href="#" class="sign-in js-link" data-name="Sign in">Sign in</a>
+                <a href="#" class="btn btn-orange js-link" data-name="Subscribe">Subscribe free</a>
+            </div>
+
+            <button class="hamburger" type="button" aria-label="Open menu" aria-controls="main-navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Navigation Bar (identical to terminologies.html) -->
+    <nav class="main-nav" id="main-navigation">
+        <div class="container nav-inner">
+            <div class="nav-left-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+
+                <div class="nav-dropdown">
+                    <a href="forensicbranches.html" class="dropdown-toggle">Forensic Branches &#9662;</a>
+                    <div class="dropdown-menu">
+                        <a href="forensicbranches.html" style="font-weight: bold; color:#ff5722; border-bottom: 2px solid #eee;">View All Branches &rarr;</a>
+                        <a href="forensicbranches.html#digital-forensics">Digital Forensics</a>
+                        <a href="forensicbranches.html#forensic-pathology">Forensic Pathology</a>
+                        <a href="forensicbranches.html#crime-scene">Crime Scene Investigation</a>
+                        <a href="forensicbranches.html#criminalistics">Criminalistics</a>
+                        <a href="forensicbranches.html#forensic-psychology">Forensic Psychology</a>
+                        <a href="forensicbranches.html#data-science">Data Science</a>
+                        <a href="forensicbranches.html#bioinformatics">Bioinformatics</a>
+                        <a href="forensicbranches.html#forensic-engineering">Forensic Engineering</a>
+                        <a href="forensicbranches.html#environmental-forensics">Environmental Forensics</a>
+                        <a href="forensicbranches.html#forensic-toxicology">Forensic Toxicology</a>
+                        <a href="forensicbranches.html#forensic-chemistry">Forensic Chemistry</a>
+                        <a href="forensicbranches.html#forensic-biology">Forensic Biology</a>
+                    </div>
+                </div>
+
+                <a href="interviews.html">Interviews</a>
+                <a href="webinars.html">Webinars</a>
+                <a href="#" class="js-link" data-name="FC Talks">FC Talks</a>
+                <a href="#" class="js-link" data-name="Events">Events</a>
+                <a href="article.html">Articles</a>
+                <a href="resources.html">Resources</a>
+            </div>
+
+            <div class="nav-dropdown nav-more-dropdown">
+                <a href="javascript:void(0);" class="dropdown-toggle">
+                    More <span class="hamburger-icon">&#9776;</span>
+                </a>
+                <div class="dropdown-menu dropdown-menu-right">
+                    <a href="blogs.html">Blogs</a>
+                    <a href="#" class="js-link" data-name="Writing">Writing</a>
+                    <a href="book-club.html">Book Club</a>
+                    <a href="terminologies.html" style="color:#ff5722; font-weight:600;">Terminologies 101</a>
+                    <a href="lab_techniques_Instrumentation.html" style="color:#EC4899; font-weight:600;">Lab Techniques & Instrumentation</a>
+                    <a href="#" class="js-link" data-name="Watch List">Watch List</a>
+                    <a href="research.html">Research</a>
+                    <a href="learning-hub.html">External Learning Sites</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="container main-content">
+
+        <a href="terminologies.html" class="back-link">&larr; Back to Terminologies 101 Hub</a>
+
+        <!-- HERO -->
+        <section class="lab-hero">
+            <span class="badge">Terminologies 101 · Lab Series</span>
+            <h1>Forensic Lab Techniques <span>&</span> Instrumentation</h1>
+            <p>
+                200 essential laboratory methods, analytical instruments, and quality terms—
+                curated from the <em>Handbook of Analytical Techniques for Forensic Samples</em>
+                and real-world GBI crime lab practice. Search, filter, and master the analytical toolbox.
+            </p>
+        </section>
+
+        <!-- CONTROLS -->
+        <section class="lab-controls">
+            <div class="lab-search-wrap">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="lab-search" placeholder="Search 200 lab terms (e.g., GC-MS, PCR, SEM-EDS, pipetting, validation, SPE, chromatography)...">
+            </div>
+
+            <div class="lab-tabs" id="lab-tabs">
+                <a href="#all" class="lab-tab active" data-cat="all">All 200</a>
+                <a href="#spectroscopy" class="lab-tab" data-cat="spectroscopy">Spectroscopy</a>
+                <a href="#chromatography" class="lab-tab" data-cat="chromatography">Chromatography</a>
+                <a href="#microscopy" class="lab-tab" data-cat="microscopy">Microscopy</a>
+                <a href="#molecular" class="lab-tab" data-cat="molecular">Molecular Biology</a>
+                <a href="#toxicology" class="lab-tab" data-cat="toxicology">Toxicology</a>
+                <a href="#chemistry" class="lab-tab" data-cat="chemistry">Forensic Chemistry</a>
+                <a href="#trace" class="lab-tab" data-cat="trace">Trace Evidence</a>
+                <a href="#quality" class="lab-tab" data-cat="quality">Quality & QA/QC</a>
+            </div>
+        </section>
+
+        <!-- GRID -->
+        <div class="term-grid" id="lab-grid">
+            <!-- Cards will be injected by JS -->
+        </div>
+
+        <div class="no-results" id="lab-no-results">No matching lab techniques or instrumentation terms found. Try another keyword or category.</div>
+
+        <div style="text-align:center; margin: 32px 0 18px;">
+            <p style="color: var(--lab-muted); font-size:0.9rem;">
+                <strong>Reference:</strong> <em>Handbook of Analytical Techniques for Forensic Samples: Current and Emerging Developments</em>
+                (Hussain, Rawtani, Pandey, Tharmavaram · Elsevier) &amp; GBI Crime Lab standard operating procedures.
+            </p>
+        </div>
+
+    </main>
+
+    <!-- FOOTER (same as terminologies.html) -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand" id="connect">
+                    <a href="index.html" class="logo" style="text-decoration: none;">
+                        <img src="logo2.png" alt="Forensic Connect Logo" class="footer-logo">
+                    </a>
+                    <p>
+                        The community platform for forensic science students in Africa.
+                        We connect students with resources, knowledge, and opportunities
+                        to bridge the gap between university and the professional world.
+                    </p>
+
+                    <div class="footer-socials">
+                        <a href="https://wa.me/254714637744" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+                        <a href="https://whatsapp.com/channel/0029VbE1vyG8F2pDHZdVBX3q" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a>
+                        <a href="https://www.linkedin.com/in/forensic-connect-africa-04a340456" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://www.youtube.com/@forensicconnectafrica" target="_blank" rel="noopener noreferrer">YouTube</a>
+                        <a href="https://x.com/forensicconnect" target="_blank" rel="noopener noreferrer">X</a>
+                        <a href="https://www.facebook.com/profile.php?id=61597588051922" target="_blank" rel="noopener noreferrer">Facebook</a>
+                        <a href="https://www.instagram.com/forensicconnectafrica/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                        <a href="https://www.tiktok.com/@forensicconnectafrica" target="_blank" rel="noopener noreferrer">TikTok</a>
+                        <a href="mailto:forensicconnect@outlook.com">Email Us</a>
+                    </div>
+                </div>
+
+                <div class="footer-newsletter">
+                    <h3>Stay in the loop</h3>
+                    <p>
+                        Join our growing community. Get the latest articles,
+                        field insights, and event updates directly in your inbox.
+                    </p>
+                    <form class="newsletter-form" id="newsletter-form">
+                        <input type="email" placeholder="Email address" required>
+                        <button type="submit" class="btn btn-orange">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>Explore Fields</h4>
+                    <a href="explore-fields.html#biological">Biological & DNA</a>
+                    <a href="explore-fields.html#chemical">Chemical & Toxicology</a>
+                    <a href="explore-fields.html#digital">Digital & Cyber</a>
+                    <a href="explore-fields.html#crime-scene">Crime Scene & Field</a>
+                    <a href="explore-fields.html#medical">Medical & Behavioral</a>
+                    <a href="explore-fields.html#financial">Financial & Legal</a>
+                    <a href="explore-fields.html" class="view-all-link">View All 30+ Careers &rarr;</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Learn & Connect</h4>
+                    <a href="article.html">Articles & Guides</a>
+                    <a href="webinars.html">Webinars & Talks</a>
+                    <a href="#" class="js-link" data-name="Events calendar">Events Calendar</a>
+                    <a href="#" class="js-link" data-name="Institution directory">African Institutions</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Community</h4>
+                    <a href="about.html">About Us</a>
+                    <a href="#" class="js-link" data-name="Write for us">Write for Us</a>
+                    <a href="contact.html">Contact Us</a>
+                    <a href="#connect">Join the Network</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom-grid">
+                <div class="footer-faq">
+                    <h4>Frequently asked</h4>
+                    <details>
+                        <summary>What is Forensic Connect?</summary>
+                        <p>Forensic Connect is a network bridging the gap between students and professionals.</p>
+                    </details>
+                    <details>
+                        <summary>Who reads Forensic Connect?</summary>
+                        <p>Students, researchers, and practicing professionals in Africa and beyond.</p>
+                    </details>
+                    <details>
+                        <summary>Can I contribute an article?</summary>
+                        <p>Yes, we are always looking for insights from the field.</p>
+                    </details>
+                </div>
+
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p>
+                        Forensic Connect<br>
+                        forensicconnect@outlook.com
+                    </p>
+                    <div class="contact-buttons">
+                        <a href="contact.html" class="btn btn-outline">Contact us</a>
+                        <a href="resources.html" class="btn btn-green">Access Resource Library</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom-bar">
+                <div class="footer-copyright-text">
+                    &copy; 2026 Forensic Connect. All rights reserved. Connecting Dots, Elevating Science.
+                </div>
+                <div class="footer-legal-links">
+                    <a href="privacy-policy.html">Privacy policy</a>
+                    <a href="terms-of-use.html">Terms of use</a>
+                    <a href="cookie-policy.html">Cookie policy</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <script>
+        (function() {
+            // ============================================================
+            // 200 FORENSIC LAB TECHNIQUES & INSTRUMENTATION TERMS
+            // Curated from Handbook of Analytical Techniques for Forensic Samples
+            // (Hussain, Rawtani, Pandey, Tharmavaram · Elsevier)
+            // and GBI Crime Lab practice.
+            // ============================================================
+            const terms = [
+                // ---------- SPECTROSCOPY (1–35) ----------
+                { n: 1, tag: "Spectroscopy", title: "UV-Vis Spectrophotometry", def: "Measures absorbance of ultraviolet and visible light to quantify or identify compounds, often in toxicology and trace analysis.", cat: "spectroscopy" },
+                { n: 2, tag: "Spectroscopy", title: "FTIR Spectroscopy", def: "Fourier-transform infrared spectroscopy identifies organic and inorganic functional groups by molecular vibrational absorption.", cat: "spectroscopy" },
+                { n: 3, tag: "Spectroscopy", title: "ATR-FTIR", def: "Attenuated total reflectance FTIR allows direct analysis of solid and liquid samples with minimal preparation.", cat: "spectroscopy" },
+                { n: 4, tag: "Spectroscopy", title: "Raman Spectroscopy", def: "Measures inelastic light scattering to provide molecular fingerprint information; non-destructive and water-compatible.", cat: "spectroscopy" },
+                { n: 5, tag: "Spectroscopy", title: "SERS", def: "Surface-enhanced Raman spectroscopy amplifies Raman signals using metallic nanostructures for trace detection.", cat: "spectroscopy" },
+                { n: 6, tag: "Spectroscopy", title: "Atomic Absorption Spectroscopy (AAS)", def: "Quantifies elemental concentrations by measuring light absorption by free atoms; common for heavy metals.", cat: "spectroscopy" },
+                { n: 7, tag: "Spectroscopy", title: "ICP-OES", def: "Inductively coupled plasma optical emission spectrometry for multi-element analysis at trace levels.", cat: "spectroscopy" },
+                { n: 8, tag: "Spectroscopy", title: "ICP-MS", def: "Inductively coupled plasma mass spectrometry provides ultra-trace elemental and isotopic analysis.", cat: "spectroscopy" },
+                { n: 9, tag: "Spectroscopy", title: "LIBS", def: "Laser-induced breakdown spectroscopy uses laser plasma emission for rapid elemental profiling.", cat: "spectroscopy" },
+                { n: 10, tag: "Spectroscopy", title: "XRF", def: "X-ray fluorescence identifies elemental composition non-destructively, useful for glass, metals, and pigments.", cat: "spectroscopy" },
+                { n: 11, tag: "Spectroscopy", title: "XRD", def: "X-ray diffraction identifies crystalline phases and minerals in forensic materials.", cat: "spectroscopy" },
+                { n: 12, tag: "Spectroscopy", title: "SEM-EDS", def: "Scanning electron microscopy with energy-dispersive X-ray spectroscopy for morphology and elemental microanalysis.", cat: "spectroscopy" },
+                { n: 13, tag: "Spectroscopy", title: "WDS", def: "Wavelength-dispersive spectroscopy provides high-resolution elemental analysis in electron microscopy.", cat: "spectroscopy" },
+                { n: 14, tag: "Spectroscopy", title: "NMR Spectroscopy", def: "Nuclear magnetic resonance identifies molecular structure; used for complex organic compounds.", cat: "spectroscopy" },
+                { n: 15, tag: "Spectroscopy", title: "Mass Spectrometry (MS)", def: "Measures mass-to-charge ratios of ions to identify and quantify molecules.", cat: "spectroscopy" },
+                { n: 16, tag: "Spectroscopy", title: "MALDI-TOF MS", def: "Matrix-assisted laser desorption/ionization time-of-flight MS for rapid profiling of biomolecules and polymers.", cat: "spectroscopy" },
+                { n: 17, tag: "Spectroscopy", title: "LC-MS/MS", def: "Liquid chromatography tandem mass spectrometry for sensitive quantification in toxicology and drug analysis.", cat: "spectroscopy" },
+                { n: 18, tag: "Spectroscopy", title: "GC-MS", def: "Gas chromatography–mass spectrometry separates and identifies volatile and semi-volatile compounds.", cat: "spectroscopy" },
+                { n: 19, tag: "Spectroscopy", title: "Flame Photometry", def: "Measures emission from excited atoms in a flame for elemental analysis, especially sodium and potassium.", cat: "spectroscopy" },
+                { n: 20, tag: "Spectroscopy", title: "Fluorescence Spectroscopy", def: "Measures emitted light from excited fluorophores; used for trace detection and biomolecular studies.", cat: "spectroscopy" },
+                { n: 21, tag: "Spectroscopy", title: "Chemiluminescence", def: "Detects light emitted from chemical reactions; common in presumptive blood tests and luminol.", cat: "spectroscopy" },
+                { n: 22, tag: "Spectroscopy", title: "Polarimetry", def: "Measures optical rotation of chiral compounds to identify and quantify enantiomers.", cat: "spectroscopy" },
+                { n: 23, tag: "Spectroscopy", title: "Refractometry", def: "Measures refractive index to identify liquids and assess purity.", cat: "spectroscopy" },
+                { n: 24, tag: "Spectroscopy", title: "Colorimetry", def: "Quantifies colored compounds by light absorption, often used in simple presumptive tests.", cat: "spectroscopy" },
+                { n: 25, tag: "Spectroscopy", title: "Turbidimetry", def: "Measures light scattering by suspended particles to assess turbidity and particle concentration.", cat: "spectroscopy" },
+                { n: 26, tag: "Spectroscopy", title: "Nephelometry", def: "Measures scattered light at an angle to quantify low-concentration suspended particles.", cat: "spectroscopy" },
+                { n: 27, tag: "Spectroscopy", title: "Emission Spectroscopy", def: "Analyzes light emitted by excited atoms to identify elements.", cat: "spectroscopy" },
+                { n: 28, tag: "Spectroscopy", title: "Absorption Spectroscopy", def: "Measures light absorbed by a sample as a function of wavelength.", cat: "spectroscopy" },
+                { n: 29, tag: "Spectroscopy", title: "Transmission Spectroscopy", def: "Analyzes light transmitted through a sample; common in IR and UV-Vis.", cat: "spectroscopy" },
+                { n: 30, tag: "Spectroscopy", title: "Reflectance Spectroscopy", def: "Measures light reflected from a surface; used for non-destructive analysis of solids.", cat: "spectroscopy" },
+                { n: 31, tag: "Spectroscopy", title: "Photoelectron Spectroscopy", def: "Measures electron energies to probe surface composition and electronic states.", cat: "spectroscopy" },
+                { n: 32, tag: "Spectroscopy", title: "Mössbauer Spectroscopy", def: "Probes iron-containing compounds via nuclear gamma-ray resonance.", cat: "spectroscopy" },
+                { n: 33, tag: "Spectroscopy", title: "Electron Paramagnetic Resonance (EPR)", def: "Detects unpaired electrons in radicals and transition-metal complexes.", cat: "spectroscopy" },
+                { n: 34, tag: "Spectroscopy", title: "Circular Dichroism", def: "Measures differential absorption of left- and right-circularly polarized light; used for biomolecular conformation.", cat: "spectroscopy" },
+                { n: 35, tag: "Spectroscopy", title: "Laser-Induced Fluorescence (LIF)", def: "Uses laser excitation for sensitive fluorescence detection in trace analysis.", cat: "spectroscopy" },
+
+                // ---------- CHROMATOGRAPHY (36–65) ----------
+                { n: 36, tag: "Chromatography", title: "Gas Chromatography (GC)", def: "Separates volatile compounds based on partitioning between a gas mobile phase and a stationary phase.", cat: "chromatography" },
+                { n: 37, tag: "Chromatography", title: "Liquid Chromatography (LC)", def: "Separates compounds in liquid mobile phase; foundational for non-volatile analytes.", cat: "chromatography" },
+                { n: 38, tag: "Chromatography", title: "High-Performance Liquid Chromatography (HPLC)", def: "High-pressure LC for efficient separation and quantification of complex mixtures.", cat: "chromatography" },
+                { n: 39, tag: "Chromatography", title: "Ultra-High-Performance LC (UHPLC)", def: "Sub-2-micron particle columns for faster, higher-resolution separations.", cat: "chromatography" },
+                { n: 40, tag: "Chromatography", title: "Thin-Layer Chromatography (TLC)", def: "Planar chromatography on a coated plate; rapid screening for drugs and inks.", cat: "chromatography" },
+                { n: 41, tag: "Chromatography", title: "Paper Chromatography", def: "Simple planar separation on cellulose paper; used in educational and preliminary analyses.", cat: "chromatography" },
+                { n: 42, tag: "Chromatography", title: "Column Chromatography", def: "Classical preparative separation using a packed column.", cat: "chromatography" },
+                { n: 43, tag: "Chromatography", title: "Size-Exclusion Chromatography (SEC)", def: "Separates molecules by size; used for polymers and proteins.", cat: "chromatography" },
+                { n: 44, tag: "Chromatography", title: "Ion-Exchange Chromatography", def: "Separates ionic species based on charge interactions with the stationary phase.", cat: "chromatography" },
+                { n: 45, tag: "Chromatography", title: "Affinity Chromatography", def: "Exploits specific biological interactions for selective purification.", cat: "chromatography" },
+                { n: 46, tag: "Chromatography", title: "Reversed-Phase HPLC", def: "Non-polar stationary phase with polar mobile phase; most common HPLC mode.", cat: "chromatography" },
+                { n: 47, tag: "Chromatography", title: "Normal-Phase HPLC", def: "Polar stationary phase with non-polar mobile phase for separating polar compounds.", cat: "chromatography" },
+                { n: 48, tag: "Chromatography", title: "Headspace GC", def: "Samples volatile compounds from the gas phase above a sample; used for fire debris and alcohol.", cat: "chromatography" },
+                { n: 49, tag: "Chromatography", title: "SPME", def: "Solid-phase microextraction concentrates analytes on a coated fiber before GC analysis.", cat: "chromatography" },
+                { n: 50, tag: "Chromatography", title: "SPE", def: "Solid-phase extraction cleans and concentrates samples using sorbent cartridges.", cat: "chromatography" },
+                { n: 51, tag: "Chromatography", title: "LLE", def: "Liquid-liquid extraction partitions analytes between two immiscible phases.", cat: "chromatography" },
+                { n: 52, tag: "Chromatography", title: "QuEChERS", def: "Quick, Easy, Cheap, Effective, Rugged, Safe extraction for pesticide and drug residues.", cat: "chromatography" },
+                { n: 53, tag: "Chromatography", title: "Derivatization", def: "Chemical modification to improve volatility, stability, or detectability before chromatography.", cat: "chromatography" },
+                { n: 54, tag: "Chromatography", title: "Retention Time", def: "Time a compound takes to elute through a chromatographic system; used for identification.", cat: "chromatography" },
+                { n: 55, tag: "Chromatography", title: "Peak Area", def: "Integrated signal area proportional to analyte quantity in chromatography.", cat: "chromatography" },
+                { n: 56, tag: "Chromatography", title: "Peak Height", def: "Maximum signal intensity of a chromatographic peak.", cat: "chromatography" },
+                { n: 57, tag: "Chromatography", title: "Resolution (Rs)", def: "Measure of separation between two adjacent chromatographic peaks.", cat: "chromatography" },
+                { n: 58, tag: "Chromatography", title: "Theoretical Plates", def: "Measure of column efficiency in chromatography.", cat: "chromatography" },
+                { n: 59, tag: "Chromatography", title: "Van Deemter Equation", def: "Describes band broadening as a function of flow rate in chromatography.", cat: "chromatography" },
+                { n: 60, tag: "Chromatography", title: "Gradient Elution", def: "Mobile phase composition changes over time to improve separation.", cat: "chromatography" },
+                { n: 61, tag: "Chromatography", title: "Isocratic Elution", def: "Constant mobile phase composition throughout the run.", cat: "chromatography" },
+                { n: 62, tag: "Chromatography", title: "Guard Column", def: "Sacrificial column protecting the analytical column from particulates and contaminants.", cat: "chromatography" },
+                { n: 63, tag: "Chromatography", title: "Stationary Phase", def: "The fixed phase in chromatography that interacts with analytes.", cat: "chromatography" },
+                { n: 64, tag: "Chromatography", title: "Mobile Phase", def: "The moving phase that carries analytes through the chromatographic system.", cat: "chromatography" },
+                { n: 65, tag: "Chromatography", title: "Internal Standard", def: "Known compound added to samples to correct for variability in chromatographic analysis.", cat: "chromatography" },
+
+                // ---------- MICROSCOPY (66–95) ----------
+                { n: 66, tag: "Microscopy", title: "Compound Light Microscopy", def: "Uses visible light and glass lenses to magnify samples; foundational for trace evidence.", cat: "microscopy" },
+                { n: 67, tag: "Microscopy", title: "Polarized Light Microscopy (PLM)", def: "Uses polarized light to identify birefringent materials such as fibers, minerals, and crystals.", cat: "microscopy" },
+                { n: 68, tag: "Microscopy", title: "Phase Contrast Microscopy", def: "Enhances contrast of transparent specimens by converting phase shifts into amplitude changes.", cat: "microscopy" },
+                { n: 69, tag: "Microscopy", title: "Differential Interference Contrast (DIC)", def: "Produces pseudo-3D images by measuring gradients in optical path length.", cat: "microscopy" },
+                { n: 70, tag: "Microscopy", title: "Darkfield Microscopy", def: "Illuminates samples at an angle so only scattered light enters the objective; highlights edges.", cat: "microscopy" },
+                { n: 71, tag: "Microscopy", title: "Fluorescence Microscopy", def: "Uses fluorophores and excitation light to visualize specific structures or stains.", cat: "microscopy" },
+                { n: 72, tag: "Microscopy", title: "Confocal Microscopy", def: "Optical sectioning technique for high-resolution 3D imaging.", cat: "microscopy" },
+                { n: 73, tag: "Microscopy", title: "Scanning Electron Microscopy (SEM)", def: "Uses focused electron beam for high-resolution surface imaging and microanalysis.", cat: "microscopy" },
+                { n: 74, tag: "Microscopy", title: "Transmission Electron Microscopy (TEM)", def: "Electrons transmitted through ultrathin specimens reveal internal structure at atomic scale.", cat: "microscopy" },
+                { n: 75, tag: "Microscopy", title: "Cryo-Electron Microscopy", def: "TEM of vitrified samples; preserves native biological structure.", cat: "microscopy" },
+                { n: 76, tag: "Microscopy", title: "Atomic Force Microscopy (AFM)", def: "Probes surface topography at nanoscale using a cantilever tip.", cat: "microscopy" },
+                { n: 77, tag: "Microscopy", title: "Stereomicroscopy", def: "Low-magnification 3D viewing for macroscopic examination of evidence.", cat: "microscopy" },
+                { n: 78, tag: "Microscopy", title: "Comparison Microscopy", def: "Side-by-side optical comparison of two specimens (e.g., bullets, hairs).", cat: "microscopy" },
+                { n: 79, tag: "Microscopy", title: "Microspectrophotometry (MSP)", def: "Couples microscopy with spectrophotometry to analyze microscopic samples.", cat: "microscopy" },
+                { n: 80, tag: "Microscopy", title: "Hot Stage Microscopy", def: "Microscopy with controlled heating to observe melting points and phase transitions.", cat: "microscopy" },
+                { n: 81, tag: "Microscopy", title: "Microtomy", def: "Sectioning specimens into thin slices for microscopic examination.", cat: "microscopy" },
+                { n: 82, tag: "Microscopy", title: "Histology", def: "Study of tissue structure using stained thin sections.", cat: "microscopy" },
+                { n: 83, tag: "Microscopy", title: "Immunohistochemistry", def: "Detects specific antigens in tissue sections using antibodies.", cat: "microscopy" },
+                { n: 84, tag: "Microscopy", title: "FISH", def: "Fluorescence in situ hybridization visualizes specific DNA sequences in cells.", cat: "microscopy" },
+                { n: 85, tag: "Microscopy", title: "Staining", def: "Application of dyes to enhance contrast in microscopic specimens.", cat: "microscopy" },
+                { n: 86, tag: "Microscopy", title: "Gram Staining", def: "Differentiates bacteria based on cell wall properties.", cat: "microscopy" },
+                { n: 87, tag: "Microscopy", title: "Refractive Index Matching", def: "Immersion technique to reduce light refraction in microscopy.", cat: "microscopy" },
+                { n: 88, tag: "Microscopy", title: "Optical Sectioning", def: "Imaging a thin plane within a thicker specimen, as in confocal microscopy.", cat: "microscopy" },
+                { n: 89, tag: "Microscopy", title: "Numerical Aperture (NA)", def: "Measure of an objective lens's light-gathering ability and resolution.", cat: "microscopy" },
+                { n: 90, tag: "Microscopy", title: "Resolution Limit", def: "Minimum distance between two points that can be distinguished.", cat: "microscopy" },
+                { n: 91, tag: "Microscopy", title: "Magnification", def: "Ratio of image size to object size.", cat: "microscopy" },
+                { n: 92, tag: "Microscopy", title: "Depth of Field", def: "Range of distance over which objects appear in focus.", cat: "microscopy" },
+                { n: 93, tag: "Microscopy", title: "Köhler Illumination", def: "Alignment technique providing uniform illumination in light microscopy.", cat: "microscopy" },
+                { n: 94, tag: "Microscopy", title: "Microtome", def: "Instrument for cutting ultrathin sections for microscopy.", cat: "microscopy" },
+                { n: 95, tag: "Microscopy", title: "Grid", def: "Support mesh for TEM specimens.", cat: "microscopy" },
+
+                // ---------- MOLECULAR BIOLOGY (96–125) ----------
+                { n: 96, tag: "Molecular", title: "DNA Extraction", def: "Isolation and purification of DNA from biological samples.", cat: "molecular" },
+                { n: 97, tag: "Molecular", title: "Organic Extraction", def: "Phenol-chloroform method for DNA purification.", cat: "molecular" },
+                { n: 98, tag: "Molecular", title: "Silica Column Extraction", def: "Solid-phase DNA purification using silica membranes.", cat: "molecular" },
+                { n: 99, tag: "Molecular", title: "Magnetic Bead Extraction", def: "DNA isolation using magnetic particles with affinity coatings.", cat: "molecular" },
+                { n: 100, tag: "Molecular", title: "Chelex Extraction", def: "Rapid DNA extraction method using Chelex resin; common for forensic samples.", cat: "molecular" },
+                { n: 101, tag: "Molecular", title: "Quantitation (qPCR)", def: "Real-time PCR to measure DNA concentration and quality.", cat: "molecular" },
+                { n: 102, tag: "Molecular", title: "STR Analysis", def: "Short tandem repeat profiling for human identification.", cat: "molecular" },
+                { n: 103, tag: "Molecular", title: "Multiplex PCR", def: "Amplification of multiple loci simultaneously.", cat: "molecular" },
+                { n: 104, tag: "Molecular", title: "Capillary Electrophoresis", def: "Separates DNA fragments by size for STR detection.", cat: "molecular" },
+                { n: 105, tag: "Molecular", title: "DNA Sequencing", def: "Determines nucleotide sequence of DNA.", cat: "molecular" },
+                { n: 106, tag: "Molecular", title: "Sanger Sequencing", def: "Chain-termination method for DNA sequencing.", cat: "molecular" },
+                { n: 107, tag: "Molecular", title: "Next-Generation Sequencing (NGS)", def: "Massively parallel sequencing for high-throughput genomic analysis.", cat: "molecular" },
+                { n: 108, tag: "Molecular", title: "Massively Parallel Sequencing (MPS)", def: "Forensic application of NGS for SNP and STR analysis.", cat: "molecular" },
+                { n: 109, tag: "Molecular", title: "SNP Analysis", def: "Single nucleotide polymorphism typing for identification and ancestry.", cat: "molecular" },
+                { n: 110, tag: "Molecular", title: "Y-STR Analysis", def: "STR typing of the Y chromosome for male lineage.", cat: "molecular" },
+                { n: 111, tag: "Molecular", title: "Mitochondrial DNA (mtDNA)", def: "Sequencing mitochondrial DNA for maternal lineage and degraded samples.", cat: "molecular" },
+                { n: 112, tag: "Molecular", title: "Touch DNA", def: "DNA deposited by contact with skin cells; low-template analysis.", cat: "molecular" },
+                { n: 113, tag: "Molecular", title: "Low-Template DNA (LT-DNA)", def: "Analysis of minimal DNA quantities with enhanced sensitivity.", cat: "molecular" },
+                { n: 114, tag: "Molecular", title: "Mixture Deconvolution", def: "Separating contributor profiles from mixed DNA samples.", cat: "molecular" },
+                { n: 115, tag: "Molecular", title: "Probabilistic Genotyping", def: "Statistical software for interpreting complex DNA mixtures.", cat: "molecular" },
+                { n: 116, tag: "Molecular", title: "PCR", def: "Polymerase chain reaction amplifies specific DNA sequences.", cat: "molecular" },
+                { n: 117, tag: "Molecular", title: "RT-PCR", def: "Reverse transcription PCR for RNA analysis.", cat: "molecular" },
+                { n: 118, tag: "Molecular", title: "Digital PCR", def: "Partition-based PCR for absolute quantification.", cat: "molecular" },
+                { n: 119, tag: "Molecular", title: "Gel Electrophoresis", def: "Separates DNA, RNA, or proteins by size in a gel matrix.", cat: "molecular" },
+                { n: 120, tag: "Molecular", title: "Agarose Gel", def: "Matrix for separating nucleic acids.", cat: "molecular" },
+                { n: 121, tag: "Molecular", title: "Polyacrylamide Gel", def: "High-resolution gel for proteins and small nucleic acids.", cat: "molecular" },
+                { n: 122, tag: "Molecular", title: "Southern Blot", def: "Detects specific DNA sequences after gel electrophoresis.", cat: "molecular" },
+                { n: 123, tag: "Molecular", title: "Northern Blot", def: "Detects specific RNA sequences.", cat: "molecular" },
+                { n: 124, tag: "Molecular", title: "Western Blot", def: "Detects specific proteins using antibodies.", cat: "molecular" },
+                { n: 125, tag: "Molecular", title: "CRISPR", def: "Gene-editing tool used in research and forensic molecular biology.", cat: "molecular" },
+
+                // ---------- TOXICOLOGY (126–150) ----------
+                { n: 126, tag: "Toxicology", title: "Screening vs. Confirmation", def: "Two-tier testing: preliminary screen followed by confirmatory analysis.", cat: "toxicology" },
+                { n: 127, tag: "Toxicology", title: "Immunoassay", def: "Antibody-based screening for drugs and toxins.", cat: "toxicology" },
+                { n: 128, tag: "Toxicology", title: "ELISA", def: "Enzyme-linked immunosorbent assay for drug screening.", cat: "toxicology" },
+                { n: 129, tag: "Toxicology", title: "EMIT", def: "Enzyme multiplied immunoassay technique for drug screening.", cat: "toxicology" },
+                { n: 130, tag: "Toxicology", title: "FPIA", def: "Fluorescence polarization immunoassay for drug detection.", cat: "toxicology" },
+                { n: 131, tag: "Toxicology", title: "Color Test", def: "Presumptive chemical spot tests for drugs and poisons.", cat: "toxicology" },
+                { n: 132, tag: "Toxicology", title: "Marquis Reagent", def: "Color test for opiates and other alkaloids.", cat: "toxicology" },
+                { n: 133, tag: "Toxicology", title: "Scott Reagent", def: "Color test for cocaine.", cat: "toxicology" },
+                { n: 134, tag: "Toxicology", title: "Duquenois-Levine Test", def: "Presumptive test for cannabinoids.", cat: "toxicology" },
+                { n: 135, tag: "Toxicology", title: "Headspace Analysis", def: "Detects volatile substances such as alcohol in blood or tissue.", cat: "toxicology" },
+                { n: 136, tag: "Toxicology", title: "Blood Alcohol Analysis", def: "Quantification of ethanol in blood by GC or enzymatic methods.", cat: "toxicology" },
+                { n: 137, tag: "Toxicology", title: "Postmortem Toxicology", def: "Analysis of drugs and poisons in deceased individuals.", cat: "toxicology" },
+                { n: 138, tag: "Toxicology", title: "Vitreous Humor Analysis", def: "Testing eye fluid for alcohol and electrolytes postmortem.", cat: "toxicology" },
+                { n: 139, tag: "Toxicology", title: "Urine Drug Testing", def: "Detection of drug metabolites in urine.", cat: "toxicology" },
+                { n: 140, tag: "Toxicology", title: "Hair Analysis", def: "Detects long-term drug exposure via hair segments.", cat: "toxicology" },
+                { n: 141, tag: "Toxicology", title: "Oral Fluid Testing", def: "Drug screening using saliva.", cat: "toxicology" },
+                { n: 142, tag: "Toxicology", title: "Meconium Testing", def: "Detects prenatal drug exposure in newborns.", cat: "toxicology" },
+                { n: 143, tag: "Toxicology", title: "Metabolite Identification", def: "Identifies biotransformation products of drugs.", cat: "toxicology" },
+                { n: 144, tag: "Toxicology", title: "Matrix Effect", def: "Sample matrix interference in analytical measurements.", cat: "toxicology" },
+                { n: 145, tag: "Toxicology", title: "Cutoff Concentration", def: "Threshold concentration for a positive result.", cat: "toxicology" },
+                { n: 146, tag: "Toxicology", title: "Therapeutic Range", def: "Concentration range where a drug is effective without toxicity.", cat: "toxicology" },
+                { n: 147, tag: "Toxicology", title: "Toxic Range", def: "Concentration range associated with adverse effects.", cat: "toxicology" },
+                { n: 148, tag: "Toxicology", title: "Lethal Dose (LD50)", def: "Dose lethal to 50% of test subjects.", cat: "toxicology" },
+                { n: 149, tag: "Toxicology", title: "Postmortem Redistribution", def: "Movement of drugs after death affecting interpretation.", cat: "toxicology" },
+                { n: 150, tag: "Toxicology", title: "Pharmacokinetics", def: "Study of drug absorption, distribution, metabolism, and excretion.", cat: "toxicology" },
+
+                // ---------- FORENSIC CHEMISTRY (151–175) ----------
+                { n: 151, tag: "Chemistry", title: "Controlled Substance Analysis", def: "Identification and quantification of illicit drugs.", cat: "chemistry" },
+                { n: 152, tag: "Chemistry", title: "Presumptive Drug Test", def: "Colorimetric test indicating possible drug presence.", cat: "chemistry" },
+                { n: 153, tag: "Chemistry", title: "Confirmatory Drug Test", def: "Definitive instrumental identification of drugs.", cat: "chemistry" },
+                { n: 154, tag: "Chemistry", title: "Clandestine Lab Investigation", def: "Analysis of materials from illegal drug manufacturing.", cat: "chemistry" },
+                { n: 155, tag: "Chemistry", title: "Fire Debris Analysis", def: "Detection of ignitable liquids in fire debris.", cat: "chemistry" },
+                { n: 156, tag: "Chemistry", title: "Accelerant Identification", def: "Characterization of flammable liquids in arson investigations.", cat: "chemistry" },
+                { n: 157, tag: "Chemistry", title: "Explosives Analysis", def: "Identification of explosive residues and materials.", cat: "chemistry" },
+                { n: 158, tag: "Chemistry", title: "Ion Mobility Spectrometry (IMS)", def: "Rapid screening for explosives and drugs.", cat: "chemistry" },
+                { n: 159, tag: "Chemistry", title: "Gunshot Residue (GSR) Analysis", def: "Detection of primer and propellant residues by SEM-EDS.", cat: "chemistry" },
+                { n: 160, tag: "Chemistry", title: "Chemical Spot Test", def: "Presumptive color reaction for various substances.", cat: "chemistry" },
+                { n: 161, tag: "Chemistry", title: "Thin-Layer Chromatography (TLC)", def: "Presumptive separation of drugs on a plate.", cat: "chemistry" },
+                { n: 162, tag: "Chemistry", title: "Microcrystal Test", def: "Microscopic crystal formation to identify drugs.", cat: "chemistry" },
+                { n: 163, tag: "Chemistry", title: "pH Measurement", def: "Determines acidity or alkalinity of samples.", cat: "chemistry" },
+                { n: 164, tag: "Chemistry", title: "Titration", def: "Quantitative analysis by volume addition of a reagent.", cat: "chemistry" },
+                { n: 165, tag: "Chemistry", title: "Gravimetric Analysis", def: "Quantification based on mass measurement.", cat: "chemistry" },
+                { n: 166, tag: "Chemistry", title: "Solvent Extraction", def: "Separates compounds based on solubility differences.", cat: "chemistry" },
+                { n: 167, tag: "Chemistry", title: "Drying Agents", def: "Substances that remove water from organic solvents.", cat: "chemistry" },
+                { n: 168, tag: "Chemistry", title: "Recrystallization", def: "Purification technique based on solubility differences.", cat: "chemistry" },
+                { n: 169, tag: "Chemistry", title: "Melting Point Determination", def: "Identifies substances by their melting range.", cat: "chemistry" },
+                { n: 170, tag: "Chemistry", title: "Chemical Derivatization", def: "Modifies compounds for improved analysis.", cat: "chemistry" },
+                { n: 171, tag: "Chemistry", title: "pH Testing", def: "Measures acidity/alkalinity using indicators or meters.", cat: "chemistry" },
+                { n: 172, tag: "Chemistry", title: "Conductivity Measurement", def: "Assesses ionic content in solutions.", cat: "chemistry" },
+                { n: 173, tag: "Chemistry", title: "Density Measurement", def: "Determines mass per unit volume for material identification.", cat: "chemistry" },
+                { n: 174, tag: "Chemistry", title: "Viscosity Measurement", def: "Measures resistance to flow of fluids.", cat: "chemistry" },
+                { n: 175, tag: "Chemistry", title: "Chemical Safety", def: "Handling and storage protocols for hazardous chemicals.", cat: "chemistry" },
+
+                // ---------- TRACE EVIDENCE (176–195) ----------
+                { n: 176, tag: "Trace", title: "Trace Evidence Collection", def: "Gathering small materials such as fibers, glass, paint, and soil.", cat: "trace" },
+                { n: 177, tag: "Trace", title: "Tape Lift", def: "Adhesive tape method for collecting trace particles.", cat: "trace" },
+                { n: 178, tag: "Trace", title: "Vacuum Collection", def: "Using a vacuum with filters to collect trace evidence.", cat: "trace" },
+                { n: 179, tag: "Trace", title: "Fiber Analysis", def: "Identification and comparison of textile fibers.", cat: "trace" },
+                { n: 180, tag: "Trace", title: "Glass Analysis", def: "Comparing refractive index and elemental composition of glass fragments.", cat: "trace" },
+                { n: 181, tag: "Trace", title: "Paint Analysis", def: "Multilayer paint comparison by microscopy and spectroscopy.", cat: "trace" },
+                { n: 182, tag: "Trace", title: "Soil Analysis", def: "Characterization of soil samples by minerals and organic content.", cat: "trace" },
+                { n: 183, tag: "Trace", title: "Hair Analysis", def: "Microscopic and DNA analysis of hair.", cat: "trace" },
+                { n: 184, tag: "Trace", title: "Fiber Comparison", def: "Side-by-side evaluation of fiber morphology and color.", cat: "trace" },
+                { n: 185, tag: "Trace", title: "Microchemical Tests", def: "Chemical spot tests for trace materials.", cat: "trace" },
+                { n: 186, tag: "Trace", title: "Refractive Index Analysis", def: "Identifies glass fragments by optical properties.", cat: "trace" },
+                { n: 187, tag: "Trace", title: "Density Gradient Column", def: "Separates glass fragments by density.", cat: "trace" },
+                { n: 188, tag: "Trace", title: "Polarized Light Microscopy", def: "Identifies anisotropic materials in trace evidence.", cat: "trace" },
+                { n: 189, tag: "Trace", title: "Microspectrophotometry", def: "Analyzes color of microscopic trace samples.", cat: "trace" },
+                { n: 190, tag: "Trace", title: "Pyrolysis GC-MS", def: "Characterizes polymers and paints by thermal decomposition.", cat: "trace" },
+                { n: 191, tag: "Trace", title: "IR Microspectroscopy", def: "Identifies chemical composition of microscopic particles.", cat: "trace" },
+                { n: 192, tag: "Trace", title: "Raman Microspectroscopy", def: "Non-destructive molecular analysis of small samples.", cat: "trace" },
+                { n: 193, tag: "Trace", title: "SEM-EDS Analysis", def: "Elemental analysis of particles and residues.", cat: "trace" },
+                { n: 194, tag: "Trace", title: "XRD Analysis", def: "Identifies crystalline components in trace materials.", cat: "trace" },
+                { n: 195, tag: "Trace", title: "Particle Size Analysis", def: "Measures particle distribution in granular samples.", cat: "trace" },
+
+                // ---------- QUALITY & QA/QC (196–200) ----------
+                { n: 196, tag: "Quality", title: "Chain of Custody", def: "Documented record of evidence handling and transfer.", cat: "quality" },
+                { n: 197, tag: "Quality", title: "Laboratory Information Management System (LIMS)", def: "Software for managing lab samples, data, and workflows.", cat: "quality" },
+                { n: 198, tag: "Quality", title: "Quality Control (QC)", def: "Procedures ensuring analytical reliability.", cat: "quality" },
+                { n: 199, tag: "Quality", title: "Method Validation", def: "Demonstrating a method meets performance requirements.", cat: "quality" },
+                { n: 200, tag: "Quality", title: "Proficiency Testing", def: "External evaluation of laboratory performance.", cat: "quality" }
+            ];
+
+            // DOM references
+            const grid = document.getElementById('lab-grid');
+            const searchInput = document.getElementById('lab-search');
+            const tabs = document.querySelectorAll('.lab-tab');
+            const noResults = document.getElementById('lab-no-results');
+
+            let activeCategory = 'all';
+            let searchQuery = '';
+
+            // Render cards
+            function renderCards() {
+                const filtered = terms.filter(item => {
+                    const matchesCat = activeCategory === 'all' || item.cat === activeCategory;
+                    const matchesSearch = !searchQuery ||
+                        item.title.toLowerCase().includes(searchQuery) ||
+                        item.def.toLowerCase().includes(searchQuery) ||
+                        item.tag.toLowerCase().includes(searchQuery);
+                    return matchesCat && matchesSearch;
+                });
+
+                if (filtered.length === 0) {
+                    grid.innerHTML = '';
+                    noResults.style.display = 'block';
+                    return;
+                }
+
+                noResults.style.display = 'none';
+
+                grid.innerHTML = filtered.map(item => `
+                    <article class="term-card" data-cat="${item.cat}">
+                        <div class="term-card-top">
+                            <span class="term-tag">${item.tag}</span>
+                            <span class="term-num">${String(item.n).padStart(2, '0')}</span>
+                        </div>
+                        <h3>${item.title}</h3>
+                        <p>${item.def}</p>
+                    </article>
+                `).join('');
+            }
+
+            // Search handler
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    searchQuery = e.target.value.trim().toLowerCase();
+                    renderCards();
+                });
+            }
+
+            // Tab handler
+            tabs.forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    activeCategory = tab.dataset.cat;
+                    renderCards();
+                });
+            });
+
+            // Initial render
+            renderCards();
+
+            // Handle hash for direct category linking
+            const hash = window.location.hash.replace('#', '');
+            if (hash) {
+                const targetTab = document.querySelector(`.lab-tab[data-cat="${hash}"]`);
+                if (targetTab) {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    targetTab.classList.add('active');
+                    activeCategory = hash;
+                    renderCards();
+                }
+            }
+        })();
+    </script>
+</body>
+</html>

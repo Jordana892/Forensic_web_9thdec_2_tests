@@ -1,0 +1,1593 @@
+<head>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self';">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crime Scene Investigation Glossary - Forensic Connect</title>
+    <meta name="description" content="Crime Scene Investigation Terminologies 101 by Forensic Connect. 100 essential CSI terms for students and practitioners, arranged for continuous vertical reading.">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=3">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=3">
+    <link rel="manifest" href="site.webmanifest">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           CRIME SCENE INVESTIGATION — CHARCOAL & AMBER
+           #1C1C1E / #F5F5F7 / #F59E0B
+           ========================================================= */
+        :root {
+            --csi-bg: #1C1C1E;
+            --csi-surface: #242426;
+            --csi-surface-2: #2C2C2E;
+            --csi-border: #3A3A3C;
+            --csi-border-soft: #2E2E30;
+
+            --csi-ink: #F5F5F7;
+            --csi-ink-soft: #D1D1D6;
+            --csi-muted: #98989D;
+
+            --csi-amber: #F59E0B;
+            --csi-amber-bright: #FBBF24;
+            --csi-amber-deep: #D97706;
+            --csi-amber-soft: rgba(245, 158, 11, 0.12);
+            --csi-amber-border: rgba(245, 158, 11, 0.35);
+
+            --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+            --csi-topbar-h: 56px;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: var(--csi-bg);
+            color: var(--csi-ink);
+            font-family: var(--font-body);
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ---------- Minimal Top Bar ---------- */
+        .csi-topbar {
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            background: rgba(28, 28, 30, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--csi-border);
+        }
+        .csi-topbar__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            min-height: 56px;
+        }
+        .csi-topbar__nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 0 0 auto;
+        }
+        .csi-home-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--csi-border);
+            background: var(--csi-surface-2);
+            color: var(--csi-amber-bright);
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background .15s, border-color .15s;
+        }
+        .csi-home-link:hover {
+            background: var(--csi-amber-soft);
+            border-color: var(--csi-amber);
+        }
+        .csi-topbar__title {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--csi-ink);
+            margin: 0;
+            text-align: center;
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .csi-topbar__spacer {
+            width: 180px;
+            flex: 0 0 auto;
+        }
+
+        /* ---------- Sticky Reading Toolbar ---------- */
+        .csi-toolbar {
+            position: sticky;
+            top: var(--csi-topbar-h);
+            z-index: 40;
+            background: rgba(28, 28, 30, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--csi-border);
+            border-radius: 12px;
+            padding: 8px 12px;
+            margin: 14px 0 16px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+        }
+        .csi-search-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+        .csi-search-wrap {
+            position: relative;
+            flex: 1 1 300px;
+            display: flex;
+            align-items: center;
+        }
+        .csi-search-wrap svg {
+            position: absolute;
+            left: 13px;
+            width: 16px;
+            height: 16px;
+            color: var(--csi-amber);
+            pointer-events: none;
+        }
+        .csi-search-wrap input {
+            width: 100%;
+            padding: 7px 34px 7px 34px;
+            border: 1.5px solid var(--csi-border);
+            border-radius: 10px;
+            background: var(--csi-surface-2);
+            color: var(--csi-ink);
+            font-family: inherit;
+            font-size: 0.84rem;
+            outline: none;
+            transition: border-color .16s, box-shadow .16s;
+        }
+        .csi-search-wrap input::placeholder { color: var(--csi-muted); }
+        .csi-search-wrap input:focus {
+            border-color: var(--csi-amber);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+        }
+        .csi-clear-btn {
+            position: absolute;
+            right: 8px;
+            padding: 4px 9px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #FCA5A5;
+            background: rgba(239, 68, 68, 0.18);
+            border: none;
+            cursor: pointer;
+            display: none;
+        }
+        .csi-clear-btn.is-visible { display: inline-block; }
+        .csi-count {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--csi-muted);
+            white-space: nowrap;
+        }
+        .csi-count strong { color: var(--csi-amber-bright); }
+
+        .csi-filter-chips {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            gap: 5px;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--csi-border-soft);
+        }
+        .csi-filter-chips::-webkit-scrollbar { display: none; }
+        .csi-chip {
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--csi-border);
+            background: var(--csi-surface-2);
+            color: var(--csi-ink-soft);
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .15s;
+            white-space: nowrap;
+        }
+        .csi-chip:hover {
+            border-color: var(--csi-amber);
+            color: var(--csi-amber-bright);
+        }
+        .csi-chip.is-active {
+            background: var(--csi-amber);
+            border-color: var(--csi-amber);
+            color: #1C1C1E;
+        }
+
+        /* ---------- Two-column Reading Layout ---------- */
+        .csi-layout {
+            display: grid;
+            grid-template-columns: 220px minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+            padding-bottom: 48px;
+        }
+        .csi-sidebar {
+            position: sticky;
+            top: calc(var(--csi-topbar-h) + 106px);
+        }
+        .csi-sidebar__label {
+            font-size: 0.66rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--csi-amber);
+            margin-bottom: 8px;
+        }
+        .csi-toc {
+            display: grid;
+            gap: 2px;
+            border-left: 2px solid var(--csi-border);
+            padding-left: 10px;
+        }
+        .csi-toc a {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+            padding: 5px 7px;
+            border-radius: 7px;
+            font-size: 0.76rem;
+            color: var(--csi-muted);
+            text-decoration: none;
+            transition: background .14s, color .14s;
+        }
+        .csi-toc a:hover {
+            background: var(--csi-amber-soft);
+            color: var(--csi-amber-bright);
+        }
+        .csi-toc a.is-active {
+            background: var(--csi-amber-soft);
+            color: var(--csi-amber-bright);
+            font-weight: 700;
+        }
+        .csi-toc__n {
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            color: #6E6E73;
+        }
+        .csi-toc a.is-active .csi-toc__n { color: var(--csi-amber); }
+
+        /* ---------- Main Reading Stream ---------- */
+        .csi-stream {
+            background: var(--csi-surface);
+            border: 1px solid var(--csi-border);
+            border-radius: 16px;
+            padding: 4px 24px 22px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+        .csi-section {
+            padding-top: 22px;
+            scroll-margin-top: calc(var(--csi-topbar-h) + 62px);
+        }
+        .csi-section:first-child { padding-top: 12px; }
+        .csi-section__head {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--csi-amber);
+            margin-bottom: 4px;
+        }
+        .csi-section__num {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--csi-amber-bright);
+            flex-shrink: 0;
+        }
+        .csi-section__title {
+            font-family: var(--font-display);
+            font-size: 1.02rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--csi-ink);
+            margin: 0;
+        }
+        .csi-section__sub {
+            font-size: 0.74rem;
+            color: var(--csi-muted);
+            margin-left: auto;
+            white-space: nowrap;
+        }
+
+        /* ---------- Individual Term Row ---------- */
+        .csi-term {
+            display: grid;
+            grid-template-columns: 34px minmax(0, 1fr);
+            gap: 10px;
+            padding: 13px 8px 13px 6px;
+            border-bottom: 1px solid var(--csi-border-soft);
+            scroll-margin-top: calc(var(--csi-topbar-h) + 68px);
+            border-left: 3px solid transparent;
+            transition: background .16s, border-left-color .16s;
+        }
+        .csi-term:last-child { border-bottom: none; }
+        .csi-term:hover {
+            background: rgba(245, 158, 11, 0.04);
+            border-left-color: var(--csi-amber);
+        }
+        .csi-term:target {
+            background: var(--csi-amber-soft);
+            border-left-color: var(--csi-amber);
+        }
+        .csi-term__num {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--csi-amber);
+            padding-top: 3px;
+            letter-spacing: 0.02em;
+            user-select: none;
+        }
+        .csi-term__title-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 6px;
+            margin-bottom: 3px;
+        }
+        .csi-term__title {
+            font-family: var(--font-display);
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--csi-ink);
+            margin: 0;
+            line-height: 1.35;
+        }
+        .csi-term__tag {
+            font-family: var(--font-body);
+            font-size: 0.68rem;
+            font-weight: 500;
+            color: var(--csi-muted);
+            background: none;
+            border: none;
+            padding: 0;
+        }
+        .csi-term__tag::before {
+            content: "· ";
+            color: var(--csi-amber-deep);
+        }
+        .csi-term__def {
+            margin: 0;
+            font-size: 0.84rem;
+            line-height: 1.55;
+            color: var(--csi-ink-soft);
+        }
+
+        /* Empty state */
+        .csi-empty {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--csi-muted);
+            border: 1px dashed var(--csi-border);
+            border-radius: 12px;
+            margin: 20px 0;
+            background: var(--csi-surface-2);
+        }
+        .csi-empty.is-visible { display: block; }
+        .csi-empty h3 {
+            color: var(--csi-ink);
+            font-family: var(--font-display);
+            font-size: 0.98rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        /* Bottom navigation CTA */
+        .csi-footer-nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 2px solid var(--csi-border);
+        }
+        .csi-btn-azure {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 999px;
+            background: var(--csi-amber);
+            color: #1C1C1E;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background .15s, transform .15s, box-shadow .15s;
+        }
+        .csi-btn-azure:hover {
+            background: var(--csi-amber-bright);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+        }
+        .csi-btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1.5px solid var(--csi-amber-border);
+            color: var(--csi-amber-bright);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background .15s, border-color .15s;
+        }
+        .csi-btn-ghost:hover {
+            background: var(--csi-amber-soft);
+            border-color: var(--csi-amber);
+        }
+
+        /* Back to top */
+        .csi-top-btn {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--csi-amber);
+            color: #1C1C1E;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 8px 22px rgba(245, 158, 11, 0.4);
+            border: none;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .2s, transform .2s;
+            z-index: 50;
+        }
+        .csi-top-btn.is-visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .csi-top-btn:hover { transform: translateY(-2px); }
+
+        /* Responsive */
+        @media (max-width: 960px) {
+            .csi-layout { grid-template-columns: 1fr; }
+            .csi-sidebar { position: static; order: 2; top: auto; }
+            .csi-toc {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                display: grid;
+                border-left: none;
+                padding-left: 0;
+            }
+            .csi-toolbar { position: static; }
+        }
+        @media (max-width: 600px) {
+            .csi-stream { padding: 4px 14px 18px; }
+            .csi-term {
+                grid-template-columns: 28px minmax(0, 1fr);
+                gap: 8px;
+                padding: 11px 4px;
+            }
+            .csi-section__sub { display: none; }
+            .csi-topbar__title { font-size: 0.95rem; }
+            .csi-topbar__spacer { display: none; }
+            .csi-topbar__nav { gap: 6px; }
+            .csi-home-link { font-size: 0.72rem; padding: 5px 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Minimal Top Bar: Home + Terminologies on left, Title centered -->
+    <header class="csi-topbar">
+        <div class="container csi-topbar__inner">
+            <div class="csi-topbar__nav">
+                <a href="index.html" class="csi-home-link">&larr; Home</a>
+                <a href="terminologies.html" class="csi-home-link">&larr; Terminologies 101</a>
+            </div>
+            <h1 class="csi-topbar__title">Crime Scene Investigation Glossary</h1>
+            <span class="csi-topbar__spacer" aria-hidden="true"></span>
+        </div>
+    </header>
+
+  
+    <main class="container">
+        <!-- Sticky Search + Category Chips -->
+        <section class="csi-toolbar" aria-label="Glossary controls">
+            <div class="csi-search-row">
+                <div class="csi-search-wrap">
+                    <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="search" id="csi-search" placeholder="Search crime scene terms (e.g., chain of custody, BPA, PPE, FARADAY, trajectory)..." aria-label="Search crime scene terms">
+                    <button type="button" class="csi-clear-btn" id="csi-clear">Clear</button>
+                </div>
+                <div class="csi-count" id="csi-count">Showing <strong>100</strong> of 100 terms</div>
+            </div>
+
+            <div class="csi-filter-chips" id="csi-chips">
+                <button type="button" class="csi-chip is-active" data-filter="all">All 100</button>
+                <button type="button" class="csi-chip" data-filter="management">First Response &amp; Management</button>
+                <button type="button" class="csi-chip" data-filter="documentation">Documentation</button>
+                <button type="button" class="csi-chip" data-filter="search">Search &amp; Processing</button>
+                <button type="button" class="csi-chip" data-filter="trace">Trace &amp; Physical</button>
+                <button type="button" class="csi-chip" data-filter="biological">Biological &amp; DNA</button>
+                <button type="button" class="csi-chip" data-filter="impression">Impression &amp; ID</button>
+                <button type="button" class="csi-chip" data-filter="ballistics">Weapons &amp; Explosives</button>
+                <button type="button" class="csi-chip" data-filter="death">Death Investigation</button>
+                <button type="button" class="csi-chip" data-filter="specialized">Digital, Fire &amp; HazMat</button>
+                <button type="button" class="csi-chip" data-filter="legal">Legal &amp; Courtroom</button>
+            </div>
+        </section>
+
+        <!-- Two-column layout -->
+        <div class="csi-layout">
+            <!-- Sticky Left Index -->
+            <aside class="csi-sidebar" aria-label="Glossary sections">
+                <div class="csi-sidebar__label">Jump to section</div>
+                <nav class="csi-toc" id="csi-toc">
+                    <a href="#sec-management" class="is-active"><span>First Response &amp; Management</span><span class="csi-toc__n">01–12</span></a>
+                    <a href="#sec-documentation"><span>Documentation &amp; Recording</span><span class="csi-toc__n">13–25</span></a>
+                    <a href="#sec-search"><span>Search &amp; Scene Processing</span><span class="csi-toc__n">26–37</span></a>
+                    <a href="#sec-trace"><span>Physical &amp; Trace Evidence</span><span class="csi-toc__n">38–50</span></a>
+                    <a href="#sec-biological"><span>Biological &amp; DNA</span><span class="csi-toc__n">51–62</span></a>
+                    <a href="#sec-impression"><span>Pattern &amp; Impression</span><span class="csi-toc__n">63–74</span></a>
+                    <a href="#sec-ballistics"><span>Weapons &amp; Explosives</span><span class="csi-toc__n">75–84</span></a>
+                    <a href="#sec-death"><span>Death Investigation</span><span class="csi-toc__n">85–92</span></a>
+                    <a href="#sec-specialized"><span>Digital, Fire &amp; HazMat</span><span class="csi-toc__n">93–97</span></a>
+                    <a href="#sec-legal"><span>Legal &amp; Courtroom</span><span class="csi-toc__n">98–100</span></a>
+                </nav>
+            </aside>
+
+            <!-- Vertical Reading Stream -->
+            <div class="csi-stream" id="csi-stream">
+
+                <!-- SECTION 1 -->
+                <section class="csi-section" id="sec-management" data-section="management">
+                    <div class="csi-section__head">
+                        <span class="csi-section__num">01–12</span>
+                        <h2 class="csi-section__title">First Response &amp; Scene Management</h2>
+                        <span class="csi-section__sub">12 terms</span>
+                    </div>
+
+                    <article class="csi-term" id="t-01" data-category="management">
+                        <span class="csi-term__num">01</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Crime Scene Investigation (CSI)</h3><span class="csi-term__tag">Core</span></div>
+                            <p class="csi-term__def">The systematic forensic process of securing, documenting, searching, collecting, preserving, and interpreting physical evidence at a location associated with a criminal act.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-02" data-category="management">
+                        <span class="csi-term__num">02</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">First Responder</h3><span class="csi-term__tag">Response</span></div>
+                            <p class="csi-term__def">The first officer, paramedic, or emergency personnel to arrive at the scene, responsible for life safety, suspect apprehension, scene protection, and initial notification.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-03" data-category="management">
+                        <span class="csi-term__num">03</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Scene Security &amp; Perimeter Control</h3><span class="csi-term__tag">Security</span></div>
+                            <p class="csi-term__def">Establishing physical boundaries and controlled entry points to prevent unauthorized access, contamination, destruction, or alteration of evidence.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-04" data-category="management">
+                        <span class="csi-term__num">04</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Hot, Warm &amp; Cold Zones</h3><span class="csi-term__tag">Zoning</span></div>
+                            <p class="csi-term__def">Functional scene divisions: the hot zone contains active hazards or the immediate focal area; the warm zone is the decontamination and transition buffer; the cold zone houses command, medical, and media operations.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-05" data-category="management">
+                        <span class="csi-term__num">05</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Crime Scene Log</h3><span class="csi-term__tag">Audit</span></div>
+                            <p class="csi-term__def">A chronological record documenting every person entering or leaving the secured scene, including identity, agency, time in, time out, and purpose of entry.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-06" data-category="management">
+                        <span class="csi-term__num">06</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Scene Integrity</h3><span class="csi-term__tag">Principle</span></div>
+                            <p class="csi-term__def">Maintaining the scene in its original condition with minimal disturbance so that the spatial relationships and condition of evidence remain reliable for reconstruction.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-07" data-category="management">
+                        <span class="csi-term__num">07</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Contamination Control</h3><span class="csi-term__tag">Quality</span></div>
+                            <p class="csi-term__def">Procedures—such as PPE changes, sterile tools, single-use packaging, and scene segmentation—used to prevent external biological, chemical, or trace material from entering evidence.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-08" data-category="management">
+                        <span class="csi-term__num">08</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Personal Protective Equipment (PPE)</h3><span class="csi-term__tag">Safety</span></div>
+                            <p class="csi-term__def">Specialized gear including nitrile gloves, coveralls, masks, eye protection, and boot covers worn to protect personnel from hazards and protect evidence from contamination.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-09" data-category="management">
+                        <span class="csi-term__num">09</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Scene Assessment &amp; Risk Evaluation</h3><span class="csi-term__tag">Safety</span></div>
+                            <p class="csi-term__def">The initial evaluation of environmental, chemical, biological, structural, and hostile threats before committing personnel to search or collection activities.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-10" data-category="management">
+                        <span class="csi-term__num">10</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Jurisdiction &amp; Scene Turnover</h3><span class="csi-term__tag">Protocol</span></div>
+                            <p class="csi-term__def">The formal handover of scene authority and responsibility between responding officers, detectives, and forensic specialists, recorded in case notes.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-11" data-category="management">
+                        <span class="csi-term__num">11</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Quality Assurance in Scene Work</h3><span class="csi-term__tag">Standards</span></div>
+                            <p class="csi-term__def">Adherence to accredited laboratory and scene protocols, competency testing, peer review, and documented chain procedures to ensure evidence reliability.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-12" data-category="management">
+                        <span class="csi-term__num">12</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Multi-Agency Major Incident Protocol</h3><span class="csi-term__tag">Coordination</span></div>
+                            <p class="csi-term__def">A coordinated command framework uniting police, fire, EMS, forensic teams, and public health when a scene involves mass casualties, terrorism, or large-scale hazards.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- SECTION 2 -->
+                <section class="csi-section" id="sec-documentation" data-section="documentation">
+                    <div class="csi-section__head">
+                        <span class="csi-section__num">13–25</span>
+                        <h2 class="csi-section__title">Scene Documentation &amp; Recording</h2>
+                        <span class="csi-section__sub">13 terms</span>
+                    </div>
+
+                    <article class="csi-term" id="t-13" data-category="documentation">
+                        <span class="csi-term__num">13</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Crime Scene Photography</h3><span class="csi-term__tag">Imaging</span></div>
+                            <p class="csi-term__def">Systematic photographic capture of the scene before any items are moved, establishing visual context, spatial relationships, and evidence condition.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-14" data-category="documentation">
+                        <span class="csi-term__num">14</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Overall, Mid-Range &amp; Close-Up Photos</h3><span class="csi-term__tag">Protocol</span></div>
+                            <p class="csi-term__def">The three mandatory photographic distances: overall views show the whole scene; mid-range shows the item in context; close-up shows detail, scale, and damage.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-15" data-category="documentation">
+                        <span class="csi-term__num">15</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Forensic Photography Scale (ABFO No. 2)</h3><span class="csi-term__tag">Measurement</span></div>
+                            <p class="csi-term__def">A calibrated L-shaped reference scale with millimeter markings and color targets placed beside evidence to preserve accurate size, alignment, and tone in photographs.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-16" data-category="documentation">
+                        <span class="csi-term__num">16</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Crime Scene Sketching</h3><span class="csi-term__tag">Diagram</span></div>
+                            <p class="csi-term__def">A scaled hand-drawn or computer-generated plan showing fixed reference points, evidence locations, measurements, and spatial relationships.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-17" data-category="documentation">
+                        <span class="csi-term__num">17</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Rough Sketch vs. Finished Sketch</h3><span class="csi-term__tag">Diagram</span></div>
+                            <p class="csi-term__def">The rough sketch is drawn at the scene with measurements and notations; the finished sketch is a clean, scaled courtroom-ready rendering derived from field notes.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-18" data-category="documentation">
+                        <span class="csi-term__num">18</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Triangulation &amp; Baseline Measurement</h3><span class="csi-term__tag">Measurement</span></div>
+                            <p class="csi-term__def">Locating evidence by measuring from two fixed reference points (triangulation) or along a fixed baseline to create an accurate coordinate map.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-19" data-category="documentation">
+                        <span class="csi-term__num">19</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Crime Scene Video Walkthrough</h3><span class="csi-term__tag">Recording</span></div>
+                            <p class="csi-term__def">A continuous narrated video recording starting outside the perimeter and moving inward, capturing layout, lighting, and evidence positions before alteration.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-20" data-category="documentation">
+                        <span class="csi-term__num">20</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">3D Laser Scanning (LiDAR)</h3><span class="csi-term__tag">3D</span></div>
+                            <p class="csi-term__def">Terrestrial or handheld laser scanning that captures millions of 3D coordinate points to create a measurable digital twin of the scene for reconstruction.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-21" data-category="documentation">
+                        <span class="csi-term__num">21</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Photogrammetry</h3><span class="csi-term__tag">3D</span></div>
+                            <p class="csi-term__def">Extracting accurate three-dimensional measurements and models from overlapping photographs using software and known reference points.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-22" data-category="documentation">
+                        <span class="csi-term__num">22</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Scene Notes &amp; Narrative Report</h3><span class="csi-term__tag">Notes</span></div>
+                            <p class="csi-term__def">Contemporaneous written observations made by investigators describing arrival conditions, actions taken, items collected, and any anomalies.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-23" data-category="documentation">
+                        <span class="csi-term__num">23</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Evidence Marker / Tent Card</h3><span class="csi-term__tag">Field</span></div>
+                            <p class="csi-term__def">A numbered or lettered card placed beside evidence before photography so that items can be cross-referenced in the photo log, sketch, and chain of custody.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-24" data-category="documentation">
+                        <span class="csi-term__num">24</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Chain of Custody Documentation</h3><span class="csi-term__tag">Legal</span></div>
+                            <p class="csi-term__def">Written chronological record of every transfer, storage location, and handler of an evidence item from collection through analysis and court production.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-25" data-category="documentation">
+                        <span class="csi-term__num">25</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Scene Reconstruction</h3><span class="csi-term__tag">Analysis</span></div>
+                            <p class="csi-term__def">Combining documentation, measurements, trajectories, bloodstain patterns, and witness accounts to evaluate how events and evidence positions developed.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- SECTION 3 -->
+                <section class="csi-section" id="sec-search" data-section="search">
+                    <div class="csi-section__head">
+                        <span class="csi-section__num">26–37</span>
+                        <h2 class="csi-section__title">Search Patterns &amp; Scene Processing</h2>
+                        <span class="csi-section__sub">12 terms</span>
+                    </div>
+
+                    <article class="csi-term" id="t-26" data-category="search">
+                        <span class="csi-term__num">26</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Preliminary Scene Survey</h3><span class="csi-term__tag">Survey</span></div>
+                            <p class="csi-term__def">A slow, deliberate initial walk-through to observe the overall scene, identify potential evidence, assess hazards, and plan the search strategy without touching items.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-27" data-category="search">
+                        <span class="csi-term__num">27</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Detailed Scene Search</h3><span class="csi-term__tag">Search</span></div>
+                            <p class="csi-term__def">A methodical second pass after documentation to locate latent, trace, and hidden evidence using systematic patterns and specialized lighting.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-28" data-category="search">
+                        <span class="csi-term__num">28</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Line / Strip Search Pattern</h3><span class="csi-term__tag">Pattern</span></div>
+                            <p class="csi-term__def">Searching in parallel lanes back and forth across a scene, suited to open outdoor areas, roadways, or large flat surfaces.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-29" data-category="search">
+                        <span class="csi-term__num">29</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Grid Search Pattern</h3><span class="csi-term__tag">Pattern</span></div>
+                            <p class="csi-term__def">A line search performed twice at right angles, creating a grid that minimizes missed evidence in high-priority or difficult areas.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-30" data-category="search">
+                        <span class="csi-term__num">30</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Spiral Search Pattern</h3><span class="csi-term__tag">Pattern</span></div>
+                            <p class="csi-term__def">Searching in expanding circles outward from a central point or inward toward it, useful for scenes with a clear focal point.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-31" data-category="search">
+                        <span class="csi-term__num">31</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Zone / Sector Search Pattern</h3><span class="csi-term__tag">Pattern</span></div>
+                            <p class="csi-term__def">Dividing the scene into small geometric sectors and searching each thoroughly, ideal for irregular rooms or vehicle interiors.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-32" data-category="search">
+                        <span class="csi-term__num">32</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Wheel / Ray Search Pattern</h3><span class="csi-term__tag">Pattern</span></div>
+                            <p class="csi-term__def">Searchers move along radial spokes from a center point to the perimeter, suited to outdoor scenes with a central object or victim location.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-33" data-category="search">
+                        <span class="csi-term__num">33</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Alternate Light Source (ALS)</h3><span class="csi-term__tag">Lighting</span></div>
+                            <p class="csi-term__def">A high-intensity filtered light (UV, blue, green) used with barrier filters to fluoresce latent biological fluids, fibers, and treated prints.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-34" data-category="search">
+                        <span class="csi-term__num">34</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Oblique Lighting</h3><span class="csi-term__tag">Lighting</span></div>
+                            <p class="csi-term__def">Directing a low-angle light across a surface to cast shadows that reveal faint footwear impressions, toolmarks, dust, or indentations.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-35" data-category="search">
+                        <span class="csi-term__num">35</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Vacuum Sweep &amp; Trace Collection</h3><span class="csi-term__tag">Trace</span></div>
+                            <p class="csi-term__def">Using filtered vacuum nozzles and clean filter bags to recover hairs, fibers, glass, soil, and other trace particles from surfaces.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-36" data-category="search">
+                        <span class="csi-term__num">36</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Ultraviolet (UV) Examination</h3><span class="csi-term__tag">Lighting</span></div>
+                            <p class="csi-term__def">Exposing surfaces to shortwave or longwave UV to detect fluorescent stains such as semen, saliva, urine, or certain inks and fibers.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-37" data-category="search">
+                        <span class="csi-term__num">37</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Primary vs. Secondary Scene</h3><span class="csi-term__tag">Scope</span></div>
+                            <p class="csi-term__def">The primary scene is where the principal event or crime occurred; secondary scenes are other locations where related evidence, body, or suspect activity is found.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- SECTION 4 -->
+                <section class="csi-section" id="sec-trace" data-section="trace">
+                    <div class="csi-section__head">
+                        <span class="csi-section__num">38–50</span>
+                        <h2 class="csi-section__title">Physical &amp; Trace Evidence at Scene</h2>
+                        <span class="csi-section__sub">13 terms</span>
+                    </div>
+
+                    <article class="csi-term" id="t-38" data-category="trace">
+                        <span class="csi-term__num">38</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Physical Evidence</h3><span class="csi-term__tag">Core</span></div>
+                            <p class="csi-term__def">Tangible items or traces connected with an offense that can be photographed, measured, collected, and examined in court.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-39" data-category="trace">
+                        <span class="csi-term__num">39</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Trace Evidence</h3><span class="csi-term__tag">Micro</span></div>
+                            <p class="csi-term__def">Small quantities of material—such as hair, fiber, glass, paint, soil, or gunshot residue—recovered from scenes or transfers for microscopic or chemical analysis.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-40" data-category="trace">
+                        <span class="csi-term__num">40</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Locard's Exchange Principle</h3><span class="csi-term__tag">Principle</span></div>
+                            <p class="csi-term__def">The foundational forensic principle stating that every contact between a person and an environment leaves a trace of something transferred in both directions.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-41" data-category="trace">
+                        <span class="csi-term__num">41</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Latent Evidence</h3><span class="csi-term__tag">Hidden</span></div>
+                            <p class="csi-term__def">Evidence that is not immediately visible to the naked eye—such as latent fingerprints, invisible stains, or residue—requiring physical, chemical, or optical development.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-42" data-category="trace">
+                        <span class="csi-term__num">42</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Microevidence</h3><span class="csi-term__tag">Micro</span></div>
+                            <p class="csi-term__def">Evidence so small it requires magnification or laboratory instruments to locate, recover, and characterize, such as pollen, textile microfibers, or minute paint chips.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-43" data-category="trace">
+                        <span class="csi-term__num">43</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Soil &amp; Glass Evidence</h3><span class="csi-term__tag">Trace</span></div>
+                            <p class="csi-term__def">Environmental trace materials whose mineral, chemical, refractive-index, or density profiles can link a suspect, vehicle, or item to a specific location.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-44" data-category="trace">
+                        <span class="csi-term__num">44</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Paint &amp; Fiber Evidence</h3><span class="csi-term__tag">Trace</span></div>
+                            <p class="csi-term__def">Coatings and textiles recovered from impact surfaces, tools, or clothing that can be compared by color, layer sequence, composition, and morphology.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-45" data-category="trace">
+                        <span class="csi-term__num">45</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Hair &amp; Fiber Collection</h3><span class="csi-term__tag">Trace</span></div>
+                            <p class="csi-term__def">Careful recovery of hairs and fibers using clean forceps, tape lifts, or vacuums, packaged separately to avoid cross-transfer.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-46" data-category="trace">
+                        <span class="csi-term__num">46</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Gunshot Residue (GSR)</h3><span class="csi-term__tag">Trace</span></div>
+                            <p class="csi-term__def">Primer and propellant particles deposited on hands, clothing, and surfaces when a firearm discharges, used to estimate proximity and involvement.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-47" data-category="trace">
+                        <span class="csi-term__num">47</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Accelerant Residue</h3><span class="csi-term__tag">Fire</span></div>
+                            <p class="csi-term__def">Flammable liquid or chemical traces recovered from fire debris using absorbent pads or airtight containers for laboratory identification.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-48" data-category="trace">
+                        <span class="csi-term__num">48</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Questioned Document Evidence</h3><span class="csi-term__tag">Docs</span></div>
+                            <p class="csi-term__def">Documents, notes, receipts, or printed material collected intact in protective sleeves for handwriting, ink, paper, or indentation analysis.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-49" data-category="trace">
+                        <span class="csi-term__num">49</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Evidence Packaging &amp; Sealing</h3><span class="csi-term__tag">Protocol</span></div>
+                            <p class="csi-term__def">Using appropriate breathable paper bags, rigid containers, or plastic bags depending on item type, sealed with tamper-evident tape and initials/date across the seal.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-50" data-category="trace">
+                        <span class="csi-term__num">50</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Control &amp; Reference Samples</h3><span class="csi-term__tag">Comparison</span></div>
+                            <p class="csi-term__def">Known samples collected from the scene or victim—such as a clean carpet cutting or known paint chip—against which questioned evidence is compared.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- SECTION 5 -->
+                <section class="csi-section" id="sec-biological" data-section="biological">
+                    <div class="csi-section__head">
+                        <span class="csi-section__num">51–62</span>
+                        <h2 class="csi-section__title">Biological &amp; DNA Scene Evidence</h2>
+                        <span class="csi-section__sub">12 terms</span>
+                    </div>
+
+                    <article class="csi-term" id="t-51" data-category="biological">
+                        <span class="csi-term__num">51</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Biological Evidence</h3><span class="csi-term__tag">Bio</span></div>
+                            <p class="csi-term__def">Blood, semen, saliva, urine, hair roots, tissue, bone, or other body fluids that may yield DNA or serological information.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-52" data-category="biological">
+                        <span class="csi-term__num">52</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">DNA Evidence</h3><span class="csi-term__tag">Bio</span></div>
+                            <p class="csi-term__def">Cellular material containing genetic profiles used for identification and linkage between individuals, objects, and scenes.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-53" data-category="biological">
+                        <span class="csi-term__num">53</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Touch DNA</h3><span class="csi-term__tag">Bio</span></div>
+                            <p class="csi-term__def">Low-template DNA deposited by skin contact on handled surfaces, weapons, or clothing, requiring careful collection and sensitive amplification.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-54" data-category="biological">
+                        <span class="csi-term__num">54</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Bloodstain Pattern Analysis (BPA)</h3><span class="csi-term__tag">Pattern</span></div>
+                            <p class="csi-term__def">Scientific interpretation of the size, shape, distribution, and angle of bloodstains to reconstruct positions, movements, and mechanisms of bloodshed.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-55" data-category="biological">
+                        <span class="csi-term__num">55</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Presumptive Test</h3><span class="csi-term__tag">Screening</span></div>
+                            <p class="csi-term__def">A rapid field or lab screening test—such as Kastle-Meyer or luminol—that indicates the possible presence of blood or another substance but is not confirmatory.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-56" data-category="biological">
+                        <span class="csi-term__num">56</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Confirmatory Test</h3><span class="csi-term__tag">Lab</span></div>
+                            <p class="csi-term__def">A specific laboratory test—such as Takayama or immunochromatographic blood identification—that confirms the presence of the target biological substance.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-57" data-category="biological">
+                        <span class="csi-term__num">57</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Wet/Dry Swabbing Technique</h3><span class="csi-term__tag">Collection</span></div>
+                            <p class="csi-term__def">Using a sterile moistened swab to lift biological stains, followed by a dry swab to recover remaining cellular material, then air-drying before packaging.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-58" data-category="biological">
+                        <span class="csi-term__num">58</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Reference Buccal Swab</h3><span class="csi-term__tag">Reference</span></div>
+                            <p class="csi-term__def">A known DNA sample collected from the inside of the cheek using a sterile swab from victims, suspects, or elimination personnel.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-59" data-category="biological">
+                        <span class="csi-term__num">59</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Sexual Assault Kit (SAK)</h3><span class="csi-term__tag">Medical</span></div>
+                            <p class="csi-term__def">A standardized collection kit containing swabs, smears, bags, and instructions used by medical examiners to recover biological evidence after sexual assault.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-60" data-category="biological">
+                        <span class="csi-term__num">60</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">DNA Decontamination</h3><span class="csi-term__tag">Quality</span></div>
+                            <p class="csi-term__def">Cleaning tools, work surfaces, and gloves with bleach solution or DNA-removal agents and changing PPE frequently to eliminate foreign DNA transfer.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-61" data-category="biological">
+                        <span class="csi-term__num">61</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Drying &amp; Packaging Biological Evidence</h3><span class="csi-term__tag">Protocol</span></div>
+                            <p class="csi-term__def">Air-drying wet biological items at room temperature away from direct heat or sunlight before placing them in breathable paper packaging to prevent mold and degradation.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-62" data-category="biological">
+                        <span class="csi-term__num">62</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Post-Mortem Samples</h3><span class="csi-term__tag">Medical</span></div>
+                            <p class="csi-term__def">Blood, vitreous humor, tissue, or bone samples collected during autopsy or at the scene for toxicology, DNA, or pathology examination.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- SECTION 6 -->
+                <section class="csi-section" id="sec-impression" data-section="impression">
+                    <div class="csi-section__head">
+                        <span class="csi-section__num">63–74</span>
+                        <h2 class="csi-section__title">Pattern, Impression &amp; Identification Evidence</h2>
+                        <span class="csi-section__sub">12 terms</span>
+                    </div>
+
+                    <article class="csi-term" id="t-63" data-category="impression">
+                        <span class="csi-term__num">63</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Fingerprint Evidence</h3><span class="csi-term__tag">Friction Ridge</span></div>
+                            <p class="csi-term__def">Friction ridge impressions from fingers, palms, or soles used to identify individuals through ridge detail such as loops, whorls, arches, bifurcations, and ridge endings.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-64" data-category="impression">
+                        <span class="csi-term__num">64</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Latent Fingerprint Development</h3><span class="csi-term__tag">Development</span></div>
+                            <p class="csi-term__def">Techniques using powders, cyanoacrylate (superglue) fuming, ninhydrin, or iodine to make invisible fingerprint residues visible for photography and lifting.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-65" data-category="impression">
+                        <span class="csi-term__num">65</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Patent vs. Plastic Prints</h3><span class="csi-term__tag">Classification</span></div>
+                            <p class="csi-term__def">Patent prints are visible to the naked eye due to blood, ink, or dirt; plastic prints are three-dimensional impressions pressed into soft material such as wax, putty, or soap.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-66" data-category="impression">
+                        <span class="csi-term__num">66</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Footwear Impression</h3><span class="csi-term__tag">Impression</span></div>
+                            <p class="csi-term__def">A 2D or 3D impression left by shoe soles—such as tread patterns, wear marks, or size—used to link or eliminate footwear and reconstruct movement.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-67" data-category="impression">
+                        <span class="csi-term__num">67</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Tire Track Impression</h3><span class="csi-term__tag">Impression</span></div>
+                            <p class="csi-term__def">Tread marks left in soil, snow, or dust that can indicate tire design, vehicle type, direction of travel, and stopping or turning movements.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-68" data-category="impression">
+                        <span class="csi-term__num">68</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Toolmark Evidence</h3><span class="csi-term__tag">Impression</span></div>
+                            <p class="csi-term__def">Striations or indentations left on a surface or object by a tool such as a pry bar, cutter, or screwdriver, compared microscopically to suspect tools.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-69" data-category="impression">
+                        <span class="csi-term__num">69</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Bite Mark Evidence</h3><span class="csi-term__tag">Pattern</span></div>
+                            <p class="csi-term__def">Cutaneous or object impressions caused by human or animal teeth, documented with calibrated photography and forensic odontology consultation.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-70" data-category="impression">
+                        <span class="csi-term__num">70</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Palm Print &amp; Friction Ridge Detail</h3><span class="csi-term__tag">Friction Ridge</span></div>
+                            <p class="csi-term__def">Ridge patterns on the palms or sides of hands that supplement finger impressions and can establish contact with weapons, vehicles, or surfaces.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-71" data-category="impression">
+                        <span class="csi-term__num">71</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Electrostatic Dust Lifter</h3><span class="csi-term__tag">Recovery</span></div>
+                            <p class="csi-term__def">A device using static electricity to lift dry dust impressions, footwear prints, or trace particles from floors and fabrics onto a black film.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-72" data-category="impression">
+                        <span class="csi-term__num">72</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Casting (Dental Stone / Silicone)</h3><span class="csi-term__tag">Recovery</span></div>
+                            <p class="csi-term__def">Pouring dental stone, plaster, or silicone into a three-dimensional impression to create a durable positive replica for comparison.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-73" data-category="impression">
+                        <span class="csi-term__num">73</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Gel &amp; Tape Lifters</h3><span class="csi-term__tag">Recovery</span></div>
+                            <p class="csi-term__def">Adhesive films or gelatin lifters used to transfer developed latent prints, trace fibers, or dust from surfaces for preservation and lab submission.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-74" data-category="impression">
+                        <span class="csi-term__num">74</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">AFIS (Automated Fingerprint Identification System)</h3><span class="csi-term__tag">Database</span></div>
+                            <p class="csi-term__def">A computerized database storing digitized prints to search and match unknown crime scene latents against known criminal, civil, or applicant records.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- SECTION 7 -->
+                <section class="csi-section" id="sec-ballistics" data-section="ballistics">
+                    <div class="csi-section__head">
+                        <span class="csi-section__num">75–84</span>
+                        <h2 class="csi-section__title">Weapons, Ballistics &amp; Explosives</h2>
+                        <span class="csi-section__sub">10 terms</span>
+                    </div>
+
+                    <article class="csi-term" id="t-75" data-category="ballistics">
+                        <span class="csi-term__num">75</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Firearm Evidence at Scene</h3><span class="csi-term__tag">Weapons</span></div>
+                            <p class="csi-term__def">Recovering firearms unloaded, photographed in place, rendered safe, and packaged with muzzle up in rigid containers to preserve trace and ballistic evidence.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-76" data-category="ballistics">
+                        <span class="csi-term__num">76</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Cartridge Case / Shell Casing</h3><span class="csi-term__tag">Weapons</span></div>
+                            <p class="csi-term__def">Spent ammunition casing bearing breech face, firing pin, and ejector marks used for firearm identification and linking scenes.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-77" data-category="ballistics">
+                        <span class="csi-term__num">77</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Bullet / Projectile Recovery</h3><span class="csi-term__tag">Weapons</span></div>
+                            <p class="csi-term__def">Extracting a projectile carefully with non-metallic tools to preserve land-and-groove rifling marks, wrapped in tissue or cushioned containers.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-78" data-category="ballistics">
+                        <span class="csi-term__num">78</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Trajectory Analysis</h3><span class="csi-term__tag">Ballistics</span></div>
+                            <p class="csi-term__def">Using holes, impact marks, rods, lasers, and measurements to determine the path, angle, and origin of a projectile through the scene or body.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-79" data-category="ballistics">
+                        <span class="csi-term__num">79</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Entrance vs. Exit Wound at Scene</h3><span class="csi-term__tag">Wounds</span></div>
+                            <p class="csi-term__def">Distinguishing entrance wounds (typically smaller, inverted, with abrasion collar) from exit wounds (often larger, everted, irregular) during scene documentation.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-80" data-category="ballistics">
+                        <span class="csi-term__num">80</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Stippling / Gunpowder Tattooing</h3><span class="csi-term__tag">Range</span></div>
+                            <p class="csi-term__def">Punctate powder burns around a gunshot wound caused by unburned propellant particles, helping estimate muzzle-to-target distance.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-81" data-category="ballistics">
+                        <span class="csi-term__num">81</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Ricochet &amp; Bullet Fragmentation</h3><span class="csi-term__tag">Ballistics</span></div>
+                            <p class="csi-term__def">Evidence of a projectile deflecting off a surface or breaking into fragments, altering trajectory and leaving secondary impact damage or trace.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-82" data-category="ballistics">
+                        <span class="csi-term__num">82</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Improvised Explosive Device (IED)</h3><span class="csi-term__tag">Explosives</span></div>
+                            <p class="csi-term__def">A homemade device containing explosive, incendiary, or chemical components, requiring bomb-squad safety protocols and specialized evidence recovery.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-83" data-category="ballistics">
+                        <span class="csi-term__num">83</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Post-Blast Investigation</h3><span class="csi-term__tag">Explosives</span></div>
+                            <p class="csi-term__def">Systematic examination of debris, blast seat, crater, and fragmentation patterns after an explosion to determine device type, main charge, and origin.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-84" data-category="ballistics">
+                        <span class="csi-term__num">84</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Blast Seat &amp; Explosive Residue</h3><span class="csi-term__tag">Explosives</span></div>
+                            <p class="csi-term__def">The area of greatest blast damage or epicenter and the chemical traces collected from nearby surfaces for explosive compound identification.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- SECTION 8 -->
+                <section class="csi-section" id="sec-death" data-section="death">
+                    <div class="csi-section__head">
+                        <span class="csi-section__num">85–92</span>
+                        <h2 class="csi-section__title">Death Investigation &amp; Medicolegal Scene</h2>
+                        <span class="csi-section__sub">8 terms</span>
+                    </div>
+
+                    <article class="csi-term" id="t-85" data-category="death">
+                        <span class="csi-term__num">85</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Medicolegal Death Investigation</h3><span class="csi-term__tag">Death</span></div>
+                            <p class="csi-term__def">Official inquiry by a medical examiner or coroner into sudden, unexpected, violent, or suspicious deaths to determine cause, mechanism, and manner of death.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-86" data-category="death">
+                        <span class="csi-term__num">86</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Body Documentation &amp; Pronouncement</h3><span class="csi-term__tag">Death</span></div>
+                            <p class="csi-term__def">Recording body position, clothing, wounds, lividity, and temperature in place before any movement, alongside time and authority of death pronouncement.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-87" data-category="death">
+                        <span class="csi-term__num">87</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Livor Mortis</h3><span class="csi-term__tag">Post-Mortem</span></div>
+                            <p class="csi-term__def">Reddish-purple discoloration caused by gravitational settling of blood in dependent body areas; blanching or fixed stages can help estimate time since death and body movement.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-88" data-category="death">
+                        <span class="csi-term__num">88</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Rigor Mortis</h3><span class="csi-term__tag">Post-Mortem</span></div>
+                            <p class="csi-term__def">Progressive stiffening of muscles after death due to ATP depletion, developing and later resolving over a known timeframe used as a rough PMI indicator.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-89" data-category="death">
+                        <span class="csi-term__num">89</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Algor Mortis</h3><span class="csi-term__tag">Post-Mortem</span></div>
+                            <p class="csi-term__def">Cooling of the body after death toward ambient temperature; measured via rectal/core temperature and environmental conditions to help estimate time since death.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-90" data-category="death">
+                        <span class="csi-term__num">90</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Post-Mortem Interval (PMI) Estimate</h3><span class="csi-term__tag">Timeline</span></div>
+                            <p class="csi-term__def">The estimated elapsed time between death and discovery/ examination, derived by combining livor, rigor, algor, vitreous potassium, and entomological evidence.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-91" data-category="death">
+                        <span class="csi-term__num">91</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Body Bag &amp; Transport Protocol</h3><span class="csi-term__tag">Transport</span></div>
+                            <p class="csi-term__def">Placing the body in a clean, sealed, tamper-evident body bag with chain-of-custody documentation for transfer to the morgue.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-92" data-category="death">
+                        <span class="csi-term__num">92</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Forensic Entomology at Scene</h3><span class="csi-term__tag">Biology</span></div>
+                            <p class="csi-term__def">Collecting insects, pupae, and larvae from and around remains to estimate PMI, detect neglect, or assess post-mortem movement.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- SECTION 9 -->
+                <section class="csi-section" id="sec-specialized" data-section="specialized">
+                    <div class="csi-section__head">
+                        <span class="csi-section__num">93–97</span>
+                        <h2 class="csi-section__title">Digital, Fire &amp; Chemical Scene Evidence</h2>
+                        <span class="csi-section__sub">5 terms</span>
+                    </div>
+
+                    <article class="csi-term" id="t-93" data-category="specialized">
+                        <span class="csi-term__num">93</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Digital Device Preservation at Scene</h3><span class="csi-term__tag">Digital</span></div>
+                            <p class="csi-term__def">Photographing, isolating, and preserving phones, computers, drives, or CCTV recorders without altering data, noting power state and connectivity.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-94" data-category="specialized">
+                        <span class="csi-term__num">94</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Faraday Bag</h3><span class="csi-term__tag">Digital</span></div>
+                            <p class="csi-term__def">A radio-frequency-shielded bag used to isolate mobile devices from cellular, Wi-Fi, and Bluetooth networks to prevent remote wiping or tampering.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-95" data-category="specialized">
+                        <span class="csi-term__num">95</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Fire Scene Origin &amp; Cause Investigation</h3><span class="csi-term__tag">Fire</span></div>
+                            <p class="csi-term__def">Systematic examination of fire patterns, V-patterns, charring, and electrical damage to determine the area of origin, ignition source, and cause.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-96" data-category="specialized">
+                        <span class="csi-term__num">96</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Post-Fire Debris Sampling</h3><span class="csi-term__tag">Fire</span></div>
+                            <p class="csi-term__def">Collecting charred material, soil, or porous debris in airtight metal cans or glass jars for accelerant detection by headspace gas chromatography.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-97" data-category="specialized">
+                        <span class="csi-term__num">97</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Hazardous Materials (HazMat) Scene Protocol</h3><span class="csi-term__tag">Safety</span></div>
+                            <p class="csi-term__def">Specialized containment, decontamination, and monitoring procedures for scenes involving toxic chemicals, biological agents, radiation, or unknown substances.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- SECTION 10 -->
+                <section class="csi-section" id="sec-legal" data-section="legal">
+                    <div class="csi-section__head">
+                        <span class="csi-section__num">98–100</span>
+                        <h2 class="csi-section__title">Legal, Courtroom &amp; Expert Testimony</h2>
+                        <span class="csi-section__sub">3 terms</span>
+                    </div>
+
+                    <article class="csi-term" id="t-98" data-category="legal">
+                        <span class="csi-term__num">98</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Expert Witness Testimony</h3><span class="csi-term__tag">Court</span></div>
+                            <p class="csi-term__def">Court presentation by a qualified forensic specialist explaining scene findings, methodology, limitations, and conclusions to assist the judge or jury.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-99" data-category="legal">
+                        <span class="csi-term__num">99</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Admissibility (Daubert / Frye Standard)</h3><span class="csi-term__tag">Legal</span></div>
+                            <p class="csi-term__def">Legal tests used by courts to decide whether forensic evidence or expert methodology is scientifically valid, reliable, and relevant to the case.</p>
+                        </div>
+                    </article>
+
+                    <article class="csi-term" id="t-100" data-category="legal">
+                        <span class="csi-term__num">100</span>
+                        <div>
+                            <div class="csi-term__title-row"><h3 class="csi-term__title">Evidence Integrity Audit &amp; Courtroom Presentation</h3><span class="csi-term__tag">Court</span></div>
+                            <p class="csi-term__def">Final review confirming chain of custody, seals, lab reports, photographs, and sketches are complete and consistent before presenting physical or digital evidence in court.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Empty state -->
+                <div class="csi-empty" id="csi-empty">
+                    <h3>No matching crime scene terms</h3>
+                    <p>Try a broader keyword such as “scene”, “DNA”, “photography”, “search”, “ballistics”, or “chain”.</p>
+                </div>
+
+                <!-- Bottom navigation -->
+                <div class="csi-footer-nav">
+                    <a href="terminologies.html" class="csi-btn-ghost">&larr; Back to Terminologies 101 Hub</a>
+                    <a href="terminologies.html#forensic-engineering" class="csi-btn-azure">Read Forensic Engineering Glossary &rarr;</a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <button type="button" class="csi-top-btn" id="csi-top-btn" aria-label="Back to top" title="Back to top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('csi-search');
+            const clearBtn = document.getElementById('csi-clear');
+            const countEl = document.getElementById('csi-count');
+            const emptyEl = document.getElementById('csi-empty');
+            const chips = document.querySelectorAll('#csi-chips .csi-chip');
+            const sections = document.querySelectorAll('.csi-section');
+            const tocLinks = document.querySelectorAll('#csi-toc a');
+            const topBtn = document.getElementById('csi-top-btn');
+
+            let activeCategory = 'all';
+            let scrollTimer;
+
+            function applyFilter() {
+                const q = (searchInput.value || '').trim().toLowerCase();
+                let visibleTotal = 0;
+
+                sections.forEach(section => {
+                    let sectionVisible = 0;
+                    const sectionCat = section.getAttribute('data-section');
+                    const sectionMatchesCat = activeCategory === 'all' || sectionCat === activeCategory;
+
+                    section.querySelectorAll('.csi-term').forEach(term => {
+                        const termCat = term.getAttribute('data-category');
+                        const catOk = activeCategory === 'all' || termCat === activeCategory;
+                        const text = term.textContent.toLowerCase();
+                        const textOk = !q || text.includes(q);
+
+                        if (sectionMatchesCat && catOk && textOk) {
+                            term.style.display = '';
+                            sectionVisible++;
+                            visibleTotal++;
+                        } else {
+                            term.style.display = 'none';
+                        }
+                    });
+
+                    section.style.display = sectionVisible > 0 ? '' : 'none';
+                });
+
+                countEl.innerHTML = 'Showing <strong>' + visibleTotal + '</strong> of 100 terms';
+                emptyEl.classList.toggle('is-visible', visibleTotal === 0);
+                clearBtn.classList.toggle('is-visible', q.length > 0);
+
+                if (q.length >= 2 || activeCategory !== 'all') {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+        const toolbar = document.querySelector('.csi-toolbar');
+        if (toolbar) {
+            const y = toolbar.getBoundingClientRect().top + window.scrollY - 60;
+            window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        }
+    }, 150);
+}
+            }
+
+            if (searchInput) {
+                searchInput.addEventListener('input', applyFilter);
+            }
+
+            if (clearBtn) {
+                clearBtn.addEventListener('click', () => {
+                    searchInput.value = '';
+                    applyFilter();
+                    searchInput.focus();
+                });
+            }
+
+            chips.forEach(chip => {
+                chip.addEventListener('click', () => {
+                    chips.forEach(c => c.classList.remove('is-active'));
+                    chip.classList.add('is-active');
+                    activeCategory = chip.getAttribute('data-filter');
+                    applyFilter();
+                });
+            });
+
+            /* Active TOC highlight while scrolling downward */
+            if ('IntersectionObserver' in window && tocLinks.length) {
+                const observer = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const id = entry.target.id;
+                            tocLinks.forEach(link => {
+                                link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
+                            });
+                        }
+                    });
+                }, {
+                    rootMargin: '-18% 0px -70% 0px',
+                    threshold: 0
+                });
+
+                sections.forEach(sec => observer.observe(sec));
+            }
+
+            /* Back to top button */
+            window.addEventListener('scroll', () => {
+                topBtn.classList.toggle('is-visible', window.scrollY > 500);
+            }, { passive: true });
+
+            topBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -16,9 +16,7 @@
     <!-- Main Stylesheet -->
     <link rel="stylesheet" href="styles.css">
 
-    <!-- Page-specific styles for Terminologies Hub -->
-        <!-- Page-specific styles for Terminologies Hub -->
-        <!-- Page-specific styles for Terminologies Hub (Forensic Engineering — Teal Theme) -->
+    <!-- Page-specific styles for Terminologies Hub (Forensic Engineering — Teal Theme) -->
     <style>
         :root {
             --fc-accent: #0f766e;
@@ -445,9 +443,9 @@
 
             <div class="branch-tabs" id="branch-tabs">
                 <a href="#forensic-engineering" class="branch-tab active" data-target="forensic-engineering">Forensic Engineering</a>
-                <a href="#digital-forensics" class="branch-tab" data-target="digital-forensics">Digital Forensics</a>
+                <a href="digital-forensics.html" class="branch-tab" data-external="true" data-target="digital-forensics" style="border-color:#4DA3FF; color:#0A2540; background:#eaf4ff;">Digital Forensics →</a>
                 <a href="#forensic-pathology" class="branch-tab" data-target="forensic-pathology">Forensic Pathology</a>
-                <a href="#crime-scene" class="branch-tab" data-target="crime-scene">Crime Scene Investigation</a>
+                <a href="crime-scene.html" class="branch-tab" data-external="true" data-target="crime-scene" style="border-color:#007FFF; color:#0059b3; background:#eaf4ff;">Crime Scene Investigation →</a>
                 <a href="#criminalistics" class="branch-tab" data-target="criminalistics">Criminalistics</a>
                 <a href="#forensic-psychology" class="branch-tab" data-target="forensic-psychology">Forensic Psychology</a>
                 <a href="#forensic-toxicology" class="branch-tab" data-target="forensic-toxicology">Forensic Toxicology</a>
@@ -455,6 +453,7 @@
                 <a href="#forensic-chemistry" class="branch-tab" data-target="forensic-chemistry">Forensic Chemistry</a>
                 <a href="#environmental-forensics" class="branch-tab" data-target="environmental-forensics">Environmental Forensics</a>
                 <a href="data-science-terminologies.html" class="branch-tab" data-external="true">Data Science & Bioinformatics</a>
+               <a href="lab_techniques_Instrumentation.html" class="branch-tab" data-external="true" style="border-color:#EC4899; color:#3B0764; background:#FDF2F8;">Lab Techniques & Instrumentation →</a>
             </div>
         </section>
 
@@ -1652,16 +1651,21 @@
             <div class="no-results" id="no-results">No matching forensic engineering terms found. Try another keyword.</div>
         </section>
 
-        <!-- OTHER BRANCH PANELS -->
+        <!-- DIGITAL FORENSICS — linked card -->
         <section id="digital-forensics" class="branch-panel">
-            <div class="branch-header">
-                <h2>Digital Forensics</h2>
-                <span class="part-pill">Coming Soon</span>
+            <div class="branch-header" style="border-bottom-color:#b9d8ff;">
+                <h2 style="color:#0b1f3a;">Digital Forensics</h2>
+                <span class="part-pill" style="background:#4DA3FF; box-shadow:0 4px 12px rgba(77,163,255,.35);">200 Terms · Ice Blue</span>
             </div>
-            <div class="coming-soon-box">
-                <h3>Digital Forensics Terminologies</h3>
-                <p>Terms such as volatile memory, hash verification, write blockers, and forensic imaging are being prepared.</p>
-                <a href="forensicbranches.html#digital-forensics" class="btn btn-outline-navy">Explore Digital Forensics Branch</a>
+            <div class="coming-soon-box" style="background:#f4f9ff; border-color:#7bb8ff;">
+                <h3 style="color:#0b1f3a;">Digital Forensics Glossary</h3>
+                <p style="color:#355070;">
+                    Read 200 essential digital forensic terms vertically—foundations, process, acquisition,
+                    storage, analysis, network and cloud, mobile, anti-forensics, legal standards, and reporting.
+                </p>
+                <a href="digital-forensics.html" class="btn" style="background:#4DA3FF; color:#0A2540; font-weight:700;">
+                    Open Digital Forensics Glossary &rarr;
+                </a>
             </div>
         </section>
 
@@ -1678,14 +1682,19 @@
         </section>
 
         <section id="crime-scene" class="branch-panel">
-            <div class="branch-header">
-                <h2>Crime Scene Investigation</h2>
-                <span class="part-pill">Coming Soon</span>
+            <div class="branch-header" style="border-bottom-color:#bfe0ff;">
+                <h2 style="color:#0b1f3a;">Crime Scene Investigation</h2>
+                <span class="part-pill" style="background:#007FFF; box-shadow:0 4px 12px rgba(0,127,255,.35);">100 Terms · Electric Azure</span>
             </div>
-            <div class="coming-soon-box">
-                <h3>Crime Scene Investigation Terminologies</h3>
-                <p>Scene integrity, contamination control, evidence packaging, and documentation terminology coming soon.</p>
-                <a href="forensicbranches.html#crime-scene" class="btn btn-outline-navy">Explore Crime Scene Branch</a>
+            <div class="coming-soon-box" style="background:#f4f9ff; border-color:#7bb8ff;">
+                <h3 style="color:#0b1f3a;">Crime Scene Investigation Glossary</h3>
+                <p style="color:#355070;">
+                    Read 100 essential CSI terms vertically—first response, documentation, search patterns,
+                    trace evidence, DNA, impressions, ballistics, death investigation, and courtroom admissibility.
+                </p>
+                <a href="crime-scene.html" class="btn" style="background:#007FFF; color:#fff;">
+                    Open Crime Scene Glossary &rarr;
+                </a>
             </div>
         </section>
 
@@ -1762,19 +1771,18 @@
         </section>
 
         <section id="data-science" class="branch-panel">
-    <div class="branch-header">
-        <h2>Data Science & Bioinformatics</h2>
-        <span class="part-pill">100 Terms</span>
-    </div>
-
-    <div class="coming-soon-box">
-        <h3>Data Science & Bioinformatics Terminologies</h3>
-        <p>Explore 100 essential terms in data science, Python, machine learning, statistics, and MLOps.</p>
-        <a href="data-science-terminologies.html" class="btn btn-orange">
-            Open Data Science Glossary &rarr;
-        </a>
-    </div>
-</section>
+            <div class="branch-header">
+                <h2>Data Science & Bioinformatics</h2>
+                <span class="part-pill">100 Terms</span>
+            </div>
+            <div class="coming-soon-box">
+                <h3>Data Science & Bioinformatics Terminologies</h3>
+                <p>Explore 100 essential terms in data science, Python, machine learning, statistics, and MLOps.</p>
+                <a href="data-science-terminologies.html" class="btn btn-orange">
+                    Open Data Science Glossary &rarr;
+                </a>
+            </div>
+        </section>
 
     </main>
 
@@ -1920,19 +1928,26 @@
             }
 
             tabs.forEach(tab => {
-    tab.addEventListener('click', (e) => {
-        // Let Data Science tab open the separate page normally
-        if (tab.dataset.external === 'true') {
-            return;
-        }
-
-        e.preventDefault();
-        activateBranch(tab.dataset.target);
-    });
-});
+                tab.addEventListener('click', (e) => {
+                    // Let external tabs open their own pages normally
+                    if (tab.dataset.external === 'true') {
+                        return;
+                    }
+                    e.preventDefault();
+                    activateBranch(tab.dataset.target);
+                });
+            });
 
             function openFromHash() {
                 const hash = window.location.hash.replace('#', '');
+                if (hash === 'crime-scene') {
+                    window.location.replace('crime-scene.html');
+                    return;
+                }
+                if (hash === 'digital-forensics') {
+                    window.location.replace('digital-forensics.html');
+                    return;
+                }
                 if (hash && document.getElementById(hash)) {
                     const isPanel = Array.from(panels).some(p => p.id === hash);
                     if (isPanel) activateBranch(hash);

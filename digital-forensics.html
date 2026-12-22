@@ -1,0 +1,2463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self';">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Forensics Glossary - Forensic Connect</title>
+    <meta name="description" content="Digital Forensics Terminologies 101 by Forensic Connect. 200 essential digital forensic terms for students and practitioners, arranged for continuous vertical reading.">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=3">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=3">
+    <link rel="manifest" href="site.webmanifest">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           DIGITAL FORENSICS — DEEP NAVY & ICE BLUE
+           #0A2540 / #E6F1FF / #4DA3FF
+           ========================================================= */
+        :root {
+            --df-bg: #0A2540;
+            --df-surface: #0E2E4F;
+            --df-surface-2: #123A62;
+            --df-border: #1E4E7C;
+            --df-border-soft: #173F68;
+
+            --df-ink: #E6F1FF;
+            --df-ink-soft: #C3DAF5;
+            --df-muted: #8FB0D4;
+
+            --df-ice: #4DA3FF;
+            --df-ice-bright: #7CC0FF;
+            --df-ice-deep: #2B7FD4;
+            --df-ice-soft: rgba(77, 163, 255, 0.12);
+            --df-ice-border: rgba(77, 163, 255, 0.35);
+
+            --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+            --df-topbar-h: 56px;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: var(--df-bg);
+            color: var(--df-ink);
+            font-family: var(--font-body);
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ---------- Minimal Top Bar ---------- */
+        .df-topbar {
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            background: rgba(10, 37, 64, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--df-border);
+        }
+        .df-topbar__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            min-height: 56px;
+        }
+        .df-topbar__nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 0 0 auto;
+        }
+        .df-home-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--df-border);
+            background: var(--df-surface-2);
+            color: var(--df-ice-bright);
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background .15s, border-color .15s;
+        }
+        .df-home-link:hover {
+            background: var(--df-ice-soft);
+            border-color: var(--df-ice);
+        }
+        .df-topbar__title {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--df-ink);
+            margin: 0;
+            text-align: center;
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .df-topbar__spacer {
+            width: 180px;
+            flex: 0 0 auto;
+        }
+
+        /* ---------- Sticky Reading Toolbar ---------- */
+        .df-toolbar {
+            position: sticky;
+            top: var(--df-topbar-h);
+            z-index: 40;
+            background: rgba(10, 37, 64, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--df-border);
+            border-radius: 12px;
+            padding: 8px 12px;
+            margin: 14px 0 16px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+        }
+        .df-search-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+        .df-search-wrap {
+            position: relative;
+            flex: 1 1 300px;
+            display: flex;
+            align-items: center;
+        }
+        .df-search-wrap svg {
+            position: absolute;
+            left: 13px;
+            width: 16px;
+            height: 16px;
+            color: var(--df-ice);
+            pointer-events: none;
+        }
+        .df-search-wrap input {
+            width: 100%;
+            padding: 7px 34px 7px 34px;
+            border: 1.5px solid var(--df-border);
+            border-radius: 10px;
+            background: var(--df-surface-2);
+            color: var(--df-ink);
+            font-family: inherit;
+            font-size: 0.84rem;
+            outline: none;
+            transition: border-color .16s, box-shadow .16s;
+        }
+        .df-search-wrap input::placeholder { color: var(--df-muted); }
+        .df-search-wrap input:focus {
+            border-color: var(--df-ice);
+            box-shadow: 0 0 0 3px rgba(77, 163, 255, 0.18);
+        }
+        .df-clear-btn {
+            position: absolute;
+            right: 8px;
+            padding: 4px 9px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #FCA5A5;
+            background: rgba(239, 68, 68, 0.18);
+            border: none;
+            cursor: pointer;
+            display: none;
+        }
+        .df-clear-btn.is-visible { display: inline-block; }
+        .df-count {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--df-muted);
+            white-space: nowrap;
+        }
+        .df-count strong { color: var(--df-ice-bright); }
+
+        .df-filter-chips {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            gap: 5px;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--df-border-soft);
+        }
+        .df-filter-chips::-webkit-scrollbar { display: none; }
+        .df-chip {
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--df-border);
+            background: var(--df-surface-2);
+            color: var(--df-ink-soft);
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .15s;
+            white-space: nowrap;
+        }
+        .df-chip:hover {
+            border-color: var(--df-ice);
+            color: var(--df-ice-bright);
+        }
+        .df-chip.is-active {
+            background: var(--df-ice);
+            border-color: var(--df-ice);
+            color: #0A2540;
+        }
+
+        /* ---------- Two-column Reading Layout ---------- */
+        .df-layout {
+            display: grid;
+            grid-template-columns: 220px minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+            padding-bottom: 48px;
+        }
+        .df-sidebar {
+            position: sticky;
+            top: calc(var(--df-topbar-h) + 106px);
+        }
+        .df-sidebar__label {
+            font-size: 0.66rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--df-ice);
+            margin-bottom: 8px;
+        }
+        .df-toc {
+            display: grid;
+            gap: 2px;
+            border-left: 2px solid var(--df-border);
+            padding-left: 10px;
+        }
+        .df-toc a {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+            padding: 5px 7px;
+            border-radius: 7px;
+            font-size: 0.76rem;
+            color: var(--df-muted);
+            text-decoration: none;
+            transition: background .14s, color .14s;
+        }
+        .df-toc a:hover {
+            background: var(--df-ice-soft);
+            color: var(--df-ice-bright);
+        }
+        .df-toc a.is-active {
+            background: var(--df-ice-soft);
+            color: var(--df-ice-bright);
+            font-weight: 700;
+        }
+        .df-toc__n {
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            color: #5E7FA6;
+        }
+        .df-toc a.is-active .df-toc__n { color: var(--df-ice); }
+
+        /* ---------- Main Reading Stream ---------- */
+        .df-stream {
+            background: var(--df-surface);
+            border: 1px solid var(--df-border);
+            border-radius: 16px;
+            padding: 4px 24px 22px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+        .df-section {
+            padding-top: 22px;
+            scroll-margin-top: calc(var(--df-topbar-h) + 62px);
+        }
+        .df-section:first-child { padding-top: 12px; }
+        .df-section__head {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--df-ice);
+            margin-bottom: 4px;
+        }
+        .df-section__num {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--df-ice-bright);
+            flex-shrink: 0;
+        }
+        .df-section__title {
+            font-family: var(--font-display);
+            font-size: 1.02rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--df-ink);
+            margin: 0;
+        }
+        .df-section__sub {
+            font-size: 0.74rem;
+            color: var(--df-muted);
+            margin-left: auto;
+            white-space: nowrap;
+        }
+
+        /* ---------- Individual Term Row ---------- */
+        .df-term {
+            display: grid;
+            grid-template-columns: 38px minmax(0, 1fr);
+            gap: 10px;
+            padding: 13px 8px 13px 6px;
+            border-bottom: 1px solid var(--df-border-soft);
+            scroll-margin-top: calc(var(--df-topbar-h) + 68px);
+            border-left: 3px solid transparent;
+            transition: background .16s, border-left-color .16s;
+        }
+        .df-term:last-child { border-bottom: none; }
+        .df-term:hover {
+            background: rgba(77, 163, 255, 0.05);
+            border-left-color: var(--df-ice);
+        }
+        .df-term:target {
+            background: var(--df-ice-soft);
+            border-left-color: var(--df-ice);
+        }
+        .df-term__num {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--df-ice);
+            padding-top: 3px;
+            letter-spacing: 0.02em;
+            user-select: none;
+        }
+        .df-term__title-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 6px;
+            margin-bottom: 3px;
+        }
+        .df-term__title {
+            font-family: var(--font-display);
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--df-ink);
+            margin: 0;
+            line-height: 1.35;
+        }
+        .df-term__tag {
+            font-family: var(--font-body);
+            font-size: 0.68rem;
+            font-weight: 500;
+            color: var(--df-muted);
+            background: none;
+            border: none;
+            padding: 0;
+        }
+        .df-term__tag::before {
+            content: "· ";
+            color: var(--df-ice-deep);
+        }
+        .df-term__def {
+            margin: 0;
+            font-size: 0.84rem;
+            line-height: 1.55;
+            color: var(--df-ink-soft);
+        }
+
+        /* Empty state */
+        .df-empty {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--df-muted);
+            border: 1px dashed var(--df-border);
+            border-radius: 12px;
+            margin: 20px 0;
+            background: var(--df-surface-2);
+        }
+        .df-empty.is-visible { display: block; }
+        .df-empty h3 {
+            color: var(--df-ink);
+            font-family: var(--font-display);
+            font-size: 0.98rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        /* Bottom navigation CTA */
+        .df-footer-nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 2px solid var(--df-border);
+        }
+        .df-btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 999px;
+            background: var(--df-ice);
+            color: #0A2540;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background .15s, transform .15s, box-shadow .15s;
+        }
+        .df-btn-primary:hover {
+            background: var(--df-ice-bright);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(77, 163, 255, 0.35);
+        }
+        .df-btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1.5px solid var(--df-ice-border);
+            color: var(--df-ice-bright);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background .15s, border-color .15s;
+        }
+        .df-btn-ghost:hover {
+            background: var(--df-ice-soft);
+            border-color: var(--df-ice);
+        }
+
+        /* ---------- References Block ---------- */
+        .df-references {
+            margin-top: 28px;
+            padding: 20px 22px 18px;
+            background: var(--df-surface-2);
+            border: 1px solid var(--df-border);
+            border-left: 3px solid var(--df-ice);
+            border-radius: 12px;
+        }
+        .df-references h2 {
+            font-family: var(--font-display);
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--df-ink);
+            margin: 0 0 4px;
+            letter-spacing: -0.01em;
+        }
+        .df-references__sub {
+            font-size: 0.74rem;
+            color: var(--df-muted);
+            margin: 0 0 14px;
+        }
+        .df-references ol {
+            margin: 0;
+            padding-left: 20px;
+            display: grid;
+            gap: 10px;
+        }
+        .df-references li {
+            font-size: 0.8rem;
+            line-height: 1.55;
+            color: var(--df-ink-soft);
+        }
+        .df-references li em { color: var(--df-ice-bright); font-style: normal; font-weight: 600; }
+        .df-references li span.df-ref-note {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--df-muted);
+            margin-top: 2px;
+        }
+
+        /* Back to top */
+        .df-top-btn {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--df-ice);
+            color: #0A2540;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 8px 22px rgba(77, 163, 255, 0.4);
+            border: none;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .2s, transform .2s;
+            z-index: 50;
+        }
+        .df-top-btn.is-visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .df-top-btn:hover { transform: translateY(-2px); }
+
+        /* Responsive */
+        @media (max-width: 960px) {
+            .df-layout { grid-template-columns: 1fr; }
+            .df-sidebar { position: static; order: 2; top: auto; }
+            .df-toc {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                display: grid;
+                border-left: none;
+                padding-left: 0;
+            }
+            .df-toolbar { position: static; }
+        }
+        @media (max-width: 600px) {
+            .df-stream { padding: 4px 14px 18px; }
+            .df-term {
+                grid-template-columns: 30px minmax(0, 1fr);
+                gap: 8px;
+                padding: 11px 4px;
+            }
+            .df-section__sub { display: none; }
+            .df-topbar__title { font-size: 0.95rem; }
+            .df-topbar__spacer { display: none; }
+            .df-topbar__nav { gap: 6px; }
+            .df-home-link { font-size: 0.72rem; padding: 5px 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Minimal Top Bar -->
+    <header class="df-topbar">
+        <div class="container df-topbar__inner">
+            <div class="df-topbar__nav">
+                <a href="index.html" class="df-home-link">&larr; Home</a>
+                <a href="terminologies.html" class="df-home-link">&larr; Terminologies 101</a>
+            </div>
+            <h1 class="df-topbar__title">Digital Forensics Glossary</h1>
+            <span class="df-topbar__spacer" aria-hidden="true"></span>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Sticky Search + Category Chips -->
+        <section class="df-toolbar" aria-label="Glossary controls">
+            <div class="df-search-row">
+                <div class="df-search-wrap">
+                    <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="search" id="df-search" placeholder="Search digital forensic terms (e.g., chain of custody, hash, carving, Faraday, volatility, timeline)..." aria-label="Search digital forensic terms">
+                    <button type="button" class="df-clear-btn" id="df-clear">Clear</button>
+                </div>
+                <div class="df-count" id="df-count">Showing <strong>200</strong> of 200 terms</div>
+            </div>
+
+            <div class="df-filter-chips" id="df-chips">
+                <button type="button" class="df-chip is-active" data-filter="all">All 200</button>
+                <button type="button" class="df-chip" data-filter="foundations">Foundations &amp; Principles</button>
+                <button type="button" class="df-chip" data-filter="process">Process &amp; Investigation</button>
+                <button type="button" class="df-chip" data-filter="acquisition">Evidence Acquisition</button>
+                <button type="button" class="df-chip" data-filter="storage">Storage &amp; File Systems</button>
+                <button type="button" class="df-chip" data-filter="analysis">Examination &amp; Analysis</button>
+                <button type="button" class="df-chip" data-filter="network">Network &amp; Cloud</button>
+                <button type="button" class="df-chip" data-filter="mobile">Mobile &amp; Embedded</button>
+                <button type="button" class="df-chip" data-filter="anti">Anti-Forensics &amp; Encryption</button>
+                <button type="button" class="df-chip" data-filter="legal">Legal &amp; Standards</button>
+                <button type="button" class="df-chip" data-filter="tools">Tools, Reporting &amp; Readiness</button>
+            </div>
+        </section>
+
+        <!-- Two-column layout -->
+        <div class="df-layout">
+            <!-- Sticky Left Index -->
+            <aside class="df-sidebar" aria-label="Glossary sections">
+                <div class="df-sidebar__label">Jump to section</div>
+                <nav class="df-toc" id="df-toc">
+                    <a href="#sec-foundations" class="is-active"><span>Foundations &amp; Principles</span><span class="df-toc__n">01–20</span></a>
+                    <a href="#sec-process"><span>Process &amp; Investigation</span><span class="df-toc__n">21–40</span></a>
+                    <a href="#sec-acquisition"><span>Evidence Acquisition</span><span class="df-toc__n">41–60</span></a>
+                    <a href="#sec-storage"><span>Storage &amp; File Systems</span><span class="df-toc__n">61–80</span></a>
+                    <a href="#sec-analysis"><span>Examination &amp; Analysis</span><span class="df-toc__n">81–100</span></a>
+                    <a href="#sec-network"><span>Network &amp; Cloud</span><span class="df-toc__n">101–120</span></a>
+                    <a href="#sec-mobile"><span>Mobile &amp; Embedded</span><span class="df-toc__n">121–140</span></a>
+                    <a href="#sec-anti"><span>Anti-Forensics &amp; Encryption</span><span class="df-toc__n">141–160</span></a>
+                    <a href="#sec-legal"><span>Legal &amp; Standards</span><span class="df-toc__n">161–180</span></a>
+                    <a href="#sec-tools"><span>Tools, Reporting &amp; Readiness</span><span class="df-toc__n">181–200</span></a>
+                </nav>
+            </aside>
+
+            <!-- Vertical Reading Stream -->
+            <div class="df-stream" id="df-stream">
+
+                <!-- SECTION 1 -->
+                <section class="df-section" id="sec-foundations" data-section="foundations">
+                    <div class="df-section__head">
+                        <span class="df-section__num">01–20</span>
+                        <h2 class="df-section__title">Foundations &amp; Principles</h2>
+                        <span class="df-section__sub">20 terms</span>
+                    </div>
+
+                    <article class="df-term" id="t-01" data-category="foundations">
+                        <span class="df-term__num">01</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Digital Forensics</h3><span class="df-term__tag">Core</span></div>
+                            <p class="df-term__def">The science of identifying, preserving, acquiring, examining, analyzing, and presenting digital evidence from computers, networks, and storage media in a manner acceptable in court.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-02" data-category="foundations">
+                        <span class="df-term__num">02</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Digital Evidence</h3><span class="df-term__tag">Core</span></div>
+                            <p class="df-term__def">Any information of probative value stored or transmitted in binary form, including files, logs, metadata, network captures, and memory contents.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-03" data-category="foundations">
+                        <span class="df-term__num">03</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Forensic Soundness</h3><span class="df-term__tag">Principle</span></div>
+                            <p class="df-term__def">The property of an investigation in which evidence is acquired and handled without alteration, and all actions are documented and reproducible.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-04" data-category="foundations">
+                        <span class="df-term__num">04</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Locard's Exchange Principle</h3><span class="df-term__tag">Principle</span></div>
+                            <p class="df-term__def">The principle that every contact leaves a trace; in digital forensics, interactions leave artifacts such as logs, timestamps, and residual data.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-05" data-category="foundations">
+                        <span class="df-term__num">05</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Abstraction Layers</h3><span class="df-term__tag">Model</span></div>
+                            <p class="df-term__def">The hierarchical view of digital evidence from physical media through file systems, files, and application data, each layer revealing different artifacts.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-06" data-category="foundations">
+                        <span class="df-term__num">06</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Metadata</h3><span class="df-term__tag">Data</span></div>
+                            <p class="df-term__def">Data about data, such as file timestamps, authorship, EXIF, and log fields, used to establish context, chronology, and provenance.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-07" data-category="foundations">
+                        <span class="df-term__num">07</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Evidence Dynamics</h3><span class="df-term__tag">Principle</span></div>
+                            <p class="df-term__def">Changes to evidence caused by the offender, victims, responders, or technical processes, which must be recognized and documented.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-08" data-category="foundations">
+                        <span class="df-term__num">08</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Error, Uncertainty &amp; Loss</h3><span class="df-term__tag">Quality</span></div>
+                            <p class="df-term__def">Sources of inaccuracy in digital investigations, including clock drift, data loss, tool limitations, and interpretation uncertainty.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-09" data-category="foundations">
+                        <span class="df-term__num">09</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Crime Reconstruction</h3><span class="df-term__tag">Analysis</span></div>
+                            <p class="df-term__def">Reconstructing events from digital artifacts, timelines, and contextual evidence to infer actions, actors, and sequence.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-10" data-category="foundations">
+                        <span class="df-term__num">10</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Digital Device</h3><span class="df-term__tag">Object</span></div>
+                            <p class="df-term__def">Any electronic device capable of storing or processing data, including computers, phones, tablets, IoT devices, and embedded systems.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-11" data-category="foundations">
+                        <span class="df-term__num">11</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Digital Object</h3><span class="df-term__tag">Object</span></div>
+                            <p class="df-term__def">A discrete unit of digital data such as a file, email, log entry, or database record that may be evidence.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-12" data-category="foundations">
+                        <span class="df-term__num">12</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Digital Media</h3><span class="df-term__tag">Object</span></div>
+                            <p class="df-term__def">The physical carrier of digital data, such as hard drives, SSDs, USB flash drives, memory cards, and optical discs.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-13" data-category="foundations">
+                        <span class="df-term__num">13</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Bit &amp; Byte Stream</h3><span class="df-term__tag">Data</span></div>
+                            <p class="df-term__def">The raw sequence of bits or bytes on a medium, which is the primary object of forensic imaging and carving.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-14" data-category="foundations">
+                        <span class="df-term__num">14</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Volatile Data</h3><span class="df-term__tag">Memory</span></div>
+                            <p class="df-term__def">Data that exists only while a system is powered, such as RAM contents, network connections, and running processes.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-15" data-category="foundations">
+                        <span class="df-term__num">15</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Non-Volatile Data</h3><span class="df-term__tag">Storage</span></div>
+                            <p class="df-term__def">Data that persists after power loss, such as files on disks, firmware, and removable media.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-16" data-category="foundations">
+                        <span class="df-term__num">16</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Latent Digital Evidence</h3><span class="df-term__tag">Hidden</span></div>
+                            <p class="df-term__def">Evidence not immediately visible, such as deleted files, slack space, unallocated clusters, or hidden partitions.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-17" data-category="foundations">
+                        <span class="df-term__num">17</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Provenance</h3><span class="df-term__tag">Integrity</span></div>
+                            <p class="df-term__def">The origin and history of a piece of digital evidence, established through logs, hashes, and chain of custody.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-18" data-category="foundations">
+                        <span class="df-term__num">18</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Reproducibility</h3><span class="df-term__tag">Quality</span></div>
+                            <p class="df-term__def">The ability of an independent examiner to obtain the same results using the same evidence and documented methods.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-19" data-category="foundations">
+                        <span class="df-term__num">19</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Forensic Readiness</h3><span class="df-term__tag">Readiness</span></div>
+                            <p class="df-term__def">An organization’s ability to efficiently gather, preserve, and use digital evidence when an incident occurs.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-20" data-category="foundations">
+                        <span class="df-term__num">20</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Digital Forensic Process</h3><span class="df-term__tag">Model</span></div>
+                            <p class="df-term__def">A structured sequence of identification, collection, examination, analysis, and presentation phases used to guide digital investigations.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- SECTION 2 -->
+                <section class="df-section" id="sec-process" data-section="process">
+                    <div class="df-section__head">
+                        <span class="df-section__num">21–40</span>
+                        <h2 class="df-section__title">Process &amp; Investigation</h2>
+                        <span class="df-section__sub">20 terms</span>
+                    </div>
+
+                    <article class="df-term" id="t-21" data-category="process">
+                        <span class="df-term__num">21</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Identification Phase</h3><span class="df-term__tag">Phase</span></div>
+                            <p class="df-term__def">The initial phase of locating and recognizing potential digital evidence sources, devices, and data of interest.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-22" data-category="process">
+                        <span class="df-term__num">22</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Collection Phase</h3><span class="df-term__tag">Phase</span></div>
+                            <p class="df-term__def">The phase in which digital evidence is acquired and preserved using forensic imaging, live acquisition, or documented seizure.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-23" data-category="process">
+                        <span class="df-term__num">23</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Examination Phase</h3><span class="df-term__tag">Phase</span></div>
+                            <p class="df-term__def">The phase of preprocessing, recovering, and filtering data to identify evidence relevant to the case.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-24" data-category="process">
+                        <span class="df-term__num">24</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Analysis Phase</h3><span class="df-term__tag">Phase</span></div>
+                            <p class="df-term__def">The phase of interpreting examined data, correlating events, and reconstructing activity to answer investigative questions.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-25" data-category="process">
+                        <span class="df-term__num">25</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Presentation Phase</h3><span class="df-term__tag">Phase</span></div>
+                            <p class="df-term__def">The final phase of reporting findings and presenting evidence to stakeholders, lawyers, or courts.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-26" data-category="process">
+                        <span class="df-term__num">26</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">First Responder (Digital)</h3><span class="df-term__tag">Role</span></div>
+                            <p class="df-term__def">The first person at a digital scene responsible for securing devices, preserving volatile data, and initiating documentation.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-27" data-category="process">
+                        <span class="df-term__num">27</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Chain of Custody</h3><span class="df-term__tag">Legal</span></div>
+                            <p class="df-term__def">A documented, unbroken record of who handled evidence, when, and how it was stored or transferred.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-28" data-category="process">
+                        <span class="df-term__num">28</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Order of Volatility</h3><span class="df-term__tag">Priority</span></div>
+                            <p class="df-term__def">The principle of collecting the most volatile data first, such as RAM and network state, before disk and archival data.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-29" data-category="process">
+                        <span class="df-term__num">29</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Live vs. Dead System</h3><span class="df-term__tag">State</span></div>
+                            <p class="df-term__def">A live system is powered and running with volatile data present; a dead system is powered off and primarily preserves non-volatile storage.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-30" data-category="process">
+                        <span class="df-term__num">30</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Evidence Integrity</h3><span class="df-term__tag">Quality</span></div>
+                            <p class="df-term__def">Assurance that evidence has not been altered during acquisition, handling, or analysis, typically verified with cryptographic hashes.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-31" data-category="process">
+                        <span class="df-term__num">31</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Cryptographic Hash</h3><span class="df-term__tag">Integrity</span></div>
+                            <p class="df-term__def">A fixed-length digest (e.g., MD5, SHA-256) computed over data to verify integrity and identify duplicates.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-32" data-category="process">
+                        <span class="df-term__num">32</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Dual-Tool Verification</h3><span class="df-term__tag">Quality</span></div>
+                            <p class="df-term__def">Using two independent tools or methods to confirm an acquisition or examination result and reduce tool-specific error.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-33" data-category="process">
+                        <span class="df-term__num">33</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Remote Acquisition</h3><span class="df-term__tag">Collection</span></div>
+                            <p class="df-term__def">Collecting data from a system over a network or remote connection, requiring documentation of connectivity and integrity risks.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-34" data-category="process">
+                        <span class="df-term__num">34</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Scene Documentation (Digital)</h3><span class="df-term__tag">Documentation</span></div>
+                            <p class="df-term__def">Photographing devices, recording connections, screen states, serial numbers, and environmental conditions at the digital scene.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-35" data-category="process">
+                        <span class="df-term__num">35</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Preservation Tasks</h3><span class="df-term__tag">Collection</span></div>
+                            <p class="df-term__def">Actions taken to prevent data loss or alteration, such as isolating devices from networks, blocking remote wipe, and maintaining power.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-36" data-category="process">
+                        <span class="df-term__num">36</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Evidence Sources</h3><span class="df-term__tag">Scope</span></div>
+                            <p class="df-term__def">The devices, systems, and data repositories from which evidence may be collected, including endpoints, servers, and cloud services.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-37" data-category="process">
+                        <span class="df-term__num">37</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Network Isolation</h3><span class="df-term__tag">Preservation</span></div>
+                            <p class="df-term__def">Disconnecting a device from networks to prevent remote access, wiping, or data synchronization during acquisition.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-38" data-category="process">
+                        <span class="df-term__num">38</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Least Intrusion Principle</h3><span class="df-term__tag">Principle</span></div>
+                            <p class="df-term__def">The practice of collecting the minimum data necessary and making the smallest possible changes to a live system.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-39" data-category="process">
+                        <span class="df-term__num">39</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Incident Response vs. Forensics</h3><span class="df-term__tag">Context</span></div>
+                            <p class="df-term__def">Incident response focuses on containment and recovery; forensics emphasizes preservation and admissibility of evidence.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-40" data-category="process">
+                        <span class="df-term__num">40</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Investigation Plan</h3><span class="df-term__tag">Planning</span></div>
+                            <p class="df-term__def">A documented strategy defining scope, objectives, tools, roles, and sequencing for a digital forensic investigation.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- SECTION 3 -->
+                <section class="df-section" id="sec-acquisition" data-section="acquisition">
+                    <div class="df-section__head">
+                        <span class="df-section__num">41–60</span>
+                        <h2 class="df-section__title">Evidence Acquisition</h2>
+                        <span class="df-section__sub">20 terms</span>
+                    </div>
+
+                    <article class="df-term" id="t-41" data-category="acquisition">
+                        <span class="df-term__num">41</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Forensic Imaging</h3><span class="df-term__tag">Acquisition</span></div>
+                            <p class="df-term__def">Creating a bit-for-bit copy of a storage medium for examination while preserving the original.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-42" data-category="acquisition">
+                        <span class="df-term__num">42</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Bit-Stream Copy</h3><span class="df-term__tag">Acquisition</span></div>
+                            <p class="df-term__def">An exact duplicate of every bit on a medium, including deleted data and slack space, used as a forensic master.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-43" data-category="acquisition">
+                        <span class="df-term__num">43</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Logical Acquisition</h3><span class="df-term__tag">Acquisition</span></div>
+                            <p class="df-term__def">Acquiring files and folders through the file system rather than a full raw image, often used for targeted collection.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-44" data-category="acquisition">
+                        <span class="df-term__num">44</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Physical Acquisition</h3><span class="df-term__tag">Acquisition</span></div>
+                            <p class="df-term__def">Acquiring the complete storage medium at the raw level, capturing deleted and unallocated data.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-45" data-category="acquisition">
+                        <span class="df-term__num">45</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Live Acquisition</h3><span class="df-term__tag">Acquisition</span></div>
+                            <p class="df-term__def">Acquiring data from a running system, including memory and network state, before shutting it down.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-46" data-category="acquisition">
+                        <span class="df-term__num">46</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Write Blocker</h3><span class="df-term__tag">Tool</span></div>
+                            <p class="df-term__def">A hardware or software device that prevents any write operation to the original evidence medium during acquisition.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-47" data-category="acquisition">
+                        <span class="df-term__num">47</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Forensic Image Format</h3><span class="df-term__tag">Format</span></div>
+                            <p class="df-term__def">A container format such as E01, AFF, or DD that stores acquired data along with metadata and verification hashes.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-48" data-category="acquisition">
+                        <span class="df-term__num">48</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">E01 (EnCase Evidence File)</h3><span class="df-term__tag">Format</span></div>
+                            <p class="df-term__def">A widely used forensic image format containing compressed data, metadata, and checksums for integrity.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-49" data-category="acquisition">
+                        <span class="df-term__num">49</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">DD / Raw Image</h3><span class="df-term__tag">Format</span></div>
+                            <p class="df-term__def">A simple bit-for-bit image file without container metadata, often verified with external hash files.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-50" data-category="acquisition">
+                        <span class="df-term__num">50</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Memory Capture</h3><span class="df-term__tag">Acquisition</span></div>
+                            <p class="df-term__def">Acquiring RAM contents using tools to preserve running processes, network connections, encryption keys, and injected code.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-51" data-category="acquisition">
+                        <span class="df-term__num">51</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Pagefile / Swap File</h3><span class="df-term__tag">Memory</span></div>
+                            <p class="df-term__def">Disk-based virtual memory that can contain remnants of volatile data and should be preserved during acquisition.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-52" data-category="acquisition">
+                        <span class="df-term__num">52</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Hibernation File</h3><span class="df-term__tag">Memory</span></div>
+                            <p class="df-term__def">A file storing the system state during hibernation, potentially containing memory artifacts useful in forensics.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-53" data-category="acquisition">
+                        <span class="df-term__num">53</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Disk Image Verification</h3><span class="df-term__tag">Integrity</span></div>
+                            <p class="df-term__def">Comparing cryptographic hashes of the original and the image to confirm identical acquisition.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-54" data-category="acquisition">
+                        <span class="df-term__num">54</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Seizure Documentation</h3><span class="df-term__tag">Documentation</span></div>
+                            <p class="df-term__def">Recording device identifiers, condition, power state, connections, and user accounts at the time of seizure.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-55" data-category="acquisition">
+                        <span class="df-term__num">55</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Forensic Duplicate</h3><span class="df-term__tag">Acquisition</span></div>
+                            <p class="df-term__def">A working copy created from the forensic image for analysis while the master image remains preserved.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-56" data-category="acquisition">
+                        <span class="df-term__num">56</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Bootable Forensic Environment</h3><span class="df-term__tag">Tool</span></div>
+                            <p class="df-term__def">A controlled operating system environment used to acquire data without altering the original system.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-57" data-category="acquisition">
+                        <span class="df-term__num">57</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Network Capture (PCAP)</h3><span class="df-term__tag">Acquisition</span></div>
+                            <p class="df-term__def">Recording network traffic in packet capture files for analysis of communications, protocols, and exfiltration.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-58" data-category="acquisition">
+                        <span class="df-term__num">58</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Log Collection</h3><span class="df-term__tag">Acquisition</span></div>
+                            <p class="df-term__def">Acquiring and preserving system, application, security, and network logs before rotation or deletion.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-59" data-category="acquisition">
+                        <span class="df-term__num">59</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Remote Preservation Order</h3><span class="df-term__tag">Legal</span></div>
+                            <p class="df-term__def">A legal process requiring a service provider to preserve data pending formal legal access.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-60" data-category="acquisition">
+                        <span class="df-term__num">60</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Acquisition Log</h3><span class="df-term__tag">Documentation</span></div>
+                            <p class="df-term__def">A detailed record of acquisition tool, version, time, operator, hash values, and any errors encountered.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- SECTION 4 -->
+                <section class="df-section" id="sec-storage" data-section="storage">
+                    <div class="df-section__head">
+                        <span class="df-section__num">61–80</span>
+                        <h2 class="df-section__title">Storage &amp; File Systems</h2>
+                        <span class="df-section__sub">20 terms</span>
+                    </div>
+
+                    <article class="df-term" id="t-61" data-category="storage">
+                        <span class="df-term__num">61</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">File System</h3><span class="df-term__tag">Storage</span></div>
+                            <p class="df-term__def">The structure used by an operating system to organize, store, and retrieve files and metadata on a medium.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-62" data-category="storage">
+                        <span class="df-term__num">62</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">FAT / NTFS / exFAT</h3><span class="df-term__tag">File System</span></div>
+                            <p class="df-term__def">Common Windows file systems with distinct metadata, journaling, and timestamp behaviors relevant to forensic analysis.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-63" data-category="storage">
+                        <span class="df-term__num">63</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Ext / XFS / Btrfs</h3><span class="df-term__tag">File System</span></div>
+                            <p class="df-term__def">Linux file systems with structures such as inodes, journals, and copy-on-write features that affect recovery and timestamps.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-64" data-category="storage">
+                        <span class="df-term__num">64</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">APFS / HFS+</h3><span class="df-term__tag">File System</span></div>
+                            <p class="df-term__def">Apple file systems with features such as snapshots and encryption that influence evidence acquisition and analysis.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-65" data-category="storage">
+                        <span class="df-term__num">65</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Inode / MFT Entry</h3><span class="df-term__tag">Metadata</span></div>
+                            <p class="df-term__def">File system records that store file metadata, timestamps, and location information for each file.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-66" data-category="storage">
+                        <span class="df-term__num">66</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Master File Table (MFT)</h3><span class="df-term__tag">NTFS</span></div>
+                            <p class="df-term__def">The core NTFS metadata structure containing records for every file and directory, including deleted records.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-67" data-category="storage">
+                        <span class="df-term__num">67</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Allocated vs. Unallocated Space</h3><span class="df-term__tag">Storage</span></div>
+                            <p class="df-term__def">Allocated space is assigned to active files; unallocated space may contain remnants of deleted files and evidence.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-68" data-category="storage">
+                        <span class="df-term__num">68</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Slack Space</h3><span class="df-term__tag">Storage</span></div>
+                            <p class="df-term__def">Unused space at the end of a cluster or file that may contain fragments of earlier data.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-69" data-category="storage">
+                        <span class="df-term__num">69</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Cluster / Block</h3><span class="df-term__tag">Storage</span></div>
+                            <p class="df-term__def">The smallest unit of storage allocation on a file system, relevant to file carving and data recovery.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-70" data-category="storage">
+                        <span class="df-term__num">70</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Partition Table</h3><span class="df-term__tag">Storage</span></div>
+                            <p class="df-term__def">The structure defining partitions on a disk, such as MBR or GPT, and essential for identifying hidden or unallocated volumes.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-71" data-category="storage">
+                        <span class="df-term__num">71</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Volume Shadow Copy</h3><span class="df-term__tag">Windows</span></div>
+                            <p class="df-term__def">Windows snapshots that can preserve earlier versions of files and system state for comparison.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-72" data-category="storage">
+                        <span class="df-term__num">72</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Journaling File System</h3><span class="df-term__tag">Storage</span></div>
+                            <p class="df-term__def">A file system that logs changes to maintain consistency, providing useful evidence of recent file operations.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-73" data-category="storage">
+                        <span class="df-term__num">73</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">File Carving</h3><span class="df-term__tag">Recovery</span></div>
+                            <p class="df-term__def">Recovering files from raw data based on headers, footers, and signatures without relying on file system metadata.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-74" data-category="storage">
+                        <span class="df-term__num">74</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Deleted File Recovery</h3><span class="df-term__tag">Recovery</span></div>
+                            <p class="df-term__def">Reconstructing file contents or metadata from unallocated space, MFT remnants, or journal records.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-75" data-category="storage">
+                        <span class="df-term__num">75</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Timestamps (MACB)</h3><span class="df-term__tag">Metadata</span></div>
+                            <p class="df-term__def">Modified, accessed, changed, and birth times stored by file systems, used to build timelines and infer activity.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-76" data-category="storage">
+                        <span class="df-term__num">76</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Timezone &amp; Clock Skew</h3><span class="df-term__tag">Time</span></div>
+                            <p class="df-term__def">Differences between system clocks and true time that must be accounted for when correlating events across devices.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-77" data-category="storage">
+                        <span class="df-term__num">77</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">SSD &amp; TRIM</h3><span class="df-term__tag">Storage</span></div>
+                            <p class="df-term__def">Solid-state drives may automatically erase deleted data through TRIM, affecting recovery and acquisition strategy.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-78" data-category="storage">
+                        <span class="df-term__num">78</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">RAID Reconstruction</h3><span class="df-term__tag">Recovery</span></div>
+                            <p class="df-term__def">Reassembling data from multiple disks in a RAID array using parity, striping, or mirroring information.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-79" data-category="storage">
+                        <span class="df-term__num">79</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Unallocated Cluster Analysis</h3><span class="df-term__tag">Analysis</span></div>
+                            <p class="df-term__def">Examining unallocated clusters for fragments of deleted files, logs, or contraband.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-80" data-category="storage">
+                        <span class="df-term__num">80</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">File Signature / Magic Number</h3><span class="df-term__tag">Recovery</span></div>
+                            <p class="df-term__def">Header bytes that identify a file type, used in carving and file type verification.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- SECTION 5 -->
+                <section class="df-section" id="sec-analysis" data-section="analysis">
+                    <div class="df-section__head">
+                        <span class="df-section__num">81–100</span>
+                        <h2 class="df-section__title">Examination &amp; Analysis</h2>
+                        <span class="df-section__sub">20 terms</span>
+                    </div>
+
+                    <article class="df-term" id="t-81" data-category="analysis">
+                        <span class="df-term__num">81</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Data Reduction</h3><span class="df-term__tag">Examination</span></div>
+                            <p class="df-term__def">Filtering and deduplicating data using hashes, keywords, and file types to focus on relevant evidence.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-82" data-category="analysis">
+                        <span class="df-term__num">82</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Known File Filter (NSRL)</h3><span class="df-term__tag">Filtering</span></div>
+                            <p class="df-term__def">A hash set of known benign operating system and application files used to exclude noise from examination.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-83" data-category="analysis">
+                        <span class="df-term__num">83</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Keyword Search</h3><span class="df-term__tag">Search</span></div>
+                            <p class="df-term__def">Searching for strings, regular expressions, or Unicode terms across files, slack space, and unallocated data.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-84" data-category="analysis">
+                        <span class="df-term__num">84</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Timeline Analysis</h3><span class="df-term__tag">Time</span></div>
+                            <p class="df-term__def">Correlating timestamps from file systems, logs, and applications to reconstruct event sequence.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-85" data-category="analysis">
+                        <span class="df-term__num">85</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Super Timeline</h3><span class="df-term__tag">Time</span></div>
+                            <p class="df-term__def">A consolidated timeline merging many artifact sources into a single chronological view for analysis.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-86" data-category="analysis">
+                        <span class="df-term__num">86</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Link Analysis</h3><span class="df-term__tag">Analysis</span></div>
+                            <p class="df-term__def">Mapping relationships between accounts, devices, files, and communications to identify networks and roles.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-87" data-category="analysis">
+                        <span class="df-term__num">87</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Registry Analysis</h3><span class="df-term__tag">Windows</span></div>
+                            <p class="df-term__def">Examining Windows registry hives for user activity, USB history, autostarts, and system configuration.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-88" data-category="analysis">
+                        <span class="df-term__num">88</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Prefetch / Amcache / ShimCache</h3><span class="df-term__tag">Windows</span></div>
+                            <p class="df-term__def">Windows artifacts recording program execution and file paths useful for establishing user actions.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-89" data-category="analysis">
+                        <span class="df-term__num">89</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Event Log Analysis</h3><span class="df-term__tag">Logs</span></div>
+                            <p class="df-term__def">Reviewing Windows Event Logs or Syslog for logons, service changes, and security-relevant events.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-90" data-category="analysis">
+                        <span class="df-term__num">90</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Browser Artifacts</h3><span class="df-term__tag">Artifact</span></div>
+                            <p class="df-term__def">History, cache, cookies, downloads, and form data from web browsers indicating user activity.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-91" data-category="analysis">
+                        <span class="df-term__num">91</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Email Analysis</h3><span class="df-term__tag">Artifact</span></div>
+                            <p class="df-term__def">Examining headers, bodies, attachments, and mailbox stores to trace communications and attachments.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-92" data-category="analysis">
+                        <span class="df-term__num">92</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">EXIF &amp; Media Metadata</h3><span class="df-term__tag">Artifact</span></div>
+                            <p class="df-term__def">Embedded data in photos and videos such as device model, GPS coordinates, and capture timestamps.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-93" data-category="analysis">
+                        <span class="df-term__num">93</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">File Type Identification</h3><span class="df-term__tag">Examination</span></div>
+                            <p class="df-term__def">Determining a file’s true type from content and signatures rather than extensions alone.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-94" data-category="analysis">
+                        <span class="df-term__num">94</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Steganography Detection</h3><span class="df-term__tag">Hidden</span></div>
+                            <p class="df-term__def">Identifying data concealed within images, audio, or other media through statistical or visual analysis.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-95" data-category="analysis">
+                        <span class="df-term__num">95</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Malware Artifact Analysis</h3><span class="df-term__tag">Analysis</span></div>
+                            <p class="df-term__def">Identifying persistence, command-and-control, and payload artifacts left by malicious software.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-96" data-category="analysis">
+                        <span class="df-term__num">96</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Memory Forensics</h3><span class="df-term__tag">Memory</span></div>
+                            <p class="df-term__def">Analyzing RAM captures for processes, network connections, injected code, and encryption keys.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-97" data-category="analysis">
+                        <span class="df-term__num">97</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">User Account &amp; Logon Artifacts</h3><span class="df-term__tag">Artifact</span></div>
+                            <p class="df-term__def">Evidence of user accounts, logons, RDP sessions, and authentication attempts across systems.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-98" data-category="analysis">
+                        <span class="df-term__num">98</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Correlation &amp; Event Reconstruction</h3><span class="df-term__tag">Analysis</span></div>
+                            <p class="df-term__def">Combining evidence from multiple sources to infer a coherent sequence of actions and actors.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-99" data-category="analysis">
+                        <span class="df-term__num">99</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Automated Analysis</h3><span class="df-term__tag">Automation</span></div>
+                            <p class="df-term__def">Using scripts and tools to process large datasets, identify anomalies, and flag potential evidence.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-100" data-category="analysis">
+                        <span class="df-term__num">100</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Interpretation &amp; Opinion</h3><span class="df-term__tag">Analysis</span></div>
+                            <p class="df-term__def">Drawing conclusions from digital evidence while clearly stating assumptions, limitations, and confidence.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- SECTION 6 -->
+                <section class="df-section" id="sec-network" data-section="network">
+                    <div class="df-section__head">
+                        <span class="df-section__num">101–120</span>
+                        <h2 class="df-section__title">Network &amp; Cloud Forensics</h2>
+                        <span class="df-section__sub">20 terms</span>
+                    </div>
+
+                    <article class="df-term" id="t-101" data-category="network">
+                        <span class="df-term__num">101</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Network Forensics</h3><span class="df-term__tag">Network</span></div>
+                            <p class="df-term__def">Collecting and analyzing network traffic and logs to reconstruct security incidents and criminal activity.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-102" data-category="network">
+                        <span class="df-term__num">102</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Packet Capture (PCAP)</h3><span class="df-term__tag">Artifact</span></div>
+                            <p class="df-term__def">A file recording network packets, used to analyze protocols, sessions, and data transfers.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-103" data-category="network">
+                        <span class="df-term__num">103</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">NetFlow / IPFIX</h3><span class="df-term__tag">Network</span></div>
+                            <p class="df-term__def">Flow records summarizing network connections and volumes, useful for tracing exfiltration and lateral movement.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-104" data-category="network">
+                        <span class="df-term__num">104</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">DNS Logs</h3><span class="df-term__tag">Logs</span></div>
+                            <p class="df-term__def">Records of domain name resolution queries used to identify command-and-control and malicious domains.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-105" data-category="network">
+                        <span class="df-term__num">105</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Proxy &amp; Firewall Logs</h3><span class="df-term__tag">Logs</span></div>
+                            <p class="df-term__def">Logs showing allowed and blocked connections, user agents, and destinations relevant to investigations.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-106" data-category="network">
+                        <span class="df-term__num">106</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Server Logs</h3><span class="df-term__tag">Logs</span></div>
+                            <p class="df-term__def">Web, application, and authentication logs recording requests, errors, and access patterns on servers.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-107" data-category="network">
+                        <span class="df-term__num">107</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Cloud Forensics</h3><span class="df-term__tag">Cloud</span></div>
+                            <p class="df-term__def">Investigating evidence hosted in cloud environments, often requiring provider cooperation and API-based acquisition.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-108" data-category="network">
+                        <span class="df-term__num">108</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Cloud Service Models (IaaS/PaaS/SaaS)</h3><span class="df-term__tag">Cloud</span></div>
+                            <p class="df-term__def">Different cloud layers that determine who controls and can access logs, storage, and application data.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-109" data-category="network">
+                        <span class="df-term__num">109</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Shared Responsibility Model</h3><span class="df-term__tag">Cloud</span></div>
+                            <p class="df-term__def">The division of security and logging duties between cloud provider and customer, affecting evidence availability.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-110" data-category="network">
+                        <span class="df-term__num">110</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">API-Based Evidence Collection</h3><span class="df-term__tag">Cloud</span></div>
+                            <p class="df-term__def">Using provider APIs to export logs, files, and metadata from cloud services in a documented manner.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-111" data-category="network">
+                        <span class="df-term__num">111</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Jurisdiction &amp; Data Location</h3><span class="df-term__tag">Legal</span></div>
+                            <p class="df-term__def">Legal and practical issues arising when cloud data resides in another country or under a different legal regime.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-112" data-category="network">
+                        <span class="df-term__num">112</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Network Time Protocol (NTP)</h3><span class="df-term__tag">Time</span></div>
+                            <p class="df-term__def">Time synchronization service whose logs and configuration help assess clock accuracy across systems.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-113" data-category="network">
+                        <span class="df-term__num">113</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Intrusion Detection Logs</h3><span class="df-term__tag">Logs</span></div>
+                            <p class="df-term__def">Alerts and events from IDS/IPS systems indicating suspicious network activity.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-114" data-category="network">
+                        <span class="df-term__num">114</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">SIEM Correlation</h3><span class="df-term__tag">Analysis</span></div>
+                            <p class="df-term__def">Aggregating and correlating logs from many sources to detect and investigate incidents.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-115" data-category="network">
+                        <span class="df-term__num">115</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Proxy &amp; VPN Artifacts</h3><span class="df-term__tag">Network</span></div>
+                            <p class="df-term__def">Evidence of anonymization or remote access through proxies and VPNs, often found in endpoint and server logs.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-116" data-category="network">
+                        <span class="df-term__num">116</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Timeline of Network Events</h3><span class="df-term__tag">Time</span></div>
+                            <p class="df-term__def">A chronological reconstruction of network activity from multiple logs and packet captures.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-117" data-category="network">
+                        <span class="df-term__num">117</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Data Exfiltration Evidence</h3><span class="df-term__tag">Network</span></div>
+                            <p class="df-term__def">Artifacts indicating unauthorized data transfer, such as large outbound flows, DNS tunneling, or upload logs.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-118" data-category="network">
+                        <span class="df-term__num">118</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Remote Access Evidence</h3><span class="df-term__tag">Network</span></div>
+                            <p class="df-term__def">Logs and artifacts from RDP, SSH, VPN, or remote management tools showing external access.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-119" data-category="network">
+                        <span class="df-term__num">119</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Cloud Audit Logs</h3><span class="df-term__tag">Cloud</span></div>
+                            <p class="df-term__def">Provider logs recording who accessed or changed cloud resources, essential for cloud investigations.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-120" data-category="network">
+                        <span class="df-term__num">120</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Provider Preservation Request</h3><span class="df-term__tag">Legal</span></div>
+                            <p class="df-term__def">A formal request to a cloud provider to preserve logs or data pending legal process.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- SECTION 7 -->
+                <section class="df-section" id="sec-mobile" data-section="mobile">
+                    <div class="df-section__head">
+                        <span class="df-section__num">121–140</span>
+                        <h2 class="df-section__title">Mobile &amp; Embedded Forensics</h2>
+                        <span class="df-section__sub">20 terms</span>
+                    </div>
+
+                    <article class="df-term" id="t-121" data-category="mobile">
+                        <span class="df-term__num">121</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Mobile Device Forensics</h3><span class="df-term__tag">Mobile</span></div>
+                            <p class="df-term__def">Acquiring and analyzing data from smartphones and tablets, including app data, communications, and location artifacts.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-122" data-category="mobile">
+                        <span class="df-term__num">122</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">iOS / Android Artifacts</h3><span class="df-term__tag">Mobile</span></div>
+                            <p class="df-term__def">Platform-specific data stores such as databases, plists, and SQLite files that record user activity.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-123" data-category="mobile">
+                        <span class="df-term__num">123</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Logical vs. File System vs. Physical Extraction</h3><span class="df-term__tag">Acquisition</span></div>
+                            <p class="df-term__def">Levels of mobile acquisition from app-level logical exports to full file system or chip-off physical dumps.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-124" data-category="mobile">
+                        <span class="df-term__num">124</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Faraday Bag</h3><span class="df-term__tag">Preservation</span></div>
+                            <p class="df-term__def">A shielded bag that blocks wireless signals to prevent remote wipe or synchronization while preserving device state.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-125" data-category="mobile">
+                        <span class="df-term__num">125</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Screen Lock &amp; Passcode Bypass</h3><span class="df-term__tag">Access</span></div>
+                            <p class="df-term__def">Legal and technical methods for gaining access to locked devices while documenting authorization and method limits.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-126" data-category="mobile">
+                        <span class="df-term__num">126</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">SIM Card Forensics</h3><span class="df-term__tag">Mobile</span></div>
+                            <p class="df-term__def">Extracting contacts, SMS, and network identifiers from SIM cards to trace subscribers and communications.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-127" data-category="mobile">
+                        <span class="df-term__num">127</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">IMEI / IMSI / MSISDN</h3><span class="df-term__tag">Identifiers</span></div>
+                            <p class="df-term__def">Device, subscriber, and phone number identifiers used to associate devices with accounts and networks.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-128" data-category="mobile">
+                        <span class="df-term__num">128</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">CDR &amp; Tower Dumps</h3><span class="df-term__tag">Records</span></div>
+                            <p class="df-term__def">Call detail records and cell tower data used to establish communication patterns and approximate location.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-129" data-category="mobile">
+                        <span class="df-term__num">129</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">GPS &amp; Location Artifacts</h3><span class="df-term__tag">Artifact</span></div>
+                            <p class="df-term__def">Evidence of location from GPS logs, app databases, Wi‑Fi history, and geotagged media.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-130" data-category="mobile">
+                        <span class="df-term__num">130</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">App Databases (SQLite)</h3><span class="df-term__tag">Artifact</span></div>
+                            <p class="df-term__def">SQLite databases used by mobile apps to store messages, contacts, and user activity.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-131" data-category="mobile">
+                        <span class="df-term__num">131</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">iOS Backups</h3><span class="df-term__tag">Mobile</span></div>
+                            <p class="df-term__def">iTunes/Finder backups that can be acquired and parsed for app data, messages, and configuration.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-132" data-category="mobile">
+                        <span class="df-term__num">132</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Embedded Systems Forensics</h3><span class="df-term__tag">Embedded</span></div>
+                            <p class="df-term__def">Investigating non-traditional computing devices such as vehicles, ICS/SCADA, and smart devices.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-133" data-category="mobile">
+                        <span class="df-term__num">133</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">IoT Device Artifacts</h3><span class="df-term__tag">Embedded</span></div>
+                            <p class="df-term__def">Logs and data from smart home, wearables, and sensors that can corroborate presence and activity.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-134" data-category="mobile">
+                        <span class="df-term__num">134</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Vehicle Infotainment &amp; Telematics</h3><span class="df-term__tag">Embedded</span></div>
+                            <p class="df-term__def">Data from vehicle systems such as navigation history, Bluetooth pairings, and telematics logs.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-135" data-category="mobile">
+                        <span class="df-term__num">135</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Chip-Off / JTAG / ISP</h3><span class="df-term__tag">Acquisition</span></div>
+                            <p class="df-term__def">Advanced physical acquisition methods involving direct access to memory chips or circuit boards.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-136" data-category="mobile">
+                        <span class="df-term__num">136</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Mobile Device Management (MDM) Logs</h3><span class="df-term__tag">Enterprise</span></div>
+                            <p class="df-term__def">Logs from device management systems recording enrollment, compliance, and remote actions.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-137" data-category="mobile">
+                        <span class="df-term__num">137</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Cloud Backup Extraction</h3><span class="df-term__tag">Cloud</span></div>
+                            <p class="df-term__def">Collecting device backups stored in cloud services, often requiring legal process and provider cooperation.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-138" data-category="mobile">
+                        <span class="df-term__num">138</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Radio &amp; Baseband Artifacts</h3><span class="df-term__tag">Mobile</span></div>
+                            <p class="df-term__def">Cellular and radio-related data that can establish network registration and device state.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-139" data-category="mobile">
+                        <span class="df-term__num">139</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Device State Preservation</h3><span class="df-term__tag">Preservation</span></div>
+                            <p class="df-term__def">Maintaining power, network isolation, and documentation to prevent data changes before acquisition.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-140" data-category="mobile">
+                        <span class="df-term__num">140</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Mobile App Permissions &amp; Usage</h3><span class="df-term__tag">Artifact</span></div>
+                            <p class="df-term__def">Evidence of installed apps, permissions, and usage patterns relevant to user behavior.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- SECTION 8 -->
+                <section class="df-section" id="sec-anti" data-section="anti">
+                    <div class="df-section__head">
+                        <span class="df-section__num">141–160</span>
+                        <h2 class="df-section__title">Anti-Forensics &amp; Encryption</h2>
+                        <span class="df-section__sub">20 terms</span>
+                    </div>
+
+                    <article class="df-term" id="t-141" data-category="anti">
+                        <span class="df-term__num">141</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Anti-Forensics</h3><span class="df-term__tag">Core</span></div>
+                            <p class="df-term__def">Techniques intended to obstruct or mislead forensic analysis, such as wiping, encryption, and timestamp manipulation.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-142" data-category="anti">
+                        <span class="df-term__num">142</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Data Wiping</h3><span class="df-term__tag">Destruction</span></div>
+                            <p class="df-term__def">Overwriting or securely erasing storage to destroy evidence, which may leave traces in logs or tool artifacts.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-143" data-category="anti">
+                        <span class="df-term__num">143</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Secure Deletion</h3><span class="df-term__tag">Destruction</span></div>
+                            <p class="df-term__def">Using built-in or third-party tools to permanently remove files, which can often be detected through execution artifacts.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-144" data-category="anti">
+                        <span class="df-term__num">144</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Encryption at Rest</h3><span class="df-term__tag">Encryption</span></div>
+                            <p class="df-term__def">Data stored in encrypted form on disks or devices, requiring keys or passphrases for examination.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-145" data-category="anti">
+                        <span class="df-term__num">145</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Full Disk Encryption (FDE)</h3><span class="df-term__tag">Encryption</span></div>
+                            <p class="df-term__def">Encrypting an entire disk, making raw acquisition inaccessible without keys or live decryption.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-146" data-category="anti">
+                        <span class="df-term__num">146</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">File &amp; Container Encryption</h3><span class="df-term__tag">Encryption</span></div>
+                            <p class="df-term__def">Encrypting individual files, archives, or virtual containers to conceal content from forensic tools.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-147" data-category="anti">
+                        <span class="df-term__num">147</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Key Escrow &amp; Recovery</h3><span class="df-term__tag">Encryption</span></div>
+                            <p class="df-term__def">Organizational or legal mechanisms for storing or recovering encryption keys, relevant to both investigations and compliance.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-148" data-category="anti">
+                        <span class="df-term__num">148</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Obfuscation &amp; Packing</h3><span class="df-term__tag">Concealment</span></div>
+                            <p class="df-term__def">Making code or data harder to analyze through packing, encoding, or confusing structures.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-149" data-category="anti">
+                        <span class="df-term__num">149</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Polymorphism &amp; Metamorphism</h3><span class="df-term__tag">Malware</span></div>
+                            <p class="df-term__def">Techniques that change malware appearance or structure to evade signatures and analysis.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-150" data-category="anti">
+                        <span class="df-term__num">150</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Rootkit Detection</h3><span class="df-term__tag">Malware</span></div>
+                            <p class="df-term__def">Identifying software that hides files, processes, or registry keys from normal inspection.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-151" data-category="anti">
+                        <span class="df-term__num">151</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Log Tampering</h3><span class="df-term__tag">Concealment</span></div>
+                            <p class="df-term__def">Deleting, altering, or forging logs to hide activity, detectable through gaps, metadata, and external copies.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-152" data-category="anti">
+                        <span class="df-term__num">152</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Timestamp Manipulation</h3><span class="df-term__tag">Concealment</span></div>
+                            <p class="df-term__def">Changing system clocks or file timestamps to mislead timelines, often detectable through inconsistencies.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-153" data-category="anti">
+                        <span class="df-term__num">153</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Hidden Partitions &amp; Volumes</h3><span class="df-term__tag">Concealment</span></div>
+                            <p class="df-term__def">Partitions or volumes not normally mounted, used to store concealed data.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-154" data-category="anti">
+                        <span class="df-term__num">154</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Alternate Data Streams (ADS)</h3><span class="df-term__tag">Windows</span></div>
+                            <p class="df-term__def">NTFS feature that allows additional data streams attached to files, sometimes used to hide content.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-155" data-category="anti">
+                        <span class="df-term__num">155</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Slack Space Concealment</h3><span class="df-term__tag">Concealment</span></div>
+                            <p class="df-term__def">Hiding data in slack or unallocated space where it may evade ordinary file listings.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-156" data-category="anti">
+                        <span class="df-term__num">156</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Virtual Machine &amp; Container Artifacts</h3><span class="df-term__tag">Concealment</span></div>
+                            <p class="df-term__def">Evidence inside VMs or containers, including images, logs, and configuration files.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-157" data-category="anti">
+                        <span class="df-term__num">157</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Dead Man’s Switch &amp; Remote Wipe</h3><span class="df-term__tag">Destruction</span></div>
+                            <p class="df-term__def">Mechanisms that trigger data destruction if a device is disconnected or not checked in, requiring isolation during seizure.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-158" data-category="anti">
+                        <span class="df-term__num">158</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">USB &amp; Peripheral History</h3><span class="df-term__tag">Artifact</span></div>
+                            <p class="df-term__def">Records of connected devices that can reveal data transfer or concealment attempts.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-159" data-category="anti">
+                        <span class="df-term__num">159</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Wiping Tool Artifacts</h3><span class="df-term__tag">Artifact</span></div>
+                            <p class="df-term__def">Residual traces such as application logs, registry entries, or prefetch data showing that a wiping tool was executed.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-160" data-category="anti">
+                        <span class="df-term__num">160</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Anti-Forensic Countermeasures</h3><span class="df-term__tag">Countermeasure</span></div>
+                            <p class="df-term__def">Techniques to detect and overcome anti-forensics, such as timeline consistency checks and tool artifact correlation.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- SECTION 9 -->
+                <section class="df-section" id="sec-legal" data-section="legal">
+                    <div class="df-section__head">
+                        <span class="df-section__num">161–180</span>
+                        <h2 class="df-section__title">Legal, Standards &amp; Ethics</h2>
+                        <span class="df-section__sub">20 terms</span>
+                    </div>
+
+                    <article class="df-term" id="t-161" data-category="legal">
+                        <span class="df-term__num">161</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Admissibility</h3><span class="df-term__tag">Legal</span></div>
+                            <p class="df-term__def">The legal requirement that evidence be relevant, authentic, and obtained lawfully to be presented in court.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-162" data-category="legal">
+                        <span class="df-term__num">162</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Authentication of Digital Evidence</h3><span class="df-term__tag">Legal</span></div>
+                            <p class="df-term__def">Demonstrating that digital evidence is what it purports to be and has not been altered.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-163" data-category="legal">
+                        <span class="df-term__num">163</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Best Evidence Rule</h3><span class="df-term__tag">Legal</span></div>
+                            <p class="df-term__def">A rule requiring original evidence or a reliable duplicate, often satisfied with forensic images and hash verification.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-164" data-category="legal">
+                        <span class="df-term__num">164</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Daubert / Frye Standard</h3><span class="df-term__tag">Legal</span></div>
+                            <p class="df-term__def">Legal tests for the reliability and validity of expert methods and digital forensic techniques.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-165" data-category="legal">
+                        <span class="df-term__num">165</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Expert Witness Testimony</h3><span class="df-term__tag">Legal</span></div>
+                            <p class="df-term__def">Presenting digital forensic findings and opinions to assist the court, including methodology and limitations.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-166" data-category="legal">
+                        <span class="df-term__num">166</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Search &amp; Seizure Warrant</h3><span class="df-term__tag">Legal</span></div>
+                            <p class="df-term__def">Judicial authorization to search for and seize digital devices or data, defining scope and conditions.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-167" data-category="legal">
+                        <span class="df-term__num">167</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Consent to Search</h3><span class="df-term__tag">Legal</span></div>
+                            <p class="df-term__def">Voluntary authorization to search devices or accounts, which must be documented and limited in scope.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-168" data-category="legal">
+                        <span class="df-term__num">168</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Production Order</h3><span class="df-term__tag">Legal</span></div>
+                            <p class="df-term__def">A legal order requiring a person or service provider to produce specified data or documents.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-169" data-category="legal">
+                        <span class="df-term__num">169</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Preservation Letter / Order</h3><span class="df-term__tag">Legal</span></div>
+                            <p class="df-term__def">A request or order to retain data that may be relevant to an investigation.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-170" data-category="legal">
+                        <span class="df-term__num">170</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Cross-Border Data Requests</h3><span class="df-term__tag">Legal</span></div>
+                            <p class="df-term__def">International legal processes such as mutual legal assistance to obtain data stored in another jurisdiction.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-171" data-category="legal">
+                        <span class="df-term__num">171</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Budapest Convention on Cybercrime</h3><span class="df-term__tag">Treaty</span></div>
+                            <p class="df-term__def">An international treaty facilitating cooperation on cybercrime and electronic evidence.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-172" data-category="legal">
+                        <span class="df-term__num">172</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">ISO/IEC 27037</h3><span class="df-term__tag">Standard</span></div>
+                            <p class="df-term__def">International guidelines for identifying, collecting, acquiring, and preserving digital evidence.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-173" data-category="legal">
+                        <span class="df-term__num">173</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">ISO/IEC 17025</h3><span class="df-term__tag">Standard</span></div>
+                            <p class="df-term__def">Laboratory competence standard used by forensic labs to demonstrate quality management and technical validity.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-174" data-category="legal">
+                        <span class="df-term__num">174</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">NIST SP 800-86</h3><span class="df-term__tag">Guidance</span></div>
+                            <p class="df-term__def">NIST guidance integrating forensic techniques into incident response and digital evidence handling.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-175" data-category="legal">
+                        <span class="df-term__num">175</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">SWGDE Guidelines</h3><span class="df-term__tag">Guidance</span></div>
+                            <p class="df-term__def">Best-practice documents from the Scientific Working Group on Digital Evidence covering acquisition, analysis, and reporting.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-176" data-category="legal">
+                        <span class="df-term__num">176</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">ENFSI Guidelines</h3><span class="df-term__tag">Guidance</span></div>
+                            <p class="df-term__def">European forensic science guidelines providing best practices for digital evidence examination and reporting.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-177" data-category="legal">
+                        <span class="df-term__num">177</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">IOCE Guidelines</h3><span class="df-term__tag">Guidance</span></div>
+                            <p class="df-term__def">International principles for digital evidence handling and exchange.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-178" data-category="legal">
+                        <span class="df-term__num">178</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Code of Conduct</h3><span class="df-term__tag">Ethics</span></div>
+                            <p class="df-term__def">Professional ethical standards covering objectivity, confidentiality, competence, and integrity in forensic work.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-179" data-category="legal">
+                        <span class="df-term__num">179</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Evidence Disclosure</h3><span class="df-term__tag">Legal</span></div>
+                            <p class="df-term__def">The obligation to share evidence and relevant findings with the parties in a legal proceeding.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-180" data-category="legal">
+                        <span class="df-term__num">180</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Privacy &amp; Proportionality</h3><span class="df-term__tag">Ethics</span></div>
+                            <p class="df-term__def">Balancing investigative needs against privacy rights and ensuring collection is proportionate to the case.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- SECTION 10 -->
+                <section class="df-section" id="sec-tools" data-section="tools">
+                    <div class="df-section__head">
+                        <span class="df-section__num">181–200</span>
+                        <h2 class="df-section__title">Tools, Reporting &amp; Readiness</h2>
+                        <span class="df-section__sub">20 terms</span>
+                    </div>
+
+                    <article class="df-term" id="t-181" data-category="tools">
+                        <span class="df-term__num">181</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Forensic Suite</h3><span class="df-term__tag">Tool</span></div>
+                            <p class="df-term__def">An integrated application supporting acquisition, examination, and reporting across many evidence types.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-182" data-category="tools">
+                        <span class="df-term__num">182</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Tool Validation</h3><span class="df-term__tag">Quality</span></div>
+                            <p class="df-term__def">Testing and documenting that a tool produces accurate, reliable results for its intended forensic use.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-183" data-category="tools">
+                        <span class="df-term__num">183</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Tool Version &amp; Configuration Control</h3><span class="df-term__tag">Quality</span></div>
+                            <p class="df-term__def">Recording exact tool versions, settings, and licenses used to support reproducibility and audit.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-184" data-category="tools">
+                        <span class="df-term__num">184</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Forensic Workstation</h3><span class="df-term__tag">Infrastructure</span></div>
+                            <p class="df-term__def">A controlled system with validated tools, logging, and security controls used for evidence examination.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-185" data-category="tools">
+                        <span class="df-term__num">185</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Forensic Laboratory Accreditation</h3><span class="df-term__tag">Quality</span></div>
+                            <p class="df-term__def">Independent recognition that a lab meets defined standards for competence, quality, and impartiality.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-186" data-category="tools">
+                        <span class="df-term__num">186</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Case Management</h3><span class="df-term__tag">Process</span></div>
+                            <p class="df-term__def">Tracking evidence, tasks, deadlines, and communication across an investigation.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-187" data-category="tools">
+                        <span class="df-term__num">187</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Examination Notes</h3><span class="df-term__tag">Documentation</span></div>
+                            <p class="df-term__def">Contemporaneous records of examination steps, queries, and findings used to support the final report.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-188" data-category="tools">
+                        <span class="df-term__num">188</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Forensic Report</h3><span class="df-term__tag">Reporting</span></div>
+                            <p class="df-term__def">A structured document presenting scope, methods, findings, limitations, and conclusions.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-189" data-category="tools">
+                        <span class="df-term__num">189</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Executive Summary</h3><span class="df-term__tag">Reporting</span></div>
+                            <p class="df-term__def">A concise summary of key findings and conclusions for non-technical decision makers.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-190" data-category="tools">
+                        <span class="df-term__num">190</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Findings &amp; Observations</h3><span class="df-term__tag">Reporting</span></div>
+                            <p class="df-term__def">Factual statements of what was observed, separated from interpretation and opinion.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-191" data-category="tools">
+                        <span class="df-term__num">191</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Limitations Statement</h3><span class="df-term__tag">Reporting</span></div>
+                            <p class="df-term__def">Explicit disclosure of constraints such as time, access, encryption, or tool limitations affecting conclusions.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-192" data-category="tools">
+                        <span class="df-term__num">192</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Peer Review</h3><span class="df-term__tag">Quality</span></div>
+                            <p class="df-term__def">Independent review of methods and findings by another qualified examiner to catch errors and strengthen reliability.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-193" data-category="tools">
+                        <span class="df-term__num">193</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Reproducible Artifacts</h3><span class="df-term__tag">Reporting</span></div>
+                            <p class="df-term__def">Queries, scripts, and notes included with a report so another examiner can reproduce results.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-194" data-category="tools">
+                        <span class="df-term__num">194</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Evidence Return &amp; Disposition</h3><span class="df-term__tag">Process</span></div>
+                            <p class="df-term__def">Documented return, storage, or destruction of evidence after legal proceedings or case closure.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-195" data-category="tools">
+                        <span class="df-term__num">195</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Digital Forensic Readiness Program</h3><span class="df-term__tag">Readiness</span></div>
+                            <p class="df-term__def">An organizational program combining policy, people, process, and technology to enable efficient forensic investigations.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-196" data-category="tools">
+                        <span class="df-term__num">196</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Logging &amp; Monitoring Readiness</h3><span class="df-term__tag">Readiness</span></div>
+                            <p class="df-term__def">Ensuring systems generate and retain sufficient logs for later forensic analysis.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-197" data-category="tools">
+                        <span class="df-term__num">197</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Incident Response Playbook</h3><span class="df-term__tag">Readiness</span></div>
+                            <p class="df-term__def">A documented set of procedures for detecting, containing, and investigating incidents, including evidence preservation steps.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-198" data-category="tools">
+                        <span class="df-term__num">198</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Training &amp; Competency</h3><span class="df-term__tag">People</span></div>
+                            <p class="df-term__def">Documented training and competency testing for examiners to demonstrate skill and maintain quality.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-199" data-category="tools">
+                        <span class="df-term__num">199</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Outsourcing &amp; Vendor Management</h3><span class="df-term__tag">Process</span></div>
+                            <p class="df-term__def">Managing external forensic providers through contracts, validation, confidentiality, and quality oversight.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-200" data-category="tools">
+                        <span class="df-term__num">200</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Continuous Improvement</h3><span class="df-term__tag">Quality</span></div>
+                            <p class="df-term__def">Using audits, feedback, and lessons learned to improve forensic processes, tools, and training over time.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Empty state -->
+                <div class="df-empty" id="df-empty">
+                    <h3>No matching digital forensic terms</h3>
+                    <p>Try a broader keyword such as “hash”, “acquisition”, “timeline”, “mobile”, “cloud”, or “chain”.</p>
+                </div>
+
+                <!-- Bottom navigation -->
+                <div class="df-footer-nav">
+                    <a href="crime-scene.html" class="df-btn-ghost">&larr; Crime Scene Investigation Glossary</a>
+                    <a href="terminologies.html#forensic-engineering" class="df-btn-primary">Read Forensic Engineering Glossary &rarr;</a>
+                </div>
+
+                <!-- References -->
+                <section class="df-references" aria-label="References">
+                    <h2>References</h2>
+                    <p class="df-references__sub">Sources consulted and adapted for this Digital Forensics glossary.</p>
+                    <ol>
+                        <li>
+                            <em>Årnes, A. (Ed.). (2018). Digital Forensics.</em> Hoboken, NJ: John Wiley &amp; Sons.
+                            <span class="df-ref-note">Foundational text covering the digital forensic process, evidence acquisition, examination, analysis, and presentation. Used for terminology in Sections 1–6 and 8–10.</span>
+                        </li>
+                        <li>
+                            <em>Holt, T. J., Bossler, A. M., &amp; Seigfried-Spellar, K. C. (2022). Cybercrime and Digital Forensics: An Introduction (3rd ed.).</em> Routledge.
+                            <span class="df-ref-note">Used for cybercrime legal context, digital evidence handling, network and mobile forensic concepts, and glossary framing.</span>
+                        </li>
+                        <li>
+                            <em>ISO/IEC 27037:2012 — Guidelines for identification, collection, acquisition and preservation of digital evidence.</em>
+                            <span class="df-ref-note">Used for terms related to evidence integrity, chain of custody, and forensic readiness.</span>
+                        </li>
+                        <li>
+                            <em>NIST SP 800-86 — Guide to Integrating Forensic Techniques into Incident Response.</em>
+                            <span class="df-ref-note">Used for process phases, order of volatility, and incident response terminology.</span>
+                        </li>
+                        <li>
+                            <em>SWGDE Best Practices for Digital Evidence.</em>
+                            <span class="df-ref-note">Used for acquisition, examination, and reporting terminology.</span>
+                        </li>
+                    </ol>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <button type="button" class="df-top-btn" id="df-top-btn" aria-label="Back to top" title="Back to top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('df-search');
+            const clearBtn = document.getElementById('df-clear');
+            const countEl = document.getElementById('df-count');
+            const emptyEl = document.getElementById('df-empty');
+            const chips = document.querySelectorAll('#df-chips .df-chip');
+            const sections = document.querySelectorAll('.df-section');
+            const tocLinks = document.querySelectorAll('#df-toc a');
+            const topBtn = document.getElementById('df-top-btn');
+
+            let activeCategory = 'all';
+            let scrollTimer;
+
+            function applyFilter() {
+                const q = (searchInput.value || '').trim().toLowerCase();
+                let visibleTotal = 0;
+
+                sections.forEach(section => {
+                    let sectionVisible = 0;
+                    const sectionCat = section.getAttribute('data-section');
+                    const sectionMatchesCat = activeCategory === 'all' || sectionCat === activeCategory;
+
+                    section.querySelectorAll('.df-term').forEach(term => {
+                        const termCat = term.getAttribute('data-category');
+                        const catOk = activeCategory === 'all' || termCat === activeCategory;
+                        const text = term.textContent.toLowerCase();
+                        const textOk = !q || text.includes(q);
+
+                        if (sectionMatchesCat && catOk && textOk) {
+                            term.style.display = '';
+                            sectionVisible++;
+                            visibleTotal++;
+                        } else {
+                            term.style.display = 'none';
+                        }
+                    });
+
+                    section.style.display = sectionVisible > 0 ? '' : 'none';
+                });
+
+                countEl.innerHTML = 'Showing <strong>' + visibleTotal + '</strong> of 200 terms';
+                emptyEl.classList.toggle('is-visible', visibleTotal === 0);
+                clearBtn.classList.toggle('is-visible', q.length > 0);
+
+                if (q.length >= 2 || activeCategory !== 'all') {
+                    clearTimeout(scrollTimer);
+                    scrollTimer = setTimeout(() => {
+                        const toolbar = document.querySelector('.df-toolbar');
+                        if (toolbar) {
+                            const y = toolbar.getBoundingClientRect().top + window.scrollY - 60;
+                            window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+                        }
+                    }, 150);
+                }
+            }
+
+            if (searchInput) {
+                searchInput.addEventListener('input', applyFilter);
+            }
+
+            if (clearBtn) {
+                clearBtn.addEventListener('click', () => {
+                    searchInput.value = '';
+                    applyFilter();
+                    searchInput.focus();
+                });
+            }
+
+            chips.forEach(chip => {
+                chip.addEventListener('click', () => {
+                    chips.forEach(c => c.classList.remove('is-active'));
+                    chip.classList.add('is-active');
+                    activeCategory = chip.getAttribute('data-filter');
+                    applyFilter();
+                });
+            });
+
+            /* Active TOC highlight while scrolling downward */
+            if ('IntersectionObserver' in window && tocLinks.length) {
+                const observer = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const id = entry.target.id;
+                            tocLinks.forEach(link => {
+                                link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
+                            });
+                        }
+                    });
+                }, {
+                    rootMargin: '-18% 0px -70% 0px',
+                    threshold: 0
+                });
+
+                sections.forEach(sec => observer.observe(sec));
+            }
+
+            /* Back to top button */
+            window.addEventListener('scroll', () => {
+                topBtn.classList.toggle('is-visible', window.scrollY > 500);
+            }, { passive: true });
+
+            topBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
