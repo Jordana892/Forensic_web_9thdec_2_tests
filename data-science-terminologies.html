@@ -6,1085 +6,1279 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Science Terminologies 101 - Forensic Connect</title>
-    <meta name="description" content="Data Science Terminologies 101 by Forensic Connect. Searchable glossary of 100 essential data science, Python, machine learning and analytics terms.">
+    <meta name="description" content="Data Science Terminologies 101 by Forensic Connect. 100 essential data science, Python, machine learning and analytics terms.">
 
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Main Stylesheet -->
-    <link rel="stylesheet" href="styles.css">
-
-    <!-- Page-specific styles for Terminologies Hub -->
-       <!-- Page-specific styles for Terminologies Hub -->
-        <!-- Page-specific styles for Terminologies Hub (Data Science — Logo Blue Theme) -->
     <style>
+        /* =========================================================
+           DATA SCIENCE — DEEP NAVY & SKY BLUE
+           ========================================================= */
         :root {
-            --fc-blue: #0080ff;
-            --fc-blue-bright: #1a8cff;
-            --fc-blue-soft: #eef6ff;
-            --fc-blue-border: #bfe0ff;
-            --fc-navy: #0d122b;
+            --df-bg: #071B33;
+            --df-surface: #0B2442;
+            --df-surface-2: #12335C;
+            --df-border: #1E4A7A;
+            --df-border-soft: #173D66;
+
+            --df-ink: #EEF7FF;
+            --df-ink-soft: #CFE4FB;
+            --df-muted: #93B4D8;
+
+            --df-accent: #38BDF8;
+            --df-accent-bright: #7DD3FC;
+            --df-accent-deep: #0284C7;
+            --df-accent-soft: rgba(56, 189, 248, 0.12);
+            --df-accent-border: rgba(56, 189, 248, 0.38);
+
+            --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+            --df-topbar-h: 56px;
         }
 
-        .term-hero {
-            background: radial-gradient(circle at top left, #1b2a5e 0%, #0d122b 62%);
-            color: #ffffff;
-            padding: 54px 24px;
-            border-radius: 18px;
-            margin: 30px 0;
-            text-align: center;
-            border-bottom: 5px solid var(--fc-blue);
-            box-shadow: 0 14px 40px rgba(13, 18, 43, 0.25);
+        * { box-sizing: border-box; }
+        html, body {
+            margin: 0; padding: 0;
+            background: var(--df-bg); color: var(--df-ink);
+            font-family: var(--font-body);
+        }
+        .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+        /* Top bar */
+        .df-topbar {
+            position: sticky; top: 0; z-index: 60;
+            background: rgba(7, 27, 51, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--df-border);
+        }
+        .df-topbar__inner {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 16px; min-height: 56px;
+        }
+        .df-topbar__nav { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+        .df-home-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 10px; border-radius: 8px;
+            border: 1px solid var(--df-border);
+            background: var(--df-surface-2);
+            color: var(--df-accent-bright);
+            font-size: 0.78rem; font-weight: 600;
+            text-decoration: none; white-space: nowrap;
+            transition: background .15s, border-color .15s;
+        }
+        .df-home-link:hover { background: var(--df-accent-soft); border-color: var(--df-accent); }
+        .df-topbar__title {
+            font-family: var(--font-display); font-size: 1.05rem; font-weight: 700;
+            letter-spacing: -0.01em; color: var(--df-ink); margin: 0;
+            text-align: center; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .df-topbar__spacer { width: 180px; flex: 0 0 auto; }
+
+        /* Toolbar */
+        .df-toolbar {
+            position: sticky; top: var(--df-topbar-h); z-index: 40;
+            background: rgba(7, 27, 51, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--df-border);
+            border-radius: 12px;
+            padding: 8px 12px; margin: 14px 0 16px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+        }
+        .df-search-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+        .df-search-wrap { position: relative; flex: 1 1 300px; display: flex; align-items: center; }
+        .df-search-wrap svg {
+            position: absolute; left: 13px; width: 16px; height: 16px;
+            color: var(--df-accent); pointer-events: none;
+        }
+        .df-search-wrap input {
+            width: 100%; padding: 7px 34px 7px 34px;
+            border: 1.5px solid var(--df-border); border-radius: 10px;
+            background: var(--df-surface-2); color: var(--df-ink);
+            font-family: inherit; font-size: 0.84rem; outline: none;
+            transition: border-color .16s, box-shadow .16s;
+        }
+        .df-search-wrap input::placeholder { color: var(--df-muted); }
+        .df-search-wrap input:focus {
+            border-color: var(--df-accent);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+        }
+        .df-clear-btn {
+            position: absolute; right: 8px; padding: 4px 9px; border-radius: 999px;
+            font-size: 0.72rem; font-weight: 700; color: #FCA5A5;
+            background: rgba(239, 68, 68, 0.18); border: none; cursor: pointer; display: none;
+        }
+        .df-clear-btn.is-visible { display: inline-block; }
+        .df-count { font-size: 0.78rem; font-weight: 600; color: var(--df-muted); white-space: nowrap; }
+        .df-count strong { color: var(--df-accent-bright); }
+
+        .df-filter-chips {
+            display: flex; flex-wrap: nowrap; overflow-x: auto;
+            -webkit-overflow-scrolling: touch; scrollbar-width: none;
+            gap: 5px; margin-top: 8px; padding-top: 8px;
+            border-top: 1px solid var(--df-border-soft);
+        }
+        .df-filter-chips::-webkit-scrollbar { display: none; }
+        .df-chip {
+            padding: 4px 10px; border-radius: 999px;
+            border: 1px solid var(--df-border);
+            background: var(--df-surface-2); color: var(--df-ink-soft);
+            font-size: 0.72rem; font-weight: 600; cursor: pointer;
+            transition: all .15s; white-space: nowrap;
+        }
+        .df-chip:hover { border-color: var(--df-accent); color: var(--df-accent-bright); }
+        .df-chip.is-active {
+            background: var(--df-accent); border-color: var(--df-accent); color: #071B33;
         }
 
-        .term-hero .badge {
-            display: inline-block;
-            background: #0080ff;
-            color: #fff;
-            font-weight: 700;
-            font-size: 0.82rem;
-            padding: 7px 18px;
-            border-radius: 999px;
-            margin-bottom: 16px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            box-shadow: 0 4px 14px rgba(0, 128, 255, 0.45);
+        /* Layout */
+        .df-layout {
+            display: grid; grid-template-columns: 220px minmax(0, 1fr);
+            gap: 24px; align-items: start; padding-bottom: 48px;
         }
-
-        .term-hero h1 {
-            font-family: 'Poppins', sans-serif;
-            font-size: 2.3rem;
-            margin: 0 0 12px;
-            color: #fff;
-            letter-spacing: -0.5px;
+        .df-sidebar { position: sticky; top: calc(var(--df-topbar-h) + 106px); }
+        .df-sidebar__label {
+            font-size: 0.66rem; font-weight: 800; letter-spacing: 0.14em;
+            text-transform: uppercase; color: var(--df-accent); margin-bottom: 8px;
         }
-
-        .term-hero p {
-            max-width: 760px;
-            margin: 0 auto;
-            color: #d6defa;
-            line-height: 1.65;
-            font-size: 1.05rem;
+        .df-toc {
+            display: grid; gap: 2px;
+            border-left: 2px solid var(--df-border); padding-left: 10px;
         }
+        .df-toc a {
+            display: flex; justify-content: space-between; align-items: baseline;
+            gap: 8px; padding: 5px 7px; border-radius: 7px;
+            font-size: 0.76rem; color: var(--df-muted);
+            text-decoration: none; transition: background .14s, color .14s;
+        }
+        .df-toc a:hover { background: var(--df-accent-soft); color: var(--df-accent-bright); }
+        .df-toc a.is-active {
+            background: var(--df-accent-soft); color: var(--df-accent-bright); font-weight: 700;
+        }
+        .df-toc__n { font-family: var(--font-mono); font-size: 0.66rem; color: #5E7FA6; }
+        .df-toc a.is-active .df-toc__n { color: var(--df-accent); }
 
-        .term-controls {
-            background: #ffffff;
-            border: 1px solid #e5e9f2;
+        /* Stream */
+        .df-stream {
+            background: var(--df-surface);
+            border: 1px solid var(--df-border);
             border-radius: 16px;
-            padding: 20px;
-            margin-bottom: 30px;
-            box-shadow: 0 6px 18px rgba(13, 18, 43, 0.06);
+            padding: 4px 24px 22px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+        .df-section {
+            padding-top: 22px;
+            scroll-margin-top: calc(var(--df-topbar-h) + 62px);
+        }
+        .df-section:first-child { padding-top: 12px; }
+        .df-section__head {
+            display: flex; align-items: baseline; gap: 10px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--df-accent);
+            margin-bottom: 4px;
+        }
+        .df-section__num {
+            font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600;
+            color: var(--df-accent-bright); flex-shrink: 0;
+        }
+        .df-section__title {
+            font-family: var(--font-display); font-size: 1.02rem; font-weight: 700;
+            letter-spacing: -0.01em; color: var(--df-ink); margin: 0;
+        }
+        .df-section__sub {
+            font-size: 0.74rem; color: var(--df-muted);
+            margin-left: auto; white-space: nowrap;
         }
 
-        .term-search-wrap {
-            position: relative;
-            margin-bottom: 0;
+        /* Term rows */
+        .df-term {
+            display: grid; grid-template-columns: 38px minmax(0, 1fr);
+            gap: 10px; padding: 13px 8px 13px 6px;
+            border-bottom: 1px solid var(--df-border-soft);
+            scroll-margin-top: calc(var(--df-topbar-h) + 68px);
+            border-left: 3px solid transparent;
+            transition: background .16s, border-left-color .16s;
+        }
+        .df-term:last-child { border-bottom: none; }
+        .df-term:hover {
+            background: rgba(56, 189, 248, 0.05);
+            border-left-color: var(--df-accent);
+        }
+        .df-term:target {
+            background: var(--df-accent-soft);
+            border-left-color: var(--df-accent);
+        }
+        .df-term__num {
+            font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
+            color: var(--df-accent); padding-top: 3px; letter-spacing: 0.02em; user-select: none;
+        }
+        .df-term__title-row {
+            display: flex; flex-wrap: wrap; align-items: baseline;
+            gap: 6px; margin-bottom: 3px;
+        }
+        .df-term__title {
+            font-family: var(--font-display); font-size: 0.92rem; font-weight: 600;
+            color: var(--df-ink); margin: 0; line-height: 1.35;
+        }
+        .df-term__tag {
+            font-family: var(--font-body); font-size: 0.68rem; font-weight: 500;
+            color: var(--df-muted); background: none; border: none; padding: 0;
+        }
+        .df-term__tag::before { content: "· "; color: var(--df-accent-deep); }
+        .df-term__def {
+            margin: 0; font-size: 0.84rem; line-height: 1.55;
+            color: var(--df-ink-soft);
         }
 
-        .term-search-wrap input {
-            width: 100%;
-            padding: 13px 16px 13px 44px;
-            border: 1.5px solid #cfd8ea;
+        /* Empty state */
+        .df-empty {
+            display: none; text-align: center; padding: 40px 20px;
+            color: var(--df-muted); border: 1px dashed var(--df-border);
+            border-radius: 12px; margin: 20px 0; background: var(--df-surface-2);
+        }
+        .df-empty.is-visible { display: block; }
+        .df-empty h3 {
+            color: var(--df-ink); font-family: var(--font-display);
+            font-size: 0.98rem; font-weight: 600; margin-bottom: 6px;
+        }
+
+        /* Footer nav */
+        .df-footer-nav {
+            display: flex; flex-wrap: wrap; align-items: center;
+            justify-content: space-between; gap: 12px;
+            margin-top: 24px; padding-top: 16px;
+            border-top: 2px solid var(--df-border);
+        }
+        .df-btn-primary {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 9px 16px; border-radius: 999px;
+            background: var(--df-accent); color: #071B33;
+            font-size: 0.82rem; font-weight: 700;
+            text-decoration: none;
+            transition: background .15s, transform .15s, box-shadow .15s;
+        }
+        .df-btn-primary:hover {
+            background: var(--df-accent-bright);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.35);
+        }
+        .df-btn-ghost {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 14px; border-radius: 999px;
+            border: 1.5px solid var(--df-accent-border);
+            color: var(--df-accent-bright);
+            font-size: 0.8rem; font-weight: 600;
+            text-decoration: none;
+            transition: background .15s, border-color .15s;
+        }
+        .df-btn-ghost:hover { background: var(--df-accent-soft); border-color: var(--df-accent); }
+
+        /* References */
+        .df-references {
+            margin-top: 28px; padding: 20px 22px 18px;
+            background: var(--df-surface-2);
+            border: 1px solid var(--df-border);
+            border-left: 3px solid var(--df-accent);
             border-radius: 12px;
-            font-size: 1rem;
-            outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
-            box-sizing: border-box;
+        }
+        .df-references h2 {
+            font-family: var(--font-display); font-size: 0.98rem; font-weight: 700;
+            color: var(--df-ink); margin: 0 0 4px; letter-spacing: -0.01em;
+        }
+        .df-references__sub { font-size: 0.74rem; color: var(--df-muted); margin: 0 0 14px; }
+        .df-references ol { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+        .df-references li {
+            font-size: 0.8rem; line-height: 1.55; color: var(--df-ink-soft);
+        }
+        .df-references li em {
+            color: var(--df-accent-bright); font-style: normal; font-weight: 600;
+        }
+        .df-references li span.df-ref-note {
+            display: block; font-size: 0.72rem; color: var(--df-muted); margin-top: 2px;
         }
 
-        .term-search-wrap input:focus {
-            border-color: var(--fc-blue);
-            box-shadow: 0 0 0 4px rgba(0, 128, 255, 0.14);
+        /* Back to top */
+        .df-top-btn {
+            position: fixed; right: 22px; bottom: 22px;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: var(--df-accent); color: #071B33;
+            display: grid; place-items: center;
+            box-shadow: 0 8px 22px rgba(56, 189, 248, 0.4);
+            border: none; cursor: pointer;
+            opacity: 0; pointer-events: none;
+            transition: opacity .2s, transform .2s; z-index: 50;
         }
+        .df-top-btn.is-visible { opacity: 1; pointer-events: auto; }
+        .df-top-btn:hover { transform: translateY(-2px); }
 
-        .term-search-wrap svg {
-            position: absolute;
-            left: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #6b7694;
+        @media (max-width: 960px) {
+            .df-layout { grid-template-columns: 1fr; }
+            .df-sidebar { position: static; order: 2; top: auto; }
+            .df-toc {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                display: grid; border-left: none; padding-left: 0;
+            }
+            .df-toolbar { position: static; }
         }
-
-        .term-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-            gap: 18px;
-        }
-
-        .term-card {
-            position: relative;
-            background: #ffffff;
-            border: 1px solid #e8ecf5;
-            border-left: 6px solid var(--fc-blue);
-            border-radius: 12px;
-            padding: 18px 18px 16px 20px;
-            box-shadow: 0 3px 10px rgba(13, 18, 43, 0.05);
-            transition: transform 0.18s ease, box-shadow 0.18s ease, border-left-color 0.18s ease;
-            overflow: hidden;
-        }
-
-        .term-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: #0080ff;
-            opacity: 0;
-            transition: opacity 0.18s ease;
-        }
-
-        .term-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 26px rgba(0, 128, 255, 0.16);
-            border-left-color: var(--fc-blue-bright);
-        }
-
-        .term-card:hover::before {
-            opacity: 1;
-        }
-
-        .term-card-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-
-        .term-tag {
-            display: inline-block;
-            font-size: 0.68rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            background: #0080ff;
-            color: #fff;
-            padding: 4px 10px;
-            border-radius: 999px;
-            box-shadow: 0 2px 6px rgba(0, 128, 255, 0.28);
-        }
-
-        .term-num {
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: #0080ff;
-            background: var(--fc-blue-soft);
-            border: 1px solid var(--fc-blue-border);
-            padding: 2px 8px;
-            border-radius: 6px;
-            flex-shrink: 0;
-        }
-
-        .term-card h3 {
-            margin: 0 0 8px;
-            font-size: 1.08rem;
-            color: var(--fc-navy);
-            font-family: 'Poppins', sans-serif;
-            line-height: 1.35;
-        }
-
-        .term-card p {
-            margin: 0;
-            color: #4b5568;
-            font-size: 0.94rem;
-            line-height: 1.55;
-        }
-
-        .no-results {
-            display: none;
-            text-align: center;
-            padding: 30px;
-            color: #666;
-            font-style: italic;
-        }
-
         @media (max-width: 600px) {
-            .term-hero h1 { font-size: 1.65rem; }
-            .term-grid { grid-template-columns: 1fr; }
+            .df-stream { padding: 4px 14px 18px; }
+            .df-term { grid-template-columns: 30px minmax(0, 1fr); gap: 8px; padding: 11px 4px; }
+            .df-section__sub { display: none; }
+            .df-topbar__title { font-size: 0.95rem; }
+            .df-topbar__spacer { display: none; }
+            .df-topbar__nav { gap: 6px; }
+            .df-home-link { font-size: 0.72rem; padding: 5px 8px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Top Utility Bar -->
-    <div class="top-bar">
-        <div class="container top-bar-inner">
-            <span class="date">Global edition</span>
-            <div class="utility-links">
-                <a href="#" class="js-link" data-name="List your institution">List your institution</a>
-                <a href="#" class="js-link" data-name="Write for us">Write for us</a>
-                <a href="#" class="js-link" data-name="Submit a PR">Submit a PR</a>
-                <a href="#" class="js-link" data-name="Advertise">Advertise</a>
-                <a href="#" class="js-link" data-name="Get the app">Get the app</a>
+    <header class="df-topbar">
+        <div class="container df-topbar__inner">
+            <div class="df-topbar__nav">
+                <a href="index.html" class="df-home-link">&larr; Home</a>
+                <a href="terminologies.html" class="df-home-link">&larr; Terminologies 101</a>
             </div>
-        </div>
-    </div>
-
-    <!-- Main Header -->
-    <header class="main-header">
-        <div class="container header-inner">
-            <a href="index.html" class="logo" style="text-decoration: none;">
-                <img src="logo.jpeg" alt="Forensic Connect Logo" class="header-logo">
-                <span class="logo-text">FORENSIC CONNECT</span>
-            </a>
-
-            <div class="search-container">
-                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-                <input type="text" id="search-input" placeholder="Search news, articles, researchers, jobs">
-            </div>
-
-            <div class="header-actions">
-                <a href="#" class="sign-in js-link" data-name="Sign in">Sign in</a>
-                <a href="#" class="btn btn-orange js-link" data-name="Subscribe">Subscribe free</a>
-            </div>
-
-            <button class="hamburger" type="button" aria-label="Open menu" aria-controls="main-navigation" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+            <h1 class="df-topbar__title">Data Science &amp; Bioinformatics Glossary</h1>
+            <span class="df-topbar__spacer" aria-hidden="true"></span>
         </div>
     </header>
 
-    <!-- Navigation Bar -->
-    <nav class="main-nav" id="main-navigation">
-        <div class="container nav-inner">
-            <div class="nav-left-links">
-                <a href="index.html">Home</a>
-                <a href="about.html">About</a>
+    <main class="container">
+        <section class="df-toolbar" aria-label="Glossary controls">
+            <div class="df-search-row">
+                <div class="df-search-wrap">
+                    <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="search" id="df-search" placeholder="Search 100 data science terms (e.g., overfitting, Python, SQL, neural network, MLOps)..." aria-label="Search data science terms">
+                    <button type="button" class="df-clear-btn" id="df-clear">Clear</button>
+                </div>
+                <div class="df-count" id="df-count">Showing <strong>100</strong> of 100 terms</div>
+            </div>
 
-                <div class="nav-dropdown">
-                    <a href="forensicbranches.html" class="dropdown-toggle">Forensic Branches &#9662;</a>
-                    <div class="dropdown-menu">
-                        <a href="forensicbranches.html" style="font-weight: bold; color: #ff5722; border-bottom: 2px solid #eee;">View All Branches &rarr;</a>
-                        <a href="forensicbranches.html#digital-forensics">Digital Forensics</a>
-                        <a href="forensicbranches.html#forensic-pathology">Forensic Pathology</a>
-                        <a href="forensicbranches.html#crime-scene">Crime Scene Investigation</a>
-                        <a href="forensicbranches.html#criminalistics">Criminalistics</a>
-                        <a href="forensicbranches.html#forensic-psychology">Forensic Psychology</a>
-                        <a href="forensicbranches.html#data-science">Data Science</a>
-                        <a href="forensicbranches.html#bioinformatics">Bioinformatics</a>
-                        <a href="forensicbranches.html#forensic-engineering">Forensic Engineering</a>
-                        <a href="forensicbranches.html#environmental-forensics">Environmental Forensics</a>
-                        <a href="forensicbranches.html#forensic-toxicology">Forensic Toxicology</a>
-                        <a href="forensicbranches.html#forensic-chemistry">Forensic Chemistry</a>
-                        <a href="forensicbranches.html#forensic-biology">Forensic Biology</a>
+            <div class="df-filter-chips" id="df-chips">
+                <button type="button" class="df-chip is-active" data-filter="all">All 100</button>
+                <button type="button" class="df-chip" data-filter="core">Core &amp; Data</button>
+                <button type="button" class="df-chip" data-filter="ml">Machine Learning</button>
+                <button type="button" class="df-chip" data-filter="evaluation">Evaluation</button>
+                <button type="button" class="df-chip" data-filter="prep">Data Prep &amp; Statistics</button>
+                <button type="button" class="df-chip" data-filter="infra">Infrastructure</button>
+                <button type="button" class="df-chip" data-filter="programming">Programming &amp; Tools</button>
+                <button type="button" class="df-chip" data-filter="deployment">Frameworks &amp; Deployment</button>
+            </div>
+        </section>
+
+        <div class="df-layout">
+            <aside class="df-sidebar" aria-label="Glossary sections">
+                <div class="df-sidebar__label">Jump to section</div>
+                <nav class="df-toc" id="df-toc">
+                    <a href="#sec-core" class="is-active"><span>Core &amp; Data</span><span class="df-toc__n">01–11</span></a>
+                    <a href="#sec-ml"><span>Machine Learning</span><span class="df-toc__n">12–35</span></a>
+                    <a href="#sec-evaluation"><span>Evaluation</span><span class="df-toc__n">36–42</span></a>
+                    <a href="#sec-prep"><span>Data Prep &amp; Statistics</span><span class="df-toc__n">43–63</span></a>
+                    <a href="#sec-infra"><span>Infrastructure</span><span class="df-toc__n">64–75</span></a>
+                    <a href="#sec-programming"><span>Programming &amp; Tools</span><span class="df-toc__n">76–95</span></a>
+                    <a href="#sec-deployment"><span>Frameworks &amp; Deployment</span><span class="df-toc__n">96–100</span></a>
+                </nav>
+            </aside>
+
+            <div class="df-stream" id="df-stream">
+
+                <!-- CORE & DATA -->
+                <section class="df-section" id="sec-core" data-section="core">
+                    <div class="df-section__head">
+                        <span class="df-section__num">01–11</span>
+                        <h2 class="df-section__title">Core &amp; Data</h2>
+                        <span class="df-section__sub">11 terms</span>
                     </div>
+
+                    <article class="df-term" id="t-01" data-category="core">
+                        <span class="df-term__num">01</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Data Science</h3><span class="df-term__tag">Core</span></div>
+                            <p class="df-term__def">The interdisciplinary field that uses statistics, programming, and domain knowledge to turn raw data into actionable insights, models, and decisions.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-02" data-category="core">
+                        <span class="df-term__num">02</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Data Scientist</h3><span class="df-term__tag">Role</span></div>
+                            <p class="df-term__def">A professional who extracts, processes, structures, manipulates, analyzes, and models data to solve problems and support decision-making.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-03" data-category="core">
+                        <span class="df-term__num">03</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Data</h3><span class="df-term__tag">Data</span></div>
+                            <p class="df-term__def">Raw facts, observations, measurements, or records that become useful information after processing, cleaning, and analysis.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-04" data-category="core">
+                        <span class="df-term__num">04</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Dataset</h3><span class="df-term__tag">Data</span></div>
+                            <p class="df-term__def">An organized collection of data, usually arranged in rows and columns, used for analysis, training, testing, or reporting.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-05" data-category="core">
+                        <span class="df-term__num">05</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Big Data</h3><span class="df-term__tag">Data</span></div>
+                            <p class="df-term__def">Very large, fast, or complex datasets that require specialized tools and methods to store, process, and analyze.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-06" data-category="core">
+                        <span class="df-term__num">06</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Data Analytics</h3><span class="df-term__tag">Analytics</span></div>
+                            <p class="df-term__def">The process of examining data to find patterns, trends, and insights that inform decisions and improve performance.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-07" data-category="core">
+                        <span class="df-term__num">07</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Data Mining</h3><span class="df-term__tag">Analytics</span></div>
+                            <p class="df-term__def">The practice of discovering hidden patterns, relationships, and useful knowledge from large datasets using statistical and computational methods.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-08" data-category="core">
+                        <span class="df-term__num">08</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Machine Learning</h3><span class="df-term__tag">ML</span></div>
+                            <p class="df-term__def">A branch of AI where computers learn patterns from data and improve performance on tasks without being explicitly programmed for every rule.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-09" data-category="core">
+                        <span class="df-term__num">09</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Artificial Intelligence</h3><span class="df-term__tag">AI</span></div>
+                            <p class="df-term__def">The broad field of building systems that perform tasks requiring human-like intelligence, such as reasoning, learning, perception, and decision-making.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-10" data-category="core">
+                        <span class="df-term__num">10</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Deep Learning</h3><span class="df-term__tag">ML</span></div>
+                            <p class="df-term__def">A subset of machine learning that uses multi-layer neural networks to learn complex patterns from large amounts of data.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-11" data-category="core">
+                        <span class="df-term__num">11</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Algorithm</h3><span class="df-term__tag">Core</span></div>
+                            <p class="df-term__def">A step-by-step set of rules or instructions used by a computer to perform a task, calculation, or data processing operation.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- MACHINE LEARNING -->
+                <section class="df-section" id="sec-ml" data-section="ml">
+                    <div class="df-section__head">
+                        <span class="df-section__num">12–35</span>
+                        <h2 class="df-section__title">Machine Learning</h2>
+                        <span class="df-section__sub">24 terms</span>
+                    </div>
+
+                    <article class="df-term" id="t-12" data-category="ml">
+                        <span class="df-term__num">12</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Model</h3><span class="df-term__tag">ML</span></div>
+                            <p class="df-term__def">A mathematical or computational representation learned from data that is used to make predictions, classifications, or decisions.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-13" data-category="ml">
+                        <span class="df-term__num">13</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Feature</h3><span class="df-term__tag">ML</span></div>
+                            <p class="df-term__def">An input variable or attribute in a dataset used by a model to learn patterns and make predictions.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-14" data-category="ml">
+                        <span class="df-term__num">14</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Label</h3><span class="df-term__tag">ML</span></div>
+                            <p class="df-term__def">The known output or target value associated with a data point in supervised learning.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-15" data-category="ml">
+                        <span class="df-term__num">15</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Training Set</h3><span class="df-term__tag">ML</span></div>
+                            <p class="df-term__def">The portion of data used to teach a machine learning model by allowing it to learn relationships between features and labels.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-16" data-category="ml">
+                        <span class="df-term__num">16</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Test Set</h3><span class="df-term__tag">ML</span></div>
+                            <p class="df-term__def">A separate portion of data used to evaluate how well a trained model performs on unseen examples.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-17" data-category="ml">
+                        <span class="df-term__num">17</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Validation Set</h3><span class="df-term__tag">ML</span></div>
+                            <p class="df-term__def">A dataset used to tune model settings and compare models during development without using the final test set.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-18" data-category="ml">
+                        <span class="df-term__num">18</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Supervised Learning</h3><span class="df-term__tag">ML</span></div>
+                            <p class="df-term__def">A machine learning approach where a model learns from labeled examples to predict outputs for new data.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-19" data-category="ml">
+                        <span class="df-term__num">19</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Unsupervised Learning</h3><span class="df-term__tag">ML</span></div>
+                            <p class="df-term__def">A machine learning approach where a model finds patterns or groups in data without predefined labels.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-20" data-category="ml">
+                        <span class="df-term__num">20</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Reinforcement Learning</h3><span class="df-term__tag">ML</span></div>
+                            <p class="df-term__def">A machine learning approach where an agent learns by interacting with an environment and receiving rewards or penalties.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-21" data-category="ml">
+                        <span class="df-term__num">21</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Classification</h3><span class="df-term__tag">ML</span></div>
+                            <p class="df-term__def">A supervised learning task that predicts which category or class a data point belongs to.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-22" data-category="ml">
+                        <span class="df-term__num">22</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Regression</h3><span class="df-term__tag">ML</span></div>
+                            <p class="df-term__def">A supervised learning task that predicts a continuous numerical value, such as price, temperature, or risk score.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-23" data-category="ml">
+                        <span class="df-term__num">23</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Clustering</h3><span class="df-term__tag">ML</span></div>
+                            <p class="df-term__def">An unsupervised learning technique that groups similar data points together based on their characteristics.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-24" data-category="ml">
+                        <span class="df-term__num">24</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Dimensionality Reduction</h3><span class="df-term__tag">ML</span></div>
+                            <p class="df-term__def">The process of reducing the number of features in a dataset while preserving as much useful information as possible.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-25" data-category="ml">
+                        <span class="df-term__num">25</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Overfitting</h3><span class="df-term__tag">ML</span></div>
+                            <p class="df-term__def">When a model learns noise and specific details of the training data too well, resulting in poor performance on new data.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-26" data-category="ml">
+                        <span class="df-term__num">26</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Underfitting</h3><span class="df-term__tag">ML</span></div>
+                            <p class="df-term__def">When a model is too simple to capture the underlying pattern in the data, resulting in poor performance on both training and test data.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-27" data-category="ml">
+                        <span class="df-term__num">27</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Bias</h3><span class="df-term__tag">ML</span></div>
+                            <p class="df-term__def">Error introduced when a model makes simplified assumptions about the data, often leading to systematic errors.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-28" data-category="ml">
+                        <span class="df-term__num">28</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Variance</h3><span class="df-term__tag">ML</span></div>
+                            <p class="df-term__def">The amount by which a model's predictions change when trained on different data samples; high variance often indicates overfitting.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-29" data-category="ml">
+                        <span class="df-term__num">29</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Bias-Variance Tradeoff</h3><span class="df-term__tag">ML</span></div>
+                            <p class="df-term__def">The balance between a model being too simple, which causes bias, and too complex, which causes variance.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-30" data-category="ml">
+                        <span class="df-term__num">30</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Cross-Validation</h3><span class="df-term__tag">Evaluation</span></div>
+                            <p class="df-term__def">A technique that splits data into multiple folds to test a model repeatedly and estimate its performance more reliably.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-31" data-category="ml">
+                        <span class="df-term__num">31</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Hyperparameter</h3><span class="df-term__tag">ML</span></div>
+                            <p class="df-term__def">A setting chosen before training a model, such as learning rate or number of trees, that controls how the model learns.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-32" data-category="ml">
+                        <span class="df-term__num">32</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Regularization</h3><span class="df-term__tag">ML</span></div>
+                            <p class="df-term__def">A technique that penalizes model complexity to reduce overfitting and improve generalization to new data.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-33" data-category="ml">
+                        <span class="df-term__num">33</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Loss Function</h3><span class="df-term__tag">ML</span></div>
+                            <p class="df-term__def">A mathematical function that measures how far a model's predictions are from the true values and guides model training.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-34" data-category="ml">
+                        <span class="df-term__num">34</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Optimization</h3><span class="df-term__tag">ML</span></div>
+                            <p class="df-term__def">The process of adjusting model parameters to minimize the loss function and improve predictive performance.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-35" data-category="ml">
+                        <span class="df-term__num">35</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Gradient Descent</h3><span class="df-term__tag">ML</span></div>
+                            <p class="df-term__def">An optimization algorithm that repeatedly updates parameters in the direction that reduces the loss function.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- EVALUATION -->
+                <section class="df-section" id="sec-evaluation" data-section="evaluation">
+                    <div class="df-section__head">
+                        <span class="df-section__num">36–42</span>
+                        <h2 class="df-section__title">Evaluation</h2>
+                        <span class="df-section__sub">7 terms</span>
+                    </div>
+
+                    <article class="df-term" id="t-36" data-category="evaluation">
+                        <span class="df-term__num">36</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Accuracy</h3><span class="df-term__tag">Evaluation</span></div>
+                            <p class="df-term__def">The proportion of correct predictions made by a model out of all predictions.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-37" data-category="evaluation">
+                        <span class="df-term__num">37</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Precision</h3><span class="df-term__tag">Evaluation</span></div>
+                            <p class="df-term__def">The proportion of positive predictions that are actually correct; useful when false positives are costly.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-38" data-category="evaluation">
+                        <span class="df-term__num">38</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Recall</h3><span class="df-term__tag">Evaluation</span></div>
+                            <p class="df-term__def">The proportion of actual positive cases that the model correctly identifies; useful when false negatives are costly.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-39" data-category="evaluation">
+                        <span class="df-term__num">39</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">F1 Score</h3><span class="df-term__tag">Evaluation</span></div>
+                            <p class="df-term__def">The harmonic mean of precision and recall, providing a balanced measure for classification performance.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-40" data-category="evaluation">
+                        <span class="df-term__num">40</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Confusion Matrix</h3><span class="df-term__tag">Evaluation</span></div>
+                            <p class="df-term__def">A table showing true positives, true negatives, false positives, and false negatives for a classification model.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-41" data-category="evaluation">
+                        <span class="df-term__num">41</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">ROC Curve</h3><span class="df-term__tag">Evaluation</span></div>
+                            <p class="df-term__def">A graph showing the tradeoff between true positive rate and false positive rate across different classification thresholds.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-42" data-category="evaluation">
+                        <span class="df-term__num">42</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">AUC</h3><span class="df-term__tag">Evaluation</span></div>
+                            <p class="df-term__def">Area Under the ROC Curve; a score between 0 and 1 that measures how well a model separates classes.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- DATA PREP & STATISTICS -->
+                <section class="df-section" id="sec-prep" data-section="prep">
+                    <div class="df-section__head">
+                        <span class="df-section__num">43–63</span>
+                        <h2 class="df-section__title">Data Prep &amp; Statistics</h2>
+                        <span class="df-section__sub">21 terms</span>
+                    </div>
+
+                    <article class="df-term" id="t-43" data-category="prep">
+                        <span class="df-term__num">43</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Data Cleaning</h3><span class="df-term__tag">Data Prep</span></div>
+                            <p class="df-term__def">The process of fixing or removing incorrect, duplicated, missing, or irrelevant data to improve quality and analysis reliability.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-44" data-category="prep">
+                        <span class="df-term__num">44</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Data Wrangling</h3><span class="df-term__tag">Data Prep</span></div>
+                            <p class="df-term__def">The process of transforming and organizing raw data into a clean, structured format suitable for analysis.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-45" data-category="prep">
+                        <span class="df-term__num">45</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Exploratory Data Analysis (EDA)</h3><span class="df-term__tag">Data Prep</span></div>
+                            <p class="df-term__def">An initial analysis using summaries and visualizations to understand data patterns, anomalies, and relationships before modeling.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-46" data-category="prep">
+                        <span class="df-term__num">46</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Missing Data</h3><span class="df-term__tag">Data Prep</span></div>
+                            <p class="df-term__def">Values that are absent from a dataset; handling them requires deletion, imputation, or modeling techniques.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-47" data-category="prep">
+                        <span class="df-term__num">47</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Outlier</h3><span class="df-term__tag">Data Prep</span></div>
+                            <p class="df-term__def">A data point that differs significantly from other observations and may indicate error, fraud, or an important rare event.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-48" data-category="prep">
+                        <span class="df-term__num">48</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Normalization</h3><span class="df-term__tag">Data Prep</span></div>
+                            <p class="df-term__def">Scaling numeric data to a common range, often between 0 and 1, so features contribute more equally to a model.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-49" data-category="prep">
+                        <span class="df-term__num">49</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Standardization</h3><span class="df-term__tag">Data Prep</span></div>
+                            <p class="df-term__def">Transforming data to have a mean of 0 and standard deviation of 1 so different features can be compared or modeled together.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-50" data-category="prep">
+                        <span class="df-term__num">50</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Encoding</h3><span class="df-term__tag">Data Prep</span></div>
+                            <p class="df-term__def">Converting categorical data into numeric representations that machine learning algorithms can process.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-51" data-category="prep">
+                        <span class="df-term__num">51</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">One-Hot Encoding</h3><span class="df-term__tag">Data Prep</span></div>
+                            <p class="df-term__def">A categorical encoding method that creates a binary column for each category, showing whether a row belongs to that category.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-52" data-category="prep">
+                        <span class="df-term__num">52</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Correlation</h3><span class="df-term__tag">Statistics</span></div>
+                            <p class="df-term__def">A statistical measure of the strength and direction of the relationship between two variables; it does not prove causation.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-53" data-category="prep">
+                        <span class="df-term__num">53</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Causation</h3><span class="df-term__tag">Statistics</span></div>
+                            <p class="df-term__def">A relationship where a change in one variable directly causes a change in another; stronger than correlation.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-54" data-category="prep">
+                        <span class="df-term__num">54</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Descriptive Statistics</h3><span class="df-term__tag">Statistics</span></div>
+                            <p class="df-term__def">Methods that summarize and describe the main features of a dataset, such as mean, median, range, and standard deviation.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-55" data-category="prep">
+                        <span class="df-term__num">55</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Inferential Statistics</h3><span class="df-term__tag">Statistics</span></div>
+                            <p class="df-term__def">Methods that use sample data to make estimates, predictions, or conclusions about a larger population.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-56" data-category="prep">
+                        <span class="df-term__num">56</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Mean</h3><span class="df-term__tag">Statistics</span></div>
+                            <p class="df-term__def">The arithmetic average of a set of values, calculated by adding all values and dividing by the count.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-57" data-category="prep">
+                        <span class="df-term__num">57</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Median</h3><span class="df-term__tag">Statistics</span></div>
+                            <p class="df-term__def">The middle value in a sorted dataset; useful for describing typical values when outliers are present.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-58" data-category="prep">
+                        <span class="df-term__num">58</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Standard Deviation</h3><span class="df-term__tag">Statistics</span></div>
+                            <p class="df-term__def">A measure of how spread out values are around the mean; a larger value indicates greater variability.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-59" data-category="prep">
+                        <span class="df-term__num">59</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Probability</h3><span class="df-term__tag">Statistics</span></div>
+                            <p class="df-term__def">A numerical measure between 0 and 1 describing how likely an event is to occur.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-60" data-category="prep">
+                        <span class="df-term__num">60</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Hypothesis Testing</h3><span class="df-term__tag">Statistics</span></div>
+                            <p class="df-term__def">A statistical procedure used to evaluate evidence for or against a claim about a population using sample data.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-61" data-category="prep">
+                        <span class="df-term__num">61</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">p-value</h3><span class="df-term__tag">Statistics</span></div>
+                            <p class="df-term__def">The probability of obtaining results at least as extreme as those observed, assuming the null hypothesis is true.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-62" data-category="prep">
+                        <span class="df-term__num">62</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Confidence Interval</h3><span class="df-term__tag">Statistics</span></div>
+                            <p class="df-term__def">A range of values estimated from sample data that is likely to contain the true population parameter.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-63" data-category="prep">
+                        <span class="df-term__num">63</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Sampling</h3><span class="df-term__tag">Statistics</span></div>
+                            <p class="df-term__def">The process of selecting a subset of data from a larger population for analysis or model training.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- INFRASTRUCTURE -->
+                <section class="df-section" id="sec-infra" data-section="infra">
+                    <div class="df-section__head">
+                        <span class="df-section__num">64–75</span>
+                        <h2 class="df-section__title">Infrastructure</h2>
+                        <span class="df-section__sub">12 terms</span>
+                    </div>
+
+                    <article class="df-term" id="t-64" data-category="infra">
+                        <span class="df-term__num">64</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Data Pipeline</h3><span class="df-term__tag">Infrastructure</span></div>
+                            <p class="df-term__def">A series of connected steps that collect, transform, validate, and deliver data from source systems to analysis or models.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-65" data-category="infra">
+                        <span class="df-term__num">65</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">ETL</h3><span class="df-term__tag">Infrastructure</span></div>
+                            <p class="df-term__def">Extract, Transform, Load; a process for moving data from source systems into a target database or warehouse.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-66" data-category="infra">
+                        <span class="df-term__num">66</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">API</h3><span class="df-term__tag">Infrastructure</span></div>
+                            <p class="df-term__def">Application Programming Interface; a set of rules that allows different software applications to communicate and exchange data.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-67" data-category="infra">
+                        <span class="df-term__num">67</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Database</h3><span class="df-term__tag">Infrastructure</span></div>
+                            <p class="df-term__def">An organized collection of structured data stored electronically and managed for efficient retrieval and updating.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-68" data-category="infra">
+                        <span class="df-term__num">68</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">SQL</h3><span class="df-term__tag">Infrastructure</span></div>
+                            <p class="df-term__def">Structured Query Language; used to create, query, update, and manage data in relational databases.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-69" data-category="infra">
+                        <span class="df-term__num">69</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">NoSQL</h3><span class="df-term__tag">Infrastructure</span></div>
+                            <p class="df-term__def">A category of databases designed for flexible schemas and large-scale data, often used for unstructured or semi-structured data.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-70" data-category="infra">
+                        <span class="df-term__num">70</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Data Warehouse</h3><span class="df-term__tag">Infrastructure</span></div>
+                            <p class="df-term__def">A centralized repository that stores integrated, historical data from multiple sources for reporting and analysis.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-71" data-category="infra">
+                        <span class="df-term__num">71</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Data Lake</h3><span class="df-term__tag">Infrastructure</span></div>
+                            <p class="df-term__def">A large storage repository that holds raw data in its original format until it is needed for analysis.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-72" data-category="infra">
+                        <span class="df-term__num">72</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Cloud Computing</h3><span class="df-term__tag">Infrastructure</span></div>
+                            <p class="df-term__def">The delivery of computing resources such as storage, servers, databases, and software over the internet on demand.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-73" data-category="infra">
+                        <span class="df-term__num">73</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Data Visualization</h3><span class="df-term__tag">Visualization</span></div>
+                            <p class="df-term__def">The graphical representation of data using charts, graphs, and maps to make patterns and insights easier to understand.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-74" data-category="infra">
+                        <span class="df-term__num">74</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Dashboard</h3><span class="df-term__tag">Visualization</span></div>
+                            <p class="df-term__def">A visual display that brings together key metrics, charts, and indicators to monitor performance or support decisions.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-75" data-category="infra">
+                        <span class="df-term__num">75</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Matplotlib</h3><span class="df-term__tag">Visualization</span></div>
+                            <p class="df-term__def">A Python plotting library used to create static, animated, and interactive visualizations such as line charts, bar charts, and histograms.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- PROGRAMMING & TOOLS -->
+                <section class="df-section" id="sec-programming" data-section="programming">
+                    <div class="df-section__head">
+                        <span class="df-section__num">76–95</span>
+                        <h2 class="df-section__title">Programming &amp; Tools</h2>
+                        <span class="df-section__sub">20 terms</span>
+                    </div>
+
+                    <article class="df-term" id="t-76" data-category="programming">
+                        <span class="df-term__num">76</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Python</h3><span class="df-term__tag">Programming</span></div>
+                            <p class="df-term__def">A popular, readable, general-purpose programming language widely used in data science, automation, machine learning, and web development.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-77" data-category="programming">
+                        <span class="df-term__num">77</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">R</h3><span class="df-term__tag">Programming</span></div>
+                            <p class="df-term__def">A programming language and environment focused on statistical analysis, data visualization, and statistical computing.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-78" data-category="programming">
+                        <span class="df-term__num">78</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Pandas</h3><span class="df-term__tag">Library</span></div>
+                            <p class="df-term__def">A Python library for data manipulation and analysis, providing powerful data structures such as DataFrames and Series.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-79" data-category="programming">
+                        <span class="df-term__num">79</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">NumPy</h3><span class="df-term__tag">Library</span></div>
+                            <p class="df-term__def">A Python library for numerical computing, offering fast arrays, matrices, and mathematical functions.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-80" data-category="programming">
+                        <span class="df-term__num">80</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Scikit-learn</h3><span class="df-term__tag">Library</span></div>
+                            <p class="df-term__def">A Python machine learning library that provides tools for classification, regression, clustering, preprocessing, and model evaluation.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-81" data-category="programming">
+                        <span class="df-term__num">81</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Jupyter Notebook</h3><span class="df-term__tag">Tool</span></div>
+                            <p class="df-term__def">An interactive computing environment that lets users combine code, outputs, visualizations, and explanatory text in one document.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-82" data-category="programming">
+                        <span class="df-term__num">82</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">PyCharm</h3><span class="df-term__tag">Tool</span></div>
+                            <p class="df-term__def">An integrated development environment for Python that provides code editing, debugging, project management, and version control tools.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-83" data-category="programming">
+                        <span class="df-term__num">83</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">IDE</h3><span class="df-term__tag">Tool</span></div>
+                            <p class="df-term__def">Integrated Development Environment; software that combines code editing, debugging, running, and project management tools in one interface.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-84" data-category="programming">
+                        <span class="df-term__num">84</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Source Code</h3><span class="df-term__tag">Programming</span></div>
+                            <p class="df-term__def">The original human-readable code written by a programmer before compilation or execution.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-85" data-category="programming">
+                        <span class="df-term__num">85</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Script</h3><span class="df-term__tag">Programming</span></div>
+                            <p class="df-term__def">A set of commands or code written to automate a specific task, process, or workflow.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-86" data-category="programming">
+                        <span class="df-term__num">86</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Syntax</h3><span class="df-term__tag">Programming</span></div>
+                            <p class="df-term__def">The set of rules that defines how words, symbols, and statements must be arranged in a programming language.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-87" data-category="programming">
+                        <span class="df-term__num">87</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Variable</h3><span class="df-term__tag">Programming</span></div>
+                            <p class="df-term__def">A named storage location in a program used to hold a value that can be referenced or changed during execution.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-88" data-category="programming">
+                        <span class="df-term__num">88</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Loop</h3><span class="df-term__tag">Programming</span></div>
+                            <p class="df-term__def">A programming structure that repeats a block of code multiple times, such as a for loop or while loop.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-89" data-category="programming">
+                        <span class="df-term__num">89</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Conditional Statement (IF)</h3><span class="df-term__tag">Programming</span></div>
+                            <p class="df-term__def">A control statement that runs different code depending on whether a condition is true or false.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-90" data-category="programming">
+                        <span class="df-term__num">90</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Function</h3><span class="df-term__tag">Programming</span></div>
+                            <p class="df-term__def">A reusable block of code that performs a specific task and can be called by its name.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-91" data-category="programming">
+                        <span class="df-term__num">91</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Module / Library</h3><span class="df-term__tag">Programming</span></div>
+                            <p class="df-term__def">A reusable collection of functions, classes, or code files that can be imported into a program to add functionality.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-92" data-category="programming">
+                        <span class="df-term__num">92</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Object-Oriented Programming (OOP)</h3><span class="df-term__tag">Programming</span></div>
+                            <p class="df-term__def">A programming paradigm that organizes code into objects containing data and behaviors.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-93" data-category="programming">
+                        <span class="df-term__num">93</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Python Indentation</h3><span class="df-term__tag">Programming</span></div>
+                            <p class="df-term__def">The use of spaces at the start of lines in Python to define code blocks and show which statements belong together.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-94" data-category="programming">
+                        <span class="df-term__num">94</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Automation Script</h3><span class="df-term__tag">Programming</span></div>
+                            <p class="df-term__def">A script written to perform repetitive tasks automatically, reducing manual effort and errors.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-95" data-category="programming">
+                        <span class="df-term__num">95</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Version Control (Git)</h3><span class="df-term__tag">Tool</span></div>
+                            <p class="df-term__def">A system that tracks changes to code and documents over time, allowing collaboration, rollback, and history management.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- FRAMEWORKS & DEPLOYMENT -->
+                <section class="df-section" id="sec-deployment" data-section="deployment">
+                    <div class="df-section__head">
+                        <span class="df-section__num">96–100</span>
+                        <h2 class="df-section__title">Frameworks &amp; Deployment</h2>
+                        <span class="df-section__sub">5 terms</span>
+                    </div>
+
+                    <article class="df-term" id="t-96" data-category="deployment">
+                        <span class="df-term__num">96</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">TensorFlow</h3><span class="df-term__tag">Framework</span></div>
+                            <p class="df-term__def">An open-source machine learning framework used to build and train deep learning models and neural networks.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-97" data-category="deployment">
+                        <span class="df-term__num">97</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">PyTorch</h3><span class="df-term__tag">Framework</span></div>
+                            <p class="df-term__def">An open-source deep learning framework widely used for neural networks, research, and production machine learning.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-98" data-category="deployment">
+                        <span class="df-term__num">98</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Flask</h3><span class="df-term__tag">Framework</span></div>
+                            <p class="df-term__def">A lightweight Python web framework used to build web applications and APIs, often for deploying data science models.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-99" data-category="deployment">
+                        <span class="df-term__num">99</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Django</h3><span class="df-term__tag">Framework</span></div>
+                            <p class="df-term__def">A full-stack Python web framework used to build secure, scalable web applications and backend systems.</p>
+                        </div>
+                    </article>
+                    <article class="df-term" id="t-100" data-category="deployment">
+                        <span class="df-term__num">100</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">MLOps</h3><span class="df-term__tag">Deployment</span></div>
+                            <p class="df-term__def">Machine Learning Operations; practices and tools for deploying, monitoring, maintaining, and improving machine learning models in production.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <div class="df-empty" id="df-empty">
+                    <h3>No matching data science terms</h3>
+                    <p>Try a broader keyword such as “model”, “Python”, “SQL”, “statistics”, or “MLOps”.</p>
                 </div>
 
-                <a href="interviews.html">Interviews</a>
-                <a href="webinars.html">Webinars</a>
-                <a href="#" class="js-link" data-name="FC Talks">FC Talks</a>
-                <a href="#" class="js-link" data-name="Events">Events</a>
-                <a href="article.html">Articles</a>
-                <a href="resources.html">Resources</a>
-            </div>
+                <div class="df-footer-nav">
+                    <a href="terminologies.html" class="df-btn-ghost">&larr; Terminologies 101 Hub</a>
+                    <a href="lab_techniques_Instrumentation.html" class="df-btn-primary">Read Lab Techniques Glossary &rarr;</a>
+                </div>
 
-            <div class="nav-dropdown nav-more-dropdown">
-                <a href="javascript:void(0);" class="dropdown-toggle">
-                    More <span class="hamburger-icon">&#9776;</span>
-                </a>
-                <div class="dropdown-menu dropdown-menu-right">
-    <a href="blogs.html">Blogs</a>
-    <a href="#" class="js-link" data-name="Writing">Writing</a>
-    <a href="book-club.html">Book Club</a>
-    <a href="terminologies.html" style="color:#ff5722; font-weight:600;">Terminologies 101</a>
-    <a href="#" class="js-link" data-name="Watch List">Watch List</a>
-    <a href="research.html">Research</a>
-    <a href="learning-hub.html">External Learning Sites</a>
-</div>
+                <section class="df-references" aria-label="References">
+                    <h2>References</h2>
+                    <p class="df-references__sub">Sources consulted and adapted for this Data Science glossary.</p>
+                    <ol>
+                        <li>
+                            <em>Data Science and Machine Learning Fundamentals.</em>
+                            <span class="df-ref-note">Used for core data science, model, and evaluation terminology.</span>
+                        </li>
+                        <li>
+                            <em>Python for Data Analysis (Pandas, NumPy, Matplotlib).</em>
+                            <span class="df-ref-note">Used for programming, library, and visualization terms.</span>
+                        </li>
+                        <li>
+                            <em>Scikit-learn, TensorFlow, and PyTorch documentation.</em>
+                            <span class="df-ref-note">Used for ML frameworks, libraries, and deployment terminology.</span>
+                        </li>
+                        <li>
+                            <em>MLOps and Data Engineering best practices.</em>
+                            <span class="df-ref-note">Used for pipelines, ETL, databases, and cloud terminology.</span>
+                        </li>
+                    </ol>
+                </section>
+
             </div>
         </div>
-    </nav>
-
-    <!-- Main Content -->
-    <main class="container main-content">
-
-        <!-- Hero -->
-        <section class="term-hero">
-            <span class="badge">Terminologies 101</span>
-            <h1>Data Science Glossary</h1>
-            <p>
-                A searchable glossary of 100 essential terms in data science, analytics, machine learning,
-                Python programming, statistics, and model deployment. Use the search box below to filter terms instantly.
-            </p>
-        </section>
-
-        <!-- Controls -->
-        <section class="term-controls">
-            <div class="term-search-wrap">
-                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-                <input type="text" id="term-search" placeholder="Search 100 data science terms (e.g., overfitting, Python, SQL, neural network, MLOps)...">
-            </div>
-        </section>
-
-        <!-- 100 TERM CARDS -->
-        <section>
-            <div class="term-grid" id="data-science-grid">
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Core</span><span class="term-num">01</span></div>
-                    <h3>Data Science</h3>
-                    <p>The interdisciplinary field that uses statistics, programming, and domain knowledge to turn raw data into actionable insights, models, and decisions.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Role</span><span class="term-num">02</span></div>
-                    <h3>Data Scientist</h3>
-                    <p>A professional who extracts, processes, structures, manipulates, analyzes, and models data to solve problems and support decision-making.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Data</span><span class="term-num">03</span></div>
-                    <h3>Data</h3>
-                    <p>Raw facts, observations, measurements, or records that become useful information after processing, cleaning, and analysis.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Data</span><span class="term-num">04</span></div>
-                    <h3>Dataset</h3>
-                    <p>An organized collection of data, usually arranged in rows and columns, used for analysis, training, testing, or reporting.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Data</span><span class="term-num">05</span></div>
-                    <h3>Big Data</h3>
-                    <p>Very large, fast, or complex datasets that require specialized tools and methods to store, process, and analyze.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Analytics</span><span class="term-num">06</span></div>
-                    <h3>Data Analytics</h3>
-                    <p>The process of examining data to find patterns, trends, and insights that inform decisions and improve performance.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Analytics</span><span class="term-num">07</span></div>
-                    <h3>Data Mining</h3>
-                    <p>The practice of discovering hidden patterns, relationships, and useful knowledge from large datasets using statistical and computational methods.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">ML</span><span class="term-num">08</span></div>
-                    <h3>Machine Learning</h3>
-                    <p>A branch of AI where computers learn patterns from data and improve performance on tasks without being explicitly programmed for every rule.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">AI</span><span class="term-num">09</span></div>
-                    <h3>Artificial Intelligence</h3>
-                    <p>The broad field of building systems that perform tasks requiring human-like intelligence, such as reasoning, learning, perception, and decision-making.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">ML</span><span class="term-num">10</span></div>
-                    <h3>Deep Learning</h3>
-                    <p>A subset of machine learning that uses multi-layer neural networks to learn complex patterns from large amounts of data.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Core</span><span class="term-num">11</span></div>
-                    <h3>Algorithm</h3>
-                    <p>A step-by-step set of rules or instructions used by a computer to perform a task, calculation, or data processing operation.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">ML</span><span class="term-num">12</span></div>
-                    <h3>Model</h3>
-                    <p>A mathematical or computational representation learned from data that is used to make predictions, classifications, or decisions.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">ML</span><span class="term-num">13</span></div>
-                    <h3>Feature</h3>
-                    <p>An input variable or attribute in a dataset used by a model to learn patterns and make predictions.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">ML</span><span class="term-num">14</span></div>
-                    <h3>Label</h3>
-                    <p>The known output or target value associated with a data point in supervised learning.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">ML</span><span class="term-num">15</span></div>
-                    <h3>Training Set</h3>
-                    <p>The portion of data used to teach a machine learning model by allowing it to learn relationships between features and labels.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">ML</span><span class="term-num">16</span></div>
-                    <h3>Test Set</h3>
-                    <p>A separate portion of data used to evaluate how well a trained model performs on unseen examples.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">ML</span><span class="term-num">17</span></div>
-                    <h3>Validation Set</h3>
-                    <p>A dataset used to tune model settings and compare models during development without using the final test set.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">ML</span><span class="term-num">18</span></div>
-                    <h3>Supervised Learning</h3>
-                    <p>A machine learning approach where a model learns from labeled examples to predict outputs for new data.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">ML</span><span class="term-num">19</span></div>
-                    <h3>Unsupervised Learning</h3>
-                    <p>A machine learning approach where a model finds patterns or groups in data without predefined labels.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">ML</span><span class="term-num">20</span></div>
-                    <h3>Reinforcement Learning</h3>
-                    <p>A machine learning approach where an agent learns by interacting with an environment and receiving rewards or penalties.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">ML</span><span class="term-num">21</span></div>
-                    <h3>Classification</h3>
-                    <p>A supervised learning task that predicts which category or class a data point belongs to.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">ML</span><span class="term-num">22</span></div>
-                    <h3>Regression</h3>
-                    <p>A supervised learning task that predicts a continuous numerical value, such as price, temperature, or risk score.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">ML</span><span class="term-num">23</span></div>
-                    <h3>Clustering</h3>
-                    <p>An unsupervised learning technique that groups similar data points together based on their characteristics.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">ML</span><span class="term-num">24</span></div>
-                    <h3>Dimensionality Reduction</h3>
-                    <p>The process of reducing the number of features in a dataset while preserving as much useful information as possible.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">ML</span><span class="term-num">25</span></div>
-                    <h3>Overfitting</h3>
-                    <p>When a model learns noise and specific details of the training data too well, resulting in poor performance on new data.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">ML</span><span class="term-num">26</span></div>
-                    <h3>Underfitting</h3>
-                    <p>When a model is too simple to capture the underlying pattern in the data, resulting in poor performance on both training and test data.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">ML</span><span class="term-num">27</span></div>
-                    <h3>Bias</h3>
-                    <p>Error introduced when a model makes simplified assumptions about the data, often leading to systematic errors.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">ML</span><span class="term-num">28</span></div>
-                    <h3>Variance</h3>
-                    <p>The amount by which a model's predictions change when trained on different data samples; high variance often indicates overfitting.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">ML</span><span class="term-num">29</span></div>
-                    <h3>Bias-Variance Tradeoff</h3>
-                    <p>The balance between a model being too simple, which causes bias, and too complex, which causes variance.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Evaluation</span><span class="term-num">30</span></div>
-                    <h3>Cross-Validation</h3>
-                    <p>A technique that splits data into multiple folds to test a model repeatedly and estimate its performance more reliably.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">ML</span><span class="term-num">31</span></div>
-                    <h3>Hyperparameter</h3>
-                    <p>A setting chosen before training a model, such as learning rate or number of trees, that controls how the model learns.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">ML</span><span class="term-num">32</span></div>
-                    <h3>Regularization</h3>
-                    <p>A technique that penalizes model complexity to reduce overfitting and improve generalization to new data.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">ML</span><span class="term-num">33</span></div>
-                    <h3>Loss Function</h3>
-                    <p>A mathematical function that measures how far a model's predictions are from the true values and guides model training.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">ML</span><span class="term-num">34</span></div>
-                    <h3>Optimization</h3>
-                    <p>The process of adjusting model parameters to minimize the loss function and improve predictive performance.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">ML</span><span class="term-num">35</span></div>
-                    <h3>Gradient Descent</h3>
-                    <p>An optimization algorithm that repeatedly updates parameters in the direction that reduces the loss function.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Evaluation</span><span class="term-num">36</span></div>
-                    <h3>Accuracy</h3>
-                    <p>The proportion of correct predictions made by a model out of all predictions.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Evaluation</span><span class="term-num">37</span></div>
-                    <h3>Precision</h3>
-                    <p>The proportion of positive predictions that are actually correct; useful when false positives are costly.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Evaluation</span><span class="term-num">38</span></div>
-                    <h3>Recall</h3>
-                    <p>The proportion of actual positive cases that the model correctly identifies; useful when false negatives are costly.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Evaluation</span><span class="term-num">39</span></div>
-                    <h3>F1 Score</h3>
-                    <p>The harmonic mean of precision and recall, providing a balanced measure for classification performance.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Evaluation</span><span class="term-num">40</span></div>
-                    <h3>Confusion Matrix</h3>
-                    <p>A table showing true positives, true negatives, false positives, and false negatives for a classification model.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Evaluation</span><span class="term-num">41</span></div>
-                    <h3>ROC Curve</h3>
-                    <p>A graph showing the tradeoff between true positive rate and false positive rate across different classification thresholds.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Evaluation</span><span class="term-num">42</span></div>
-                    <h3>AUC</h3>
-                    <p>Area Under the ROC Curve; a score between 0 and 1 that measures how well a model separates classes.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Data Prep</span><span class="term-num">43</span></div>
-                    <h3>Data Cleaning</h3>
-                    <p>The process of fixing or removing incorrect, duplicated, missing, or irrelevant data to improve quality and analysis reliability.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Data Prep</span><span class="term-num">44</span></div>
-                    <h3>Data Wrangling</h3>
-                    <p>The process of transforming and organizing raw data into a clean, structured format suitable for analysis.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Data Prep</span><span class="term-num">45</span></div>
-                    <h3>Exploratory Data Analysis (EDA)</h3>
-                    <p>An initial analysis using summaries and visualizations to understand data patterns, anomalies, and relationships before modeling.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Data Prep</span><span class="term-num">46</span></div>
-                    <h3>Missing Data</h3>
-                    <p>Values that are absent from a dataset; handling them requires deletion, imputation, or modeling techniques.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Data Prep</span><span class="term-num">47</span></div>
-                    <h3>Outlier</h3>
-                    <p>A data point that differs significantly from other observations and may indicate error, fraud, or an important rare event.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Data Prep</span><span class="term-num">48</span></div>
-                    <h3>Normalization</h3>
-                    <p>Scaling numeric data to a common range, often between 0 and 1, so features contribute more equally to a model.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Data Prep</span><span class="term-num">49</span></div>
-                    <h3>Standardization</h3>
-                    <p>Transforming data to have a mean of 0 and standard deviation of 1 so different features can be compared or modeled together.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Data Prep</span><span class="term-num">50</span></div>
-                    <h3>Encoding</h3>
-                    <p>Converting categorical data into numeric representations that machine learning algorithms can process.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Data Prep</span><span class="term-num">51</span></div>
-                    <h3>One-Hot Encoding</h3>
-                    <p>A categorical encoding method that creates a binary column for each category, showing whether a row belongs to that category.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Statistics</span><span class="term-num">52</span></div>
-                    <h3>Correlation</h3>
-                    <p>A statistical measure of the strength and direction of the relationship between two variables; it does not prove causation.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Statistics</span><span class="term-num">53</span></div>
-                    <h3>Causation</h3>
-                    <p>A relationship where a change in one variable directly causes a change in another; stronger than correlation.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Statistics</span><span class="term-num">54</span></div>
-                    <h3>Descriptive Statistics</h3>
-                    <p>Methods that summarize and describe the main features of a dataset, such as mean, median, range, and standard deviation.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Statistics</span><span class="term-num">55</span></div>
-                    <h3>Inferential Statistics</h3>
-                    <p>Methods that use sample data to make estimates, predictions, or conclusions about a larger population.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Statistics</span><span class="term-num">56</span></div>
-                    <h3>Mean</h3>
-                    <p>The arithmetic average of a set of values, calculated by adding all values and dividing by the count.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Statistics</span><span class="term-num">57</span></div>
-                    <h3>Median</h3>
-                    <p>The middle value in a sorted dataset; useful for describing typical values when outliers are present.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Statistics</span><span class="term-num">58</span></div>
-                    <h3>Standard Deviation</h3>
-                    <p>A measure of how spread out values are around the mean; a larger value indicates greater variability.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Statistics</span><span class="term-num">59</span></div>
-                    <h3>Probability</h3>
-                    <p>A numerical measure between 0 and 1 describing how likely an event is to occur.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Statistics</span><span class="term-num">60</span></div>
-                    <h3>Hypothesis Testing</h3>
-                    <p>A statistical procedure used to evaluate evidence for or against a claim about a population using sample data.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Statistics</span><span class="term-num">61</span></div>
-                    <h3>p-value</h3>
-                    <p>The probability of obtaining results at least as extreme as those observed, assuming the null hypothesis is true.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Statistics</span><span class="term-num">62</span></div>
-                    <h3>Confidence Interval</h3>
-                    <p>A range of values estimated from sample data that is likely to contain the true population parameter.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Statistics</span><span class="term-num">63</span></div>
-                    <h3>Sampling</h3>
-                    <p>The process of selecting a subset of data from a larger population for analysis or model training.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Infrastructure</span><span class="term-num">64</span></div>
-                    <h3>Data Pipeline</h3>
-                    <p>A series of connected steps that collect, transform, validate, and deliver data from source systems to analysis or models.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Infrastructure</span><span class="term-num">65</span></div>
-                    <h3>ETL</h3>
-                    <p>Extract, Transform, Load; a process for moving data from source systems into a target database or warehouse.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Infrastructure</span><span class="term-num">66</span></div>
-                    <h3>API</h3>
-                    <p>Application Programming Interface; a set of rules that allows different software applications to communicate and exchange data.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Infrastructure</span><span class="term-num">67</span></div>
-                    <h3>Database</h3>
-                    <p>An organized collection of structured data stored electronically and managed for efficient retrieval and updating.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Infrastructure</span><span class="term-num">68</span></div>
-                    <h3>SQL</h3>
-                    <p>Structured Query Language; used to create, query, update, and manage data in relational databases.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Infrastructure</span><span class="term-num">69</span></div>
-                    <h3>NoSQL</h3>
-                    <p>A category of databases designed for flexible schemas and large-scale data, often used for unstructured or semi-structured data.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Infrastructure</span><span class="term-num">70</span></div>
-                    <h3>Data Warehouse</h3>
-                    <p>A centralized repository that stores integrated, historical data from multiple sources for reporting and analysis.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Infrastructure</span><span class="term-num">71</span></div>
-                    <h3>Data Lake</h3>
-                    <p>A large storage repository that holds raw data in its original format until it is needed for analysis.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Infrastructure</span><span class="term-num">72</span></div>
-                    <h3>Cloud Computing</h3>
-                    <p>The delivery of computing resources such as storage, servers, databases, and software over the internet on demand.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Visualization</span><span class="term-num">73</span></div>
-                    <h3>Data Visualization</h3>
-                    <p>The graphical representation of data using charts, graphs, and maps to make patterns and insights easier to understand.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Visualization</span><span class="term-num">74</span></div>
-                    <h3>Dashboard</h3>
-                    <p>A visual display that brings together key metrics, charts, and indicators to monitor performance or support decisions.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Visualization</span><span class="term-num">75</span></div>
-                    <h3>Matplotlib</h3>
-                    <p>A Python plotting library used to create static, animated, and interactive visualizations such as line charts, bar charts, and histograms.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Programming</span><span class="term-num">76</span></div>
-                    <h3>Python</h3>
-                    <p>A popular, readable, general-purpose programming language widely used in data science, automation, machine learning, and web development.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Programming</span><span class="term-num">77</span></div>
-                    <h3>R</h3>
-                    <p>A programming language and environment focused on statistical analysis, data visualization, and statistical computing.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Library</span><span class="term-num">78</span></div>
-                    <h3>Pandas</h3>
-                    <p>A Python library for data manipulation and analysis, providing powerful data structures such as DataFrames and Series.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Library</span><span class="term-num">79</span></div>
-                    <h3>NumPy</h3>
-                    <p>A Python library for numerical computing, offering fast arrays, matrices, and mathematical functions.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Library</span><span class="term-num">80</span></div>
-                    <h3>Scikit-learn</h3>
-                    <p>A Python machine learning library that provides tools for classification, regression, clustering, preprocessing, and model evaluation.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Tool</span><span class="term-num">81</span></div>
-                    <h3>Jupyter Notebook</h3>
-                    <p>An interactive computing environment that lets users combine code, outputs, visualizations, and explanatory text in one document.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Tool</span><span class="term-num">82</span></div>
-                    <h3>PyCharm</h3>
-                    <p>An integrated development environment for Python that provides code editing, debugging, project management, and version control tools.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Tool</span><span class="term-num">83</span></div>
-                    <h3>IDE</h3>
-                    <p>Integrated Development Environment; software that combines code editing, debugging, running, and project management tools in one interface.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Programming</span><span class="term-num">84</span></div>
-                    <h3>Source Code</h3>
-                    <p>The original human-readable code written by a programmer before compilation or execution.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Programming</span><span class="term-num">85</span></div>
-                    <h3>Script</h3>
-                    <p>A set of commands or code written to automate a specific task, process, or workflow.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Programming</span><span class="term-num">86</span></div>
-                    <h3>Syntax</h3>
-                    <p>The set of rules that defines how words, symbols, and statements must be arranged in a programming language.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Programming</span><span class="term-num">87</span></div>
-                    <h3>Variable</h3>
-                    <p>A named storage location in a program used to hold a value that can be referenced or changed during execution.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Programming</span><span class="term-num">88</span></div>
-                    <h3>Loop</h3>
-                    <p>A programming structure that repeats a block of code multiple times, such as a for loop or while loop.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Programming</span><span class="term-num">89</span></div>
-                    <h3>Conditional Statement (IF)</h3>
-                    <p>A control statement that runs different code depending on whether a condition is true or false.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Programming</span><span class="term-num">90</span></div>
-                    <h3>Function</h3>
-                    <p>A reusable block of code that performs a specific task and can be called by its name.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Programming</span><span class="term-num">91</span></div>
-                    <h3>Module / Library</h3>
-                    <p>A reusable collection of functions, classes, or code files that can be imported into a program to add functionality.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Programming</span><span class="term-num">92</span></div>
-                    <h3>Object-Oriented Programming (OOP)</h3>
-                    <p>A programming paradigm that organizes code into objects containing data and behaviors.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Programming</span><span class="term-num">93</span></div>
-                    <h3>Python Indentation</h3>
-                    <p>The use of spaces at the start of lines in Python to define code blocks and show which statements belong together.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Programming</span><span class="term-num">94</span></div>
-                    <h3>Automation Script</h3>
-                    <p>A script written to perform repetitive tasks automatically, reducing manual effort and errors.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Tool</span><span class="term-num">95</span></div>
-                    <h3>Version Control (Git)</h3>
-                    <p>A system that tracks changes to code and documents over time, allowing collaboration, rollback, and history management.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Framework</span><span class="term-num">96</span></div>
-                    <h3>TensorFlow</h3>
-                    <p>An open-source machine learning framework used to build and train deep learning models and neural networks.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Framework</span><span class="term-num">97</span></div>
-                    <h3>PyTorch</h3>
-                    <p>An open-source deep learning framework widely used for neural networks, research, and production machine learning.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Framework</span><span class="term-num">98</span></div>
-                    <h3>Flask</h3>
-                    <p>A lightweight Python web framework used to build web applications and APIs, often for deploying data science models.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Framework</span><span class="term-num">99</span></div>
-                    <h3>Django</h3>
-                    <p>A full-stack Python web framework used to build secure, scalable web applications and backend systems.</p>
-                </article>
-
-                <article class="term-card">
-                    <div class="term-card-top"><span class="term-tag">Deployment</span><span class="term-num">100</span></div>
-                    <h3>MLOps</h3>
-                    <p>Machine Learning Operations; practices and tools for deploying, monitoring, maintaining, and improving machine learning models in production.</p>
-                </article>
-
-            </div>
-
-            <div class="no-results" id="no-results">No matching data science terms found. Try another keyword.</div>
-        </section>
-
     </main>
 
-    <!-- Dark Footer Section -->
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-top">
-                <div class="footer-brand" id="connect">
-                    <a href="index.html" class="logo" style="text-decoration: none;">
-                        <img src="logo2.png" alt="Forensic Connect Logo" class="footer-logo">
-                    </a>
-                    <p>
-                        The community platform for forensic science students in Africa.
-                        We connect students with resources, knowledge, and opportunities
-                        to bridge the gap between university and the professional world.
-                    </p>
-
-                    <div class="footer-socials">
-                        <a href="https://wa.me/254714637744" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
-                        <a href="https://whatsapp.com/channel/0029VbE1vyG8F2pDHZdVBX3q" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a>
-                        <a href="https://www.linkedin.com/in/forensic-connect-africa-04a340456" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                        <a href="https://www.youtube.com/@forensicconnectafrica" target="_blank" rel="noopener noreferrer">YouTube</a>
-                        <a href="https://x.com/forensicconnect" target="_blank" rel="noopener noreferrer">X</a>
-                        <a href="https://www.facebook.com/profile.php?id=61597588051922" target="_blank" rel="noopener noreferrer">Facebook</a>
-                        <a href="https://www.instagram.com/forensicconnectafrica/" target="_blank" rel="noopener noreferrer">Instagram</a>
-                        <a href="https://www.tiktok.com/@forensicconnectafrica" target="_blank" rel="noopener noreferrer">TikTok</a>
-                        <a href="mailto:forensicconnect@outlook.com">Email Us</a>
-                    </div>
-                </div>
-
-                <div class="footer-newsletter">
-                    <h3>Stay in the loop</h3>
-                    <p>
-                        Join our growing community. Get the latest articles,
-                        field insights, and event updates directly in your inbox.
-                    </p>
-                    <form class="newsletter-form" id="newsletter-form">
-                        <input type="email" placeholder="Email address" required>
-                        <button type="submit" class="btn btn-orange">Subscribe</button>
-                    </form>
-                </div>
-            </div>
-
-            <div class="footer-links">
-                <div class="footer-col">
-                    <h4>Explore Fields</h4>
-                    <a href="explore-fields.html#biological">Biological & DNA</a>
-                    <a href="explore-fields.html#chemical">Chemical & Toxicology</a>
-                    <a href="explore-fields.html#digital">Digital & Cyber</a>
-                    <a href="explore-fields.html#crime-scene">Crime Scene & Field</a>
-                    <a href="explore-fields.html#medical">Medical & Behavioral</a>
-                    <a href="explore-fields.html#financial">Financial & Legal</a>
-                    <a href="explore-fields.html" class="view-all-link">View All 30+ Careers &rarr;</a>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Learn & Connect</h4>
-                    <a href="article.html">Articles & Guides</a>
-                    <a href="webinars.html">Webinars & Talks</a>
-                    <a href="#" class="js-link" data-name="Events calendar">Events Calendar</a>
-                    <a href="#" class="js-link" data-name="Institution directory">African Institutions</a>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Community</h4>
-                    <a href="about.html">About Us</a>
-                    <a href="#" class="js-link" data-name="Write for us">Write for Us</a>
-                    <a href="contact.html">Contact Us</a>
-                    <a href="#connect">Join the Network</a>
-                </div>
-            </div>
-
-            <div class="footer-bottom-grid">
-                <div class="footer-faq">
-                    <h4>Frequently asked</h4>
-                    <details>
-                        <summary>What is Forensic Connect?</summary>
-                        <p>Forensic Connect is a network bridging the gap between students and professionals.</p>
-                    </details>
-                    <details>
-                        <summary>Who reads Forensic Connect?</summary>
-                        <p>Students, researchers, and practicing professionals in Africa and beyond.</p>
-                    </details>
-                    <details>
-                        <summary>Can I contribute an article?</summary>
-                        <p>Yes, we are always looking for insights from the field.</p>
-                    </details>
-                </div>
-
-                <div class="footer-contact">
-                    <h4>Contact</h4>
-                    <p>
-                        Forensic Connect<br>
-                        forensicconnect@outlook.com
-                    </p>
-                    <div class="contact-buttons">
-                        <a href="contact.html" class="btn btn-outline">Contact us</a>
-                        <a href="resources.html" class="btn btn-green">Access Resource Library</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="footer-bottom-bar">
-                <div class="footer-copyright-text">
-                    &copy; 2026 Forensic Connect. All rights reserved. Connecting Dots, Elevating Science.
-                </div>
-                <div class="footer-legal-links">
-                    <a href="privacy-policy.html">Privacy policy</a>
-                    <a href="terms-of-use.html">Terms of use</a>
-                    <a href="cookie-policy.html">Cookie policy</a>
-                    <a href="#">Sitemap</a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
+    <button type="button" class="df-top-btn" id="df-top-btn" aria-label="Back to top" title="Back to top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const searchInput = document.getElementById('term-search');
-            const cards = document.querySelectorAll('#data-science-grid .term-card');
-            const noResults = document.getElementById('no-results');
+            const searchInput = document.getElementById('df-search');
+            const clearBtn = document.getElementById('df-clear');
+            const countEl = document.getElementById('df-count');
+            const emptyEl = document.getElementById('df-empty');
+            const chips = document.querySelectorAll('#df-chips .df-chip');
+            const sections = document.querySelectorAll('.df-section');
+            const tocLinks = document.querySelectorAll('#df-toc a');
+            const topBtn = document.getElementById('df-top-btn');
 
-            function filterCards(query) {
-                const q = query.trim().toLowerCase();
-                let visibleCount = 0;
+            let activeCategory = 'all';
 
-                cards.forEach(card => {
-                    const text = card.textContent.toLowerCase();
-                    if (!q || text.includes(q)) {
-                        card.style.display = '';
-                        visibleCount++;
-                    } else {
-                        card.style.display = 'none';
+            function applyFilter() {
+                const q = (searchInput.value || '').trim().toLowerCase();
+                let visibleTotal = 0;
+
+                sections.forEach(section => {
+                    let sectionVisible = 0;
+                    const sectionCat = section.getAttribute('data-section');
+                    const sectionMatchesCat = activeCategory === 'all' || sectionCat === activeCategory;
+
+                    section.querySelectorAll('.df-term').forEach(term => {
+                        const termCat = term.getAttribute('data-category');
+                        const catOk = activeCategory === 'all' || termCat === activeCategory;
+                        const text = term.textContent.toLowerCase();
+                        const textOk = !q || text.includes(q);
+
+                        if (sectionMatchesCat && catOk && textOk) {
+                            term.style.display = '';
+                            sectionVisible++;
+                            visibleTotal++;
+                        } else {
+                            term.style.display = 'none';
+                        }
+                    });
+
+                    section.style.display = sectionVisible > 0 ? '' : 'none';
+                });
+
+                countEl.innerHTML = `Showing <strong>${visibleTotal}</strong> of 100 terms`;
+                emptyEl.classList.toggle('is-visible', visibleTotal === 0);
+                clearBtn.classList.toggle('is-visible', q.length > 0);
+            }
+
+            searchInput.addEventListener('input', applyFilter);
+            clearBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                applyFilter();
+                searchInput.focus();
+            });
+
+            chips.forEach(chip => {
+                chip.addEventListener('click', () => {
+                    chips.forEach(c => c.classList.remove('is-active'));
+                    chip.classList.add('is-active');
+                    activeCategory = chip.getAttribute('data-filter');
+                    applyFilter();
+                });
+            });
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.id;
+                        tocLinks.forEach(a => {
+                            a.classList.toggle('is-active', a.getAttribute('href') === '#' + id);
+                        });
                     }
                 });
+            }, { rootMargin: '-120px 0px -60% 0px', threshold: 0 });
 
-                if (noResults) {
-                    noResults.style.display = visibleCount === 0 ? 'block' : 'none';
-                }
-            }
+            sections.forEach(sec => observer.observe(sec));
 
-            if (searchInput) {
-                searchInput.addEventListener('input', (e) => {
-                    filterCards(e.target.value);
-                });
-            }
+            window.addEventListener('scroll', () => {
+                topBtn.classList.toggle('is-visible', window.scrollY > 600);
+            });
+            topBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
         });
     </script>
 </body>
