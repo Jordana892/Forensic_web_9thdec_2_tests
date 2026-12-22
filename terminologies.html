@@ -6,17 +6,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Forensic Terminologies 101 - Forensic Connect</title>
-    <meta name="description" content="Forensic Terminologies 101 by Forensic Connect. Forensic Engineering glossary with 118 essential terms and links to other forensic branches.">
+    <meta name="description" content="Forensic Terminologies 101 by Forensic Connect. Explore forensic glossaries: Forensic Engineering, Digital Forensics, Crime Scene Investigation, Lab Techniques & Instrumentation, and more.">
 
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Main Stylesheet -->
     <link rel="stylesheet" href="styles.css">
 
-    <!-- Page-specific styles for Terminologies Hub (Forensic Engineering — Teal Theme) -->
     <style>
         :root {
             --fc-accent: #0f766e;
@@ -26,7 +23,6 @@
             --fc-navy: #0d122b;
         }
 
-        /* HERO */
         .term-hero {
             background: radial-gradient(circle at top left, #1b2a5e 0%, #0d122b 62%);
             color: #ffffff;
@@ -37,7 +33,6 @@
             border-bottom: 5px solid var(--fc-accent);
             box-shadow: 0 14px 40px rgba(13, 18, 43, 0.25);
         }
-
         .term-hero .badge {
             display: inline-block;
             background: #0f766e;
@@ -51,7 +46,6 @@
             text-transform: uppercase;
             box-shadow: 0 4px 14px rgba(15, 118, 110, 0.45);
         }
-
         .term-hero h1 {
             font-family: 'Poppins', sans-serif;
             font-size: 2.3rem;
@@ -59,16 +53,14 @@
             color: #fff;
             letter-spacing: -0.5px;
         }
-
         .term-hero p {
-            max-width: 760px;
+            max-width: 780px;
             margin: 0 auto;
             color: #d6defa;
             line-height: 1.65;
             font-size: 1.05rem;
         }
 
-        /* CONTROLS */
         .term-controls {
             background: #ffffff;
             border: 1px solid #e5e9f2;
@@ -77,12 +69,10 @@
             margin-bottom: 30px;
             box-shadow: 0 6px 18px rgba(13, 18, 43, 0.06);
         }
-
         .term-search-wrap {
             position: relative;
             margin-bottom: 16px;
         }
-
         .term-search-wrap input {
             width: 100%;
             padding: 13px 16px 13px 44px;
@@ -93,12 +83,10 @@
             transition: border-color 0.2s, box-shadow 0.2s;
             box-sizing: border-box;
         }
-
         .term-search-wrap input:focus {
             border-color: var(--fc-accent);
             box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.14);
         }
-
         .term-search-wrap svg {
             position: absolute;
             left: 15px;
@@ -107,13 +95,11 @@
             color: #6b7694;
         }
 
-        /* BRANCH TABS */
         .branch-tabs {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
         }
-
         .branch-tab {
             padding: 8px 15px;
             border-radius: 999px;
@@ -125,14 +111,16 @@
             cursor: pointer;
             transition: all 0.2s ease;
             text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
-
         .branch-tab:hover {
             border-color: #0f766e;
             color: #0f766e;
             background: var(--fc-accent-soft);
+            transform: translateY(-1px);
         }
-
         .branch-tab.active {
             background: #0f766e;
             border-color: #0f766e;
@@ -140,15 +128,11 @@
             box-shadow: 0 4px 12px rgba(15, 118, 110, 0.35);
         }
 
-        /* PANELS */
         .branch-panel {
             display: none;
             animation: fadeIn 0.25s ease-in-out;
         }
-
-        .branch-panel.active {
-            display: block;
-        }
+        .branch-panel.active { display: block; }
 
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(6px); }
@@ -166,7 +150,6 @@
             border-bottom: 3px solid #eef1f7;
             position: relative;
         }
-
         .branch-header::after {
             content: "";
             position: absolute;
@@ -177,14 +160,12 @@
             background: #0f766e;
             border-radius: 2px;
         }
-
         .branch-header h2 {
             font-family: 'Poppins', sans-serif;
             color: var(--fc-navy);
             margin: 0;
             font-size: 1.65rem;
         }
-
         .part-pill {
             background: #0f766e;
             color: #fff;
@@ -196,57 +177,40 @@
             box-shadow: 0 3px 10px rgba(15, 118, 110, 0.3);
         }
 
-        /* TERM GRID */
-        .term-grid {
+        /* Page-link cards */
+        .hub-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
             gap: 18px;
+            margin-top: 8px;
         }
-
-        /* TERM CARD — teal line on the left */
-        .term-card {
+        .hub-card {
             position: relative;
             background: #ffffff;
             border: 1px solid #e8ecf5;
             border-left: 6px solid var(--fc-accent);
             border-radius: 12px;
-            padding: 18px 18px 16px 20px;
+            padding: 20px 20px 18px 22px;
             box-shadow: 0 3px 10px rgba(13, 18, 43, 0.05);
             transition: transform 0.18s ease, box-shadow 0.18s ease, border-left-color 0.18s ease;
-            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
         }
-
-        .term-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: #0f766e;
-            opacity: 0;
-            transition: opacity 0.18s ease;
-        }
-
-        .term-card:hover {
+        .hub-card:hover {
             transform: translateY(-3px);
             box-shadow: 0 12px 26px rgba(15, 118, 110, 0.16);
             border-left-color: var(--fc-accent-bright);
         }
-
-        .term-card:hover::before {
-            opacity: 1;
-        }
-
-        .term-card-top {
+        .hub-card-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
             margin-bottom: 10px;
         }
-
-        .term-tag {
+        .hub-tag {
             display: inline-block;
             font-size: 0.68rem;
             font-weight: 700;
@@ -258,8 +222,7 @@
             border-radius: 999px;
             box-shadow: 0 2px 6px rgba(15, 118, 110, 0.28);
         }
-
-        .term-num {
+        .hub-count {
             font-family: 'Poppins', sans-serif;
             font-size: 0.72rem;
             font-weight: 700;
@@ -270,23 +233,45 @@
             border-radius: 6px;
             flex-shrink: 0;
         }
-
-        .term-card h3 {
+        .hub-card h3 {
             margin: 0 0 8px;
-            font-size: 1.08rem;
+            font-size: 1.12rem;
             color: var(--fc-navy);
             font-family: 'Poppins', sans-serif;
             line-height: 1.35;
         }
-
-        .term-card p {
-            margin: 0;
+        .hub-card p {
+            margin: 0 0 14px;
             color: #4b5568;
             font-size: 0.94rem;
             line-height: 1.55;
+            flex-grow: 1;
         }
+        .hub-card .hub-cta {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #0f766e;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .hub-card:hover .hub-cta { color: #14b8a6; }
 
-        /* COMING SOON */
+        /* Color variants for branch cards */
+        .hub-card.is-eng { border-left-color: #0f766e; }
+        .hub-card.is-digital { border-left-color: #4DA3FF; }
+        .hub-card.is-digital .hub-tag { background: #4DA3FF; box-shadow: 0 2px 6px rgba(77,163,255,.3); }
+        .hub-card.is-digital .hub-count { color: #0A2540; background: #eaf4ff; border-color: #b9d8ff; }
+        .hub-card.is-digital .hub-cta { color: #2B7FD4; }
+        .hub-card.is-csi { border-left-color: #007FFF; }
+        .hub-card.is-csi .hub-tag { background: #007FFF; box-shadow: 0 2px 6px rgba(0,127,255,.3); }
+        .hub-card.is-csi .hub-count { color: #0A2540; background: #eaf4ff; border-color: #b9d8ff; }
+        .hub-card.is-csi .hub-cta { color: #0059b3; }
+        .hub-card.is-lab { border-left-color: #EC4899; }
+        .hub-card.is-lab .hub-tag { background: #EC4899; box-shadow: 0 2px 6px rgba(236,72,153,.3); }
+        .hub-card.is-lab .hub-count { color: #3B0764; background: #FDF2F8; border-color: #f9a8d4; }
+        .hub-card.is-lab .hub-cta { color: #BE185D; }
+
         .coming-soon-box {
             background: #f8faff;
             border: 1.5px dashed #b9c6e4;
@@ -294,13 +279,11 @@
             padding: 42px 24px;
             text-align: center;
         }
-
         .coming-soon-box h3 {
             margin-top: 0;
             color: var(--fc-navy);
             font-family: 'Poppins', sans-serif;
         }
-
         .coming-soon-box p {
             color: #55617c;
             max-width: 560px;
@@ -308,17 +291,9 @@
             line-height: 1.6;
         }
 
-        .no-results {
-            display: none;
-            text-align: center;
-            padding: 30px;
-            color: #666;
-            font-style: italic;
-        }
-
         @media (max-width: 600px) {
             .term-hero h1 { font-size: 1.65rem; }
-            .term-grid { grid-template-columns: 1fr; }
+            .hub-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -345,7 +320,6 @@
                 <img src="logo.jpeg" alt="Forensic Connect Logo" class="header-logo">
                 <span class="logo-text">FORENSIC CONNECT</span>
             </a>
-
             <div class="search-container">
                 <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
                     <circle cx="11" cy="11" r="8"></circle>
@@ -353,16 +327,12 @@
                 </svg>
                 <input type="text" id="search-input" placeholder="Search news, articles, researchers, jobs">
             </div>
-
             <div class="header-actions">
                 <a href="#" class="sign-in js-link" data-name="Sign in">Sign in</a>
                 <a href="#" class="btn btn-orange js-link" data-name="Subscribe">Subscribe free</a>
             </div>
-
             <button class="hamburger" type="button" aria-label="Open menu" aria-controls="main-navigation" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
+                <span></span><span></span><span></span>
             </button>
         </div>
     </header>
@@ -373,7 +343,6 @@
             <div class="nav-left-links">
                 <a href="index.html">Home</a>
                 <a href="about.html">About</a>
-
                 <div class="nav-dropdown">
                     <a href="forensicbranches.html" class="dropdown-toggle">Forensic Branches &#9662;</a>
                     <div class="dropdown-menu">
@@ -392,7 +361,6 @@
                         <a href="forensicbranches.html#forensic-biology">Forensic Biology</a>
                     </div>
                 </div>
-
                 <a href="interviews.html">Interviews</a>
                 <a href="webinars.html">Webinars</a>
                 <a href="#" class="js-link" data-name="FC Talks">FC Talks</a>
@@ -400,7 +368,6 @@
                 <a href="article.html">Articles</a>
                 <a href="resources.html">Resources</a>
             </div>
-
             <div class="nav-dropdown nav-more-dropdown">
                 <a href="javascript:void(0);" class="dropdown-toggle">
                     More <span class="hamburger-icon">&#9776;</span>
@@ -409,7 +376,7 @@
                     <a href="blogs.html">Blogs</a>
                     <a href="#" class="js-link" data-name="Writing">Writing</a>
                     <a href="book-club.html">Book Club</a>
-                   <a href="terminologies.html" style="color:#ff5722; font-weight:600;">Terminologies 101</a>
+                    <a href="terminologies.html" style="color:#ff5722; font-weight:600;">Terminologies 101</a>
                     <a href="#" class="js-link" data-name="Watch List">Watch List</a>
                     <a href="research.html">Research</a>
                     <a href="learning-hub.html">External Learning Sites</a>
@@ -424,1251 +391,107 @@
         <!-- Hero -->
         <section class="term-hero">
             <span class="badge">Terminologies 101</span>
-            <h1>Forensic Engineering Glossary</h1>
+            <h1>Forensic Terminologies Hub</h1>
             <p>
-                Master the core vocabulary used in failure analysis, structural investigations, accident reconstruction,
-                and materials forensics. Use the branch tabs below to jump between forensic disciplines—all inside this hub.
+                Pick a forensic discipline below. Each branch now opens its own dedicated glossary page—complete
+                with search, filters, numbered terms, and references—so everything stays focused and easy to study.
             </p>
         </section>
 
-        <!-- Controls -->
+        <!-- Controls: quick branch tabs -->
         <section class="term-controls">
             <div class="term-search-wrap">
                 <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
                     <circle cx="11" cy="11" r="8"></circle>
                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
-                <input type="text" id="term-search" placeholder="Search 118 forensic engineering terms (e.g., fatigue, fractography, EDR, arc mapping)...">
+                <input type="text" id="hub-search" placeholder="Filter branches (e.g., engineering, digital, crime scene, lab, toxicology)...">
             </div>
 
             <div class="branch-tabs" id="branch-tabs">
-                <a href="#forensic-engineering" class="branch-tab active" data-target="forensic-engineering">Forensic Engineering</a>
-                <a href="digital-forensics.html" class="branch-tab" data-external="true" data-target="digital-forensics" style="border-color:#4DA3FF; color:#0A2540; background:#eaf4ff;">Digital Forensics →</a>
-                <a href="#forensic-pathology" class="branch-tab" data-target="forensic-pathology">Forensic Pathology</a>
-                <a href="crime-scene.html" class="branch-tab" data-external="true" data-target="crime-scene" style="border-color:#007FFF; color:#0059b3; background:#eaf4ff;">Crime Scene Investigation →</a>
-                <a href="#criminalistics" class="branch-tab" data-target="criminalistics">Criminalistics</a>
-                <a href="#forensic-psychology" class="branch-tab" data-target="forensic-psychology">Forensic Psychology</a>
-                <a href="#forensic-toxicology" class="branch-tab" data-target="forensic-toxicology">Forensic Toxicology</a>
-                <a href="#forensic-biology" class="branch-tab" data-target="forensic-biology">Forensic Biology</a>
-                <a href="#forensic-chemistry" class="branch-tab" data-target="forensic-chemistry">Forensic Chemistry</a>
-                <a href="#environmental-forensics" class="branch-tab" data-target="environmental-forensics">Environmental Forensics</a>
-                <a href="data-science-terminologies.html" class="branch-tab" data-external="true">Data Science & Bioinformatics</a>
-               <a href="lab_techniques_Instrumentation.html" class="branch-tab" data-external="true" style="border-color:#EC4899; color:#3B0764; background:#FDF2F8;">Lab Techniques & Instrumentation →</a>
+                <a href="forensic-engineering.html" class="branch-tab active" style="border-color:#0f766e; background:#ecfdf5; color:#0f766e;">Forensic Engineering →</a>
+                <a href="digital-forensics.html" class="branch-tab" style="border-color:#4DA3FF; color:#0A2540; background:#eaf4ff;">Digital Forensics →</a>
+                <a href="crime-scene.html" class="branch-tab" style="border-color:#007FFF; color:#0059b3; background:#eaf4ff;">Crime Scene Investigation →</a>
+                <a href="lab_techniques_Instrumentation.html" class="branch-tab" style="border-color:#EC4899; color:#3B0764; background:#FDF2F8;">Lab Techniques &amp; Instrumentation →</a>
+                <a href="#forensic-pathology" class="branch-tab">Forensic Pathology</a>
+                <a href="#criminalistics" class="branch-tab">Criminalistics</a>
+                <a href="#forensic-psychology" class="branch-tab">Forensic Psychology</a>
+                <a href="#forensic-toxicology" class="branch-tab">Forensic Toxicology</a>
+                <a href="#forensic-biology" class="branch-tab">Forensic Biology</a>
+                <a href="#forensic-chemistry" class="branch-tab">Forensic Chemistry</a>
+                <a href="#environmental-forensics" class="branch-tab">Environmental Forensics</a>
+                <a href="data-science-terminologies.html" class="branch-tab">Data Science &amp; Bioinformatics →</a>
             </div>
         </section>
 
-        <!-- FORENSIC ENGINEERING -->
+        <!-- AVAILABLE PAGE CARDS -->
         <section id="forensic-engineering" class="branch-panel active">
             <div class="branch-header">
-                <h2>Forensic Engineering</h2>
-                <span class="part-pill">118 Core Terms</span>
+                <h2>Available Glossaries</h2>
+                <span class="part-pill">Open a discipline</span>
             </div>
 
-            <div class="term-grid" id="engineering-grid">
+            <div class="hub-grid" id="hub-grid">
 
-                <!-- 01 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Core Discipline</span>
-                        <span class="term-num">01</span>
+                <!-- Forensic Engineering -->
+                <a href="forensic-engineering.html" class="hub-card is-eng">
+                    <div class="hub-card-top">
+                        <span class="hub-tag">Teal · 118 Terms</span>
+                        <span class="hub-count">01</span>
                     </div>
                     <h3>Forensic Engineering</h3>
-                    <p>The application of engineering sciences and principles to investigate failures, accidents, structural collapses, and product defects for legal and safety purposes.</p>
-                </article>
-
-                <!-- 02 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Investigation</span>
-                        <span class="term-num">02</span>
-                    </div>
-                    <h3>Failure Analysis</h3>
-                    <p>A systematic process of collecting data and examining evidence to determine why a component, system, or structure failed to perform as intended.</p>
-                </article>
-
-                <!-- 03 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Methodology</span>
-                        <span class="term-num">03</span>
-                    </div>
-                    <h3>Root Cause Analysis (RCA)</h3>
-                    <p>A structured problem-solving method used to trace an incident back to its fundamental underlying cause rather than just immediate symptoms.</p>
-                </article>
-
-                <!-- 04 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Materials</span>
-                        <span class="term-num">04</span>
-                    </div>
-                    <h3>Fractography</h3>
-                    <p>The microscopic and macroscopic study of fracture surfaces in materials to identify the mode of failure (e.g., ductile overload, brittle fracture, or fatigue).</p>
-                </article>
-
-                <!-- 05 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Materials</span>
-                        <span class="term-num">05</span>
-                    </div>
-                    <h3>Fatigue Failure</h3>
-                    <p>Progressive structural damage that occurs when a material is subjected to repeated or cyclic stresses below its ultimate tensile strength.</p>
-                </article>
-
-                <!-- 06 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Materials</span>
-                        <span class="term-num">06</span>
-                    </div>
-                    <h3>Stress Corrosion Cracking (SCC)</h3>
-                    <p>Crack formation and propagation in a metal caused by the combined effects of tensile stress and a corrosive environment.</p>
-                </article>
-
-                <!-- 07 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Structural</span>
-                        <span class="term-num">07</span>
-                    </div>
-                    <h3>Structural Collapse Investigation</h3>
-                    <p>Analysis of building, bridge, or infrastructure failures to determine design flaws, material deficiencies, overload, or maintenance negligence.</p>
-                </article>
-
-                <!-- 08 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Traffic</span>
-                        <span class="term-num">08</span>
-                    </div>
-                    <h3>Traffic Accident Reconstruction (TAR)</h3>
-                    <p>The scientific analysis of physical evidence—such as skid marks, crush damage, and trajectories—to determine vehicle speeds and crash dynamics.</p>
-                </article>
-
-                <!-- 09 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Automotive</span>
-                        <span class="term-num">09</span>
-                    </div>
-                    <h3>Event Data Recorder (EDR)</h3>
-                    <p>An electronic device ("black box") installed in vehicles that records pre-crash speed, braking, steering, and impact data for accident investigation.</p>
-                </article>
-
-                <!-- 10 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Human Factors</span>
-                        <span class="term-num">10</span>
-                    </div>
-                    <h3>Human Factors Engineering</h3>
-                    <p>The study of how human behavior, ergonomics, and cognitive limitations contribute to accidents or system failures.</p>
-                </article>
-
-                <!-- 11 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Product Liability</span>
-                        <span class="term-num">11</span>
-                    </div>
-                    <h3>Product Liability Failure</h3>
-                    <p>Investigation of whether an injury or damage resulted from a manufacturing defect, defective design, or inadequate warnings and instructions.</p>
-                </article>
-
-                <!-- 12 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Fire & Explosion</span>
-                        <span class="term-num">12</span>
-                    </div>
-                    <h3>Fire & Explosion Origin Analysis</h3>
-                    <p>Engineering evaluation of electrical faults, gas leaks, thermal stress, or structural damage to determine how a fire or blast initiated and spread.</p>
-                </article>
-
-                <!-- 13 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Testing</span>
-                        <span class="term-num">13</span>
-                    </div>
-                    <h3>Non-Destructive Testing (NDT)</h3>
-                    <p>Inspection techniques—such as ultrasonic testing, X-ray radiography, and dye penetrant—used to find internal flaws without damaging the evidence.</p>
-                </article>
-
-                <!-- 14 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Microscopy</span>
-                        <span class="term-num">14</span>
-                    </div>
-                    <h3>Scanning Electron Microscopy (SEM)</h3>
-                    <p>A high-magnification imaging technique used in fractography and microanalysis to examine fracture surfaces and material composition.</p>
-                </article>
-
-                <!-- 15 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Simulation</span>
-                        <span class="term-num">15</span>
-                    </div>
-                    <h3>Finite Element Analysis (FEA)</h3>
-                    <p>Computer-based numerical modeling used to simulate stress, strain, and thermal behavior to test hypotheses about how a failure occurred.</p>
-                </article>
-
-                <!-- 16 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Compliance</span>
-                        <span class="term-num">16</span>
-                    </div>
-                    <h3>Codes & Standards Compliance</h3>
-                    <p>Evaluating whether materials, designs, and maintenance practices met applicable engineering standards (e.g., ASTM, ISO, OSHA, building codes).</p>
-                </article>
-
-                <!-- 17 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Biomechanics</span>
-                        <span class="term-num">17</span>
-                    </div>
-                    <h3>Forensic Biomechanics</h3>
-                    <p>Application of mechanical principles to the human body to analyze injury mechanisms in falls, vehicle collisions, and equipment impacts.</p>
-                </article>
-
-                <!-- 18 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Documentation</span>
-                        <span class="term-num">18</span>
-                    </div>
-                    <h3>Chain of Custody (Engineering Evidence)</h3>
-                    <p>Documented chronological record showing who handled physical components or test samples from collection through laboratory analysis and court presentation.</p>
-                </article>
-
-                <!-- 19 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Materials</span>
-                        <span class="term-num">19</span>
-                    </div>
-                    <h3>Forensic Materials Science</h3>
-                    <p>The study of material properties, composition, and degradation to explain how and why a component failed in service.</p>
-                </article>
-
-                <!-- 20 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Methodology</span>
-                        <span class="term-num">20</span>
-                    </div>
-                    <h3>Failure Mode and Effects Analysis (FMEA)</h3>
-                    <p>A systematic reliability tool that identifies potential failure modes, their causes, and their effects on a system before an incident occurs.</p>
-                </article>
-
-                <!-- 21 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Methodology</span>
-                        <span class="term-num">21</span>
-                    </div>
-                    <h3>Fault Tree Analysis (FTA)</h3>
-                    <p>A top-down deductive diagram used to trace how combinations of equipment failures or human errors could lead to a specific undesired event.</p>
-                </article>
-
-                <!-- 22 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Methodology</span>
-                        <span class="term-num">22</span>
-                    </div>
-                    <h3>Hazard and Operability Study (HAZOP)</h3>
-                    <p>A structured team-based risk assessment that examines process deviations to identify hazards in industrial systems and designs.</p>
-                </article>
-
-                <!-- 23 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Materials</span>
-                        <span class="term-num">23</span>
-                    </div>
-                    <h3>Ductile Fracture</h3>
-                    <p>Failure characterized by significant plastic deformation before separation, often showing cup-and-cone features and dimpled surfaces.</p>
-                </article>
-
-                <!-- 24 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Materials</span>
-                        <span class="term-num">24</span>
-                    </div>
-                    <h3>Brittle Fracture</h3>
-                    <p>Sudden failure with little or no plastic deformation, typically producing flat, granular, or cleavage surfaces.</p>
-                </article>
-
-                <!-- 25 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Materials</span>
-                        <span class="term-num">25</span>
-                    </div>
-                    <h3>Intergranular Fracture</h3>
-                    <p>Crack propagation along grain boundaries, often associated with corrosion, stress corrosion cracking, or embrittlement.</p>
-                </article>
-
-                <!-- 26 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Materials</span>
-                        <span class="term-num">26</span>
-                    </div>
-                    <h3>Transgranular Fracture</h3>
-                    <p>Crack propagation through the grains rather than along boundaries, commonly seen in cleavage and fatigue failures.</p>
-                </article>
-
-                <!-- 27 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Materials</span>
-                        <span class="term-num">27</span>
-                    </div>
-                    <h3>Cleavage Fracture</h3>
-                    <p>A brittle fracture mechanism where the crack travels along specific crystallographic planes, producing river patterns on the fracture surface.</p>
-                </article>
-
-                <!-- 28 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Fractography</span>
-                        <span class="term-num">28</span>
-                    </div>
-                    <h3>Beach Marks</h3>
-                    <p>Macroscopic curved lines on a fatigue fracture surface that indicate the progression of a crack over time.</p>
-                </article>
-
-                <!-- 29 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Fractography</span>
-                        <span class="term-num">29</span>
-                    </div>
-                    <h3>Fatigue Striations</h3>
-                    <p>Microscopic parallel ridges left by individual load cycles, used to estimate crack growth rates and cyclic loading history.</p>
-                </article>
-
-                <!-- 30 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Materials</span>
-                        <span class="term-num">30</span>
-                    </div>
-                    <h3>Overload Failure</h3>
-                    <p>Failure caused when applied stresses exceed the material's strength, producing ductile or brittle fracture depending on material behavior.</p>
-                </article>
-
-                <!-- 31 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Materials</span>
-                        <span class="term-num">31</span>
-                    </div>
-                    <h3>Creep Failure</h3>
-                    <p>Time-dependent deformation and eventual rupture of a material under sustained stress, especially at elevated temperatures.</p>
-                </article>
-
-                <!-- 32 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Materials</span>
-                        <span class="term-num">32</span>
-                    </div>
-                    <h3>Corrosion Fatigue</h3>
-                    <p>Accelerated fatigue cracking caused by the combined action of cyclic stress and a corrosive environment.</p>
-                </article>
-
-                <!-- 33 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Corrosion</span>
-                        <span class="term-num">33</span>
-                    </div>
-                    <h3>Pitting Corrosion</h3>
-                    <p>Localized corrosion that forms small pits on a metal surface and can initiate cracks or perforations.</p>
-                </article>
-
-                <!-- 34 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Corrosion</span>
-                        <span class="term-num">34</span>
-                    </div>
-                    <h3>Galvanic Corrosion</h3>
-                    <p>Corrosion caused by electrical contact between two dissimilar metals in an electrolyte, accelerating attack on the less noble metal.</p>
-                </article>
-
-                <!-- 35 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Corrosion</span>
-                        <span class="term-num">35</span>
-                    </div>
-                    <h3>Fretting Corrosion</h3>
-                    <p>Surface damage and corrosion caused by small-amplitude oscillatory movement between contacting components.</p>
-                </article>
-
-                <!-- 36 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Corrosion</span>
-                        <span class="term-num">36</span>
-                    </div>
-                    <h3>Erosion-Corrosion</h3>
-                    <p>Material loss caused by the combined effects of fluid flow erosion and chemical corrosion.</p>
-                </article>
-
-                <!-- 37 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Materials</span>
-                        <span class="term-num">37</span>
-                    </div>
-                    <h3>Hydrogen Embrittlement</h3>
-                    <p>Loss of ductility and delayed cracking caused by hydrogen entering a metal, often during plating, welding, or corrosion.</p>
-                </article>
-
-                <!-- 38 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Materials</span>
-                        <span class="term-num">38</span>
-                    </div>
-                    <h3>Fracture Toughness (KIC)</h3>
-                    <p>A material property measuring resistance to crack propagation under tensile stress, critical for assessing brittle failure risk.</p>
-                </article>
-
-                <!-- 39 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanics</span>
-                        <span class="term-num">39</span>
-                    </div>
-                    <h3>Stress Intensity Factor</h3>
-                    <p>A parameter that characterizes the stress field near a crack tip and is used to predict crack growth and fracture.</p>
-                </article>
-
-                <!-- 40 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanics</span>
-                        <span class="term-num">40</span>
-                    </div>
-                    <h3>Yield Strength</h3>
-                    <p>The stress level at which a material begins to deform plastically rather than elastically.</p>
-                </article>
-
-                <!-- 41 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanics</span>
-                        <span class="term-num">41</span>
-                    </div>
-                    <h3>Ultimate Tensile Strength</h3>
-                    <p>The maximum engineering stress a material can withstand before necking and eventual fracture.</p>
-                </article>
-
-                <!-- 42 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanics</span>
-                        <span class="term-num">42</span>
-                    </div>
-                    <h3>Elastic Modulus (Young's Modulus)</h3>
-                    <p>A measure of a material's stiffness, representing the ratio of stress to strain in the elastic region.</p>
-                </article>
-
-                <!-- 43 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanics</span>
-                        <span class="term-num">43</span>
-                    </div>
-                    <h3>Poisson's Ratio</h3>
-                    <p>The ratio of lateral strain to axial strain when a material is loaded in tension or compression.</p>
-                </article>
-
-                <!-- 44 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanics</span>
-                        <span class="term-num">44</span>
-                    </div>
-                    <h3>Stress-Strain Curve</h3>
-                    <p>A graph showing the relationship between applied stress and resulting strain, used to determine strength, stiffness, and ductility.</p>
-                </article>
-
-                <!-- 45 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanics</span>
-                        <span class="term-num">45</span>
-                    </div>
-                    <h3>Plastic Deformation</h3>
-                    <p>Permanent shape change that occurs when a material is stressed beyond its elastic limit.</p>
-                </article>
-
-                <!-- 46 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanics</span>
-                        <span class="term-num">46</span>
-                    </div>
-                    <h3>Necking</h3>
-                    <p>Localized reduction in cross-sectional area of a ductile specimen under tension before fracture.</p>
-                </article>
-
-                <!-- 47 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanics</span>
-                        <span class="term-num">47</span>
-                    </div>
-                    <h3>Residual Stress</h3>
-                    <p>Internal stress remaining in a material after manufacturing, welding, or forming, which can promote cracking or distortion.</p>
-                </article>
-
-                <!-- 48 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanics</span>
-                        <span class="term-num">48</span>
-                    </div>
-                    <h3>Thermal Stress</h3>
-                    <p>Stress induced by temperature changes, thermal gradients, or differences in thermal expansion between connected materials.</p>
-                </article>
-
-                <!-- 49 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanics</span>
-                        <span class="term-num">49</span>
-                    </div>
-                    <h3>Thermal Expansion Mismatch</h3>
-                    <p>Stress caused when joined materials expand or contract at different rates during temperature changes.</p>
-                </article>
-
-                <!-- 50 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Structural</span>
-                        <span class="term-num">50</span>
-                    </div>
-                    <h3>Buckling Failure</h3>
-                    <p>Sudden lateral instability of a column or thin structure under compressive load before the material itself fails.</p>
-                </article>
-
-                <!-- 51 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Structural</span>
-                        <span class="term-num">51</span>
-                    </div>
-                    <h3>Torsional Failure</h3>
-                    <p>Failure caused by twisting loads, often producing spiral fracture surfaces in shafts or structural members.</p>
-                </article>
-
-                <!-- 52 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Structural</span>
-                        <span class="term-num">52</span>
-                    </div>
-                    <h3>Shear Failure</h3>
-                    <p>Failure occurring when shear stresses exceed a material's shear strength, often along planes at approximately 45 degrees to the load.</p>
-                </article>
-
-                <!-- 53 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Fatigue</span>
-                        <span class="term-num">53</span>
-                    </div>
-                    <h3>S-N Curve (Wöhler Curve)</h3>
-                    <p>A graph plotting cyclic stress amplitude against number of cycles to failure, used to assess fatigue life.</p>
-                </article>
-
-                <!-- 54 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Fatigue</span>
-                        <span class="term-num">54</span>
-                    </div>
-                    <h3>Miner's Rule</h3>
-                    <p>A cumulative damage rule that estimates fatigue life by summing the damage fractions from different stress cycles.</p>
-                </article>
-
-                <!-- 55 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanics</span>
-                        <span class="term-num">55</span>
-                    </div>
-                    <h3>Stress Concentration Factor</h3>
-                    <p>A multiplier showing how much stress is amplified at notches, holes, corners, or sudden section changes.</p>
-                </article>
-
-                <!-- 56 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanics</span>
-                        <span class="term-num">56</span>
-                    </div>
-                    <h3>Notch Sensitivity</h3>
-                    <p>A measure of how strongly a material responds to stress concentrations caused by notches or defects.</p>
-                </article>
-
-                <!-- 57 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Welding</span>
-                        <span class="term-num">57</span>
-                    </div>
-                    <h3>Weld Failure Analysis</h3>
-                    <p>Investigation of weld defects, improper procedures, or service overloads that caused a welded joint to fail.</p>
-                </article>
-
-                <!-- 58 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Welding</span>
-                        <span class="term-num">58</span>
-                    </div>
-                    <h3>Heat-Affected Zone (HAZ)</h3>
-                    <p>The region of base metal altered by welding heat, often susceptible to cracking, hardness changes, or reduced toughness.</p>
-                </article>
-
-                <!-- 59 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Welding</span>
-                        <span class="term-num">59</span>
-                    </div>
-                    <h3>Weld Porosity</h3>
-                    <p>Gas pockets trapped in a weld that reduce its strength and may act as crack initiation sites.</p>
-                </article>
-
-                <!-- 60 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Welding</span>
-                        <span class="term-num">60</span>
-                    </div>
-                    <h3>Lack of Fusion</h3>
-                    <p>A weld defect where the weld metal fails to bond completely with the base metal or previous passes.</p>
-                </article>
-
-                <!-- 61 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Welding</span>
-                        <span class="term-num">61</span>
-                    </div>
-                    <h3>Underbead Cracking</h3>
-                    <p>Delayed cracking in the heat-affected zone beneath a weld, commonly associated with hydrogen and high restraint.</p>
-                </article>
-
-                <!-- 62 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanical</span>
-                        <span class="term-num">62</span>
-                    </div>
-                    <h3>Bolted Joint Failure</h3>
-                    <p>Failure of a bolted connection due to overload, fatigue, preload loss, corrosion, or improper assembly.</p>
-                </article>
-
-                <!-- 63 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanical</span>
-                        <span class="term-num">63</span>
-                    </div>
-                    <h3>Bolt Preload Loss</h3>
-                    <p>Reduction in clamping force of a bolt over time due to relaxation, vibration, thermal cycling, or embedment.</p>
-                </article>
-
-                <!-- 64 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanical</span>
-                        <span class="term-num">64</span>
-                    </div>
-                    <h3>Bearing Failure</h3>
-                    <p>Failure of a bearing caused by overload, misalignment, contamination, inadequate lubrication, or fatigue.</p>
-                </article>
-
-                <!-- 65 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanical</span>
-                        <span class="term-num">65</span>
-                    </div>
-                    <h3>Gear Tooth Failure</h3>
-                    <p>Failure of gear teeth due to bending fatigue, contact fatigue, wear, overload, or misalignment.</p>
-                </article>
-
-                <!-- 66 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanical</span>
-                        <span class="term-num">66</span>
-                    </div>
-                    <h3>Shaft Fatigue Failure</h3>
-                    <p>Crack initiation and growth in rotating shafts caused by cyclic bending, torsion, or misalignment.</p>
-                </article>
-
-                <!-- 67 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanical</span>
-                        <span class="term-num">67</span>
-                    </div>
-                    <h3>Bearing Spalling</h3>
-                    <p>Surface fatigue of bearing races or rolling elements producing pits and flakes that lead to vibration and failure.</p>
-                </article>
-
-                <!-- 68 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanical</span>
-                        <span class="term-num">68</span>
-                    </div>
-                    <h3>Lubrication Failure Analysis</h3>
-                    <p>Investigation of how inadequate, contaminated, or degraded lubricant contributed to wear, overheating, or seizure.</p>
-                </article>
-
-                <!-- 69 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanical</span>
-                        <span class="term-num">69</span>
-                    </div>
-                    <h3>Seal Failure</h3>
-                    <p>Failure of a seal to prevent leakage due to wear, hardening, misalignment, pressure, or chemical incompatibility.</p>
-                </article>
-
-                <!-- 70 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanical</span>
-                        <span class="term-num">70</span>
-                    </div>
-                    <h3>Pressure Vessel Failure</h3>
-                    <p>Rupture or cracking of a pressure vessel caused by overpressure, corrosion, fatigue, or material defects.</p>
-                </article>
-
-                <!-- 71 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanical</span>
-                        <span class="term-num">71</span>
-                    </div>
-                    <h3>Boiler Explosion Investigation</h3>
-                    <p>Forensic analysis of boiler failures involving pressure, water levels, corrosion, or safety valve malfunction.</p>
-                </article>
-
-                <!-- 72 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanical</span>
-                        <span class="term-num">72</span>
-                    </div>
-                    <h3>Piping Failure Analysis</h3>
-                    <p>Investigation of pipe leaks, bursts, or fractures caused by corrosion, vibration, thermal expansion, or support problems.</p>
-                </article>
-
-                <!-- 73 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanical</span>
-                        <span class="term-num">73</span>
-                    </div>
-                    <h3>Pump Cavitation Damage</h3>
-                    <p>Surface pitting and erosion caused by vapor bubbles collapsing on pump components during operation.</p>
-                </article>
-
-                <!-- 74 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanical</span>
-                        <span class="term-num">74</span>
-                    </div>
-                    <h3>Rotating Equipment Vibration Analysis</h3>
-                    <p>Using vibration signatures to diagnose imbalance, misalignment, bearing wear, or resonance in machinery.</p>
-                </article>
-
-                <!-- 75 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanical</span>
-                        <span class="term-num">75</span>
-                    </div>
-                    <h3>Resonant Vibration Failure</h3>
-                    <p>Failure caused when operating frequencies match a structure's natural frequency, amplifying stress and fatigue.</p>
-                </article>
-
-                <!-- 76 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Simulation</span>
-                        <span class="term-num">76</span>
-                    </div>
-                    <h3>Modal Analysis</h3>
-                    <p>A method used to determine a structure's natural frequencies, mode shapes, and damping characteristics.</p>
-                </article>
-
-                <!-- 77 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Mechanics</span>
-                        <span class="term-num">77</span>
-                    </div>
-                    <h3>Shock Loading</h3>
-                    <p>A sudden load application that produces dynamic stresses greater than those from static loading.</p>
-                </article>
-
-                <!-- 78 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Testing</span>
-                        <span class="term-num">78</span>
-                    </div>
-                    <h3>Charpy Impact Testing</h3>
-                    <p>A standardized test measuring a material's resistance to sudden impact and its ductile-to-brittle transition behavior.</p>
-                </article>
-
-                <!-- 79 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Testing</span>
-                        <span class="term-num">79</span>
-                    </div>
-                    <h3>Hardness Testing</h3>
-                    <p>Measurement of a material's resistance to indentation using Rockwell, Brinell, Vickers, or microhardness methods.</p>
-                </article>
-
-                <!-- 80 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Materials</span>
-                        <span class="term-num">80</span>
-                    </div>
-                    <h3>Metallography</h3>
-                    <p>Preparation and microscopic examination of polished metal samples to study microstructure, grain structure, and defects.</p>
-                </article>
-
-                <!-- 81 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Materials</span>
-                        <span class="term-num">81</span>
-                    </div>
-                    <h3>Microstructure Analysis</h3>
-                    <p>Examination of grain size, phase distribution, inclusions, and heat-treatment effects to explain material behavior.</p>
-                </article>
-
-                <!-- 82 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Materials</span>
-                        <span class="term-num">82</span>
-                    </div>
-                    <h3>Grain Size Analysis</h3>
-                    <p>Measurement of grain size to assess material strength, toughness, and processing history.</p>
-                </article>
-
-                <!-- 83 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Materials</span>
-                        <span class="term-num">83</span>
-                    </div>
-                    <h3>Inclusion Analysis</h3>
-                    <p>Identification of non-metallic inclusions that can initiate cracks or reduce fatigue life.</p>
-                </article>
-
-                <!-- 84 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Analysis</span>
-                        <span class="term-num">84</span>
-                    </div>
-                    <h3>X-Ray Fluorescence (XRF)</h3>
-                    <p>A rapid elemental analysis technique used to identify alloy composition and verify material specifications.</p>
-                </article>
-
-                <!-- 85 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Analysis</span>
-                        <span class="term-num">85</span>
-                    </div>
-                    <h3>Energy-Dispersive X-ray Spectroscopy (EDS)</h3>
-                    <p>A microanalysis method used with SEM to identify elemental composition of particles, corrosion products, or fracture surfaces.</p>
-                </article>
-
-                <!-- 86 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Analysis</span>
-                        <span class="term-num">86</span>
-                    </div>
-                    <h3>X-Ray Diffraction (XRD)</h3>
-                    <p>A technique used to identify crystalline phases, residual stress, and corrosion products in materials.</p>
-                </article>
-
-                <!-- 87 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Analysis</span>
-                        <span class="term-num">87</span>
-                    </div>
-                    <h3>Fourier Transform Infrared Spectroscopy (FTIR)</h3>
-                    <p>A technique used to identify organic compounds, polymers, adhesives, and residues in forensic investigations.</p>
-                </article>
-
-                <!-- 88 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Analysis</span>
-                        <span class="term-num">88</span>
-                    </div>
-                    <h3>Differential Scanning Calorimetry (DSC)</h3>
-                    <p>A thermal analysis method used to study phase transitions, melting, curing, and degradation of materials.</p>
-                </article>
-
-                <!-- 89 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">NDT</span>
-                        <span class="term-num">89</span>
-                    </div>
-                    <h3>Ultrasonic Testing (UT)</h3>
-                    <p>A non-destructive method using high-frequency sound waves to detect internal flaws, cracks, and thickness changes.</p>
-                </article>
-
-                <!-- 90 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">NDT</span>
-                        <span class="term-num">90</span>
-                    </div>
-                    <h3>Radiographic Testing (RT)</h3>
-                    <p>Use of X-rays or gamma rays to inspect internal structures, welds, and hidden defects.</p>
-                </article>
-
-                <!-- 91 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">NDT</span>
-                        <span class="term-num">91</span>
-                    </div>
-                    <h3>Magnetic Particle Testing (MT)</h3>
-                    <p>A method for detecting surface and near-surface cracks in ferromagnetic materials using magnetic fields and particles.</p>
-                </article>
-
-                <!-- 92 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">NDT</span>
-                        <span class="term-num">92</span>
-                    </div>
-                    <h3>Dye Penetrant Testing (PT)</h3>
-                    <p>A method for detecting surface-breaking cracks in non-porous materials using a visible or fluorescent dye.</p>
-                </article>
-
-                <!-- 93 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">NDT</span>
-                        <span class="term-num">93</span>
-                    </div>
-                    <h3>Eddy Current Testing</h3>
-                    <p>An electromagnetic inspection method used to detect surface cracks and conductivity changes in conductive materials.</p>
-                </article>
-
-                <!-- 94 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">NDT</span>
-                        <span class="term-num">94</span>
-                    </div>
-                    <h3>Acoustic Emission Testing</h3>
-                    <p>Monitoring transient elastic waves released by active cracks or defects under load.</p>
-                </article>
-
-                <!-- 95 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">NDT</span>
-                        <span class="term-num">95</span>
-                    </div>
-                    <h3>Ground Penetrating Radar (GPR)</h3>
-                    <p>A geophysical method using radar pulses to image subsurface structures, voids, and buried objects.</p>
-                </article>
-
-                <!-- 96 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Documentation</span>
-                        <span class="term-num">96</span>
-                    </div>
-                    <h3>LiDAR Scene Scanning</h3>
-                    <p>Three-dimensional laser scanning used to capture precise measurements and geometry of accident or failure scenes.</p>
-                </article>
-
-                <!-- 97 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Documentation</span>
-                        <span class="term-num">97</span>
-                    </div>
-                    <h3>Photogrammetry</h3>
-                    <p>The science of extracting accurate 3D measurements from photographs for scene reconstruction and damage mapping.</p>
-                </article>
-
-                <!-- 98 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Aviation</span>
-                        <span class="term-num">98</span>
-                    </div>
-                    <h3>UAV/Drone Accident Investigation</h3>
-                    <p>Analysis of unmanned aerial vehicle failures involving propulsion, batteries, control systems, or operator error.</p>
-                </article>
-
-                <!-- 99 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Traffic</span>
-                        <span class="term-num">99</span>
-                    </div>
-                    <h3>Crash Pulse Analysis</h3>
-                    <p>Study of the acceleration-time history during a vehicle collision to understand occupant loading and damage.</p>
-                </article>
-
-                <!-- 100 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Traffic</span>
-                        <span class="term-num">100</span>
-                    </div>
-                    <h3>Delta-V</h3>
-                    <p>The change in velocity experienced by a vehicle during a crash, used as a measure of crash severity.</p>
-                </article>
-
-                <!-- 101 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Traffic</span>
-                        <span class="term-num">101</span>
-                    </div>
-                    <h3>Coefficient of Friction</h3>
-                    <p>A value describing the grip between tires and road surface, used in speed and stopping-distance calculations.</p>
-                </article>
-
-                <!-- 102 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Traffic</span>
-                        <span class="term-num">102</span>
-                    </div>
-                    <h3>Skid Mark Analysis</h3>
-                    <p>Measurement and interpretation of tire skid marks to estimate pre-braking speed and driver actions.</p>
-                </article>
-
-                <!-- 103 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Traffic</span>
-                        <span class="term-num">103</span>
-                    </div>
-                    <h3>Critical Speed Formula</h3>
-                    <p>A reconstruction formula using yaw marks, radius, and friction to estimate vehicle speed through a curve.</p>
-                </article>
-
-                <!-- 104 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Traffic</span>
-                        <span class="term-num">104</span>
-                    </div>
-                    <h3>Yaw Mark Analysis</h3>
-                    <p>Study of curved tire marks left during loss of control to determine speed and vehicle path.</p>
-                </article>
-
-                <!-- 105 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Traffic</span>
-                        <span class="term-num">105</span>
-                    </div>
-                    <h3>Momentum Analysis</h3>
-                    <p>A collision reconstruction method using conservation of momentum to calculate pre- and post-impact velocities.</p>
-                </article>
-
-                <!-- 106 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Traffic</span>
-                        <span class="term-num">106</span>
-                    </div>
-                    <h3>Occupant Kinematics</h3>
-                    <p>The motion and injury mechanisms of vehicle occupants during a crash.</p>
-                </article>
-
-                <!-- 107 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Automotive</span>
-                        <span class="term-num">107</span>
-                    </div>
-                    <h3>Restraint System Analysis</h3>
-                    <p>Investigation of seatbelts, airbags, and child restraints to determine their role in injury prevention or failure.</p>
-                </article>
-
-                <!-- 108 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Automotive</span>
-                        <span class="term-num">108</span>
-                    </div>
-                    <h3>Airbag Control Module (ACM)</h3>
-                    <p>Electronic module that records crash data and controls airbag deployment; a key source of crash evidence.</p>
-                </article>
-
-                <!-- 109 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Automotive</span>
-                        <span class="term-num">109</span>
-                    </div>
-                    <h3>Seatbelt Evidence Analysis</h3>
-                    <p>Examination of belt marks, buckle data, and webbing damage to determine belt use during a crash.</p>
-                </article>
-
-                <!-- 110 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Traffic</span>
-                        <span class="term-num">110</span>
-                    </div>
-                    <h3>Rollover Analysis</h3>
-                    <p>Investigation of vehicle rollover mechanics, stability, roof crush, and occupant ejection.</p>
-                </article>
-
-                <!-- 111 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Automotive</span>
-                        <span class="term-num">111</span>
-                    </div>
-                    <h3>Tire Failure Analysis</h3>
-                    <p>Examination of tire damage to determine whether failure resulted from defect, overload, underinflation, or road hazard.</p>
-                </article>
-
-                <!-- 112 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Automotive</span>
-                        <span class="term-num">112</span>
-                    </div>
-                    <h3>Brake Failure Analysis</h3>
-                    <p>Investigation of brake components, fluid, and system performance to identify mechanical or maintenance causes.</p>
-                </article>
-
-                <!-- 113 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Automotive</span>
-                        <span class="term-num">113</span>
-                    </div>
-                    <h3>Steering System Failure</h3>
-                    <p>Analysis of steering linkage, hydraulics, or electronic systems that may have contributed to loss of control.</p>
-                </article>
-
-                <!-- 114 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Fire</span>
-                        <span class="term-num">114</span>
-                    </div>
-                    <h3>Arc Mapping</h3>
-                    <p>A technique that maps electrical arcing damage on conductors to help determine the area of fire origin.</p>
-                </article>
-
-                <!-- 115 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Fire</span>
-                        <span class="term-num">115</span>
-                    </div>
-                    <h3>Arc Beading</h3>
-                    <p>Molten metal beads formed by electrical arcing; used as evidence of electrical activity during a fire.</p>
-                </article>
-
-                <!-- 116 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Electrical</span>
-                        <span class="term-num">116</span>
-                    </div>
-                    <h3>Short Circuit Analysis</h3>
-                    <p>Investigation of unintended electrical paths that caused overheating, arcing, or fire.</p>
-                </article>
-
-                <!-- 117 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Electrical</span>
-                        <span class="term-num">117</span>
-                    </div>
-                    <h3>Battery Thermal Runaway</h3>
-                    <p>A self-accelerating overheating reaction in lithium-ion batteries that can lead to fire or explosion.</p>
-                </article>
-
-                <!-- 118 -->
-                <article class="term-card">
-                    <div class="term-card-top">
-                        <span class="term-tag">Fire & Explosion</span>
-                        <span class="term-num">118</span>
-                    </div>
-                    <h3>Gas Leak Investigation</h3>
-                    <p>Analysis of gas systems, piping, appliances, and detection evidence to determine leak sources and ignition causes.</p>
-                </article>
-
-            </div>
-
-            <div class="no-results" id="no-results">No matching forensic engineering terms found. Try another keyword.</div>
-        </section>
-
-        <!-- DIGITAL FORENSICS — linked card -->
-        <section id="digital-forensics" class="branch-panel">
-            <div class="branch-header" style="border-bottom-color:#b9d8ff;">
-                <h2 style="color:#0b1f3a;">Digital Forensics</h2>
-                <span class="part-pill" style="background:#4DA3FF; box-shadow:0 4px 12px rgba(77,163,255,.35);">200 Terms · Ice Blue</span>
-            </div>
-            <div class="coming-soon-box" style="background:#f4f9ff; border-color:#7bb8ff;">
-                <h3 style="color:#0b1f3a;">Digital Forensics Glossary</h3>
-                <p style="color:#355070;">
-                    Read 200 essential digital forensic terms vertically—foundations, process, acquisition,
-                    storage, analysis, network and cloud, mobile, anti-forensics, legal standards, and reporting.
-                </p>
-                <a href="digital-forensics.html" class="btn" style="background:#4DA3FF; color:#0A2540; font-weight:700;">
-                    Open Digital Forensics Glossary &rarr;
+                    <p>Failure analysis, fractography, fatigue, structural collapse, crash reconstruction, EDR, arc mapping, and materials forensics.</p>
+                    <span class="hub-cta">Open Forensic Engineering Glossary →</span>
                 </a>
+
+                <!-- Digital Forensics -->
+                <a href="digital-forensics.html" class="hub-card is-digital">
+                    <div class="hub-card-top">
+                        <span class="hub-tag">Ice Blue · 200 Terms</span>
+                        <span class="hub-count">02</span>
+                    </div>
+                    <h3>Digital Forensics</h3>
+                    <p>Evidence acquisition, storage and file systems, memory forensics, network and cloud, mobile, anti-forensics, legal standards, and reporting.</p>
+                    <span class="hub-cta">Open Digital Forensics Glossary →</span>
+                </a>
+
+                <!-- Crime Scene Investigation -->
+                <a href="crime-scene.html" class="hub-card is-csi">
+                    <div class="hub-card-top">
+                        <span class="hub-tag">Azure · 100 Terms</span>
+                        <span class="hub-count">03</span>
+                    </div>
+                    <h3>Crime Scene Investigation</h3>
+                    <p>First response, scene documentation, search patterns, trace evidence, DNA collection, impressions, ballistics, and courtroom admissibility.</p>
+                    <span class="hub-cta">Open Crime Scene Glossary →</span>
+                </a>
+
+                <!-- Lab Techniques & Instrumentation -->
+                <a href="lab_techniques_Instrumentation.html" class="hub-card is-lab">
+                    <div class="hub-card-top">
+                        <span class="hub-tag">Deep Purple · 200 Terms</span>
+                        <span class="hub-count">04</span>
+                    </div>
+                    <h3>Forensic Lab Techniques &amp; Instrumentation</h3>
+                    <p>Spectroscopy, chromatography, microscopy, molecular biology, toxicology, forensic chemistry, trace evidence, and QA/QC terms.</p>
+                    <span class="hub-cta">Open Lab Techniques Glossary →</span>
+                </a>
+
+                <!-- Data Science & Bioinformatics -->
+                <a href="data-science-terminologies.html" class="hub-card is-digital">
+                    <div class="hub-card-top">
+                        <span class="hub-tag">100 Terms</span>
+                        <span class="hub-count">05</span>
+                    </div>
+                    <h3>Data Science &amp; Bioinformatics</h3>
+                    <p>Python, statistics, machine learning, data pipelines, MLOps, and bioinformatics core terminology.</p>
+                    <span class="hub-cta">Open Data Science Glossary →</span>
+                </a>
+
             </div>
         </section>
 
+        <!-- COMING SOON PANELS -->
         <section id="forensic-pathology" class="branch-panel">
             <div class="branch-header">
                 <h2>Forensic Pathology</h2>
@@ -1678,23 +501,6 @@
                 <h3>Forensic Pathology Terminologies</h3>
                 <p>Post-mortem interval, cause vs. manner of death, rigor mortis, and autopsy terminology will be added here.</p>
                 <a href="forensicbranches.html#forensic-pathology" class="btn btn-outline-navy">Explore Forensic Pathology Branch</a>
-            </div>
-        </section>
-
-        <section id="crime-scene" class="branch-panel">
-            <div class="branch-header" style="border-bottom-color:#bfe0ff;">
-                <h2 style="color:#0b1f3a;">Crime Scene Investigation</h2>
-                <span class="part-pill" style="background:#007FFF; box-shadow:0 4px 12px rgba(0,127,255,.35);">100 Terms · Electric Azure</span>
-            </div>
-            <div class="coming-soon-box" style="background:#f4f9ff; border-color:#7bb8ff;">
-                <h3 style="color:#0b1f3a;">Crime Scene Investigation Glossary</h3>
-                <p style="color:#355070;">
-                    Read 100 essential CSI terms vertically—first response, documentation, search patterns,
-                    trace evidence, DNA, impressions, ballistics, death investigation, and courtroom admissibility.
-                </p>
-                <a href="crime-scene.html" class="btn" style="background:#007FFF; color:#fff;">
-                    Open Crime Scene Glossary &rarr;
-                </a>
             </div>
         </section>
 
@@ -1736,7 +542,7 @@
 
         <section id="forensic-biology" class="branch-panel">
             <div class="branch-header">
-                <h2>Forensic Biology & DNA</h2>
+                <h2>Forensic Biology &amp; DNA</h2>
                 <span class="part-pill">Coming Soon</span>
             </div>
             <div class="coming-soon-box">
@@ -1770,23 +576,9 @@
             </div>
         </section>
 
-        <section id="data-science" class="branch-panel">
-            <div class="branch-header">
-                <h2>Data Science & Bioinformatics</h2>
-                <span class="part-pill">100 Terms</span>
-            </div>
-            <div class="coming-soon-box">
-                <h3>Data Science & Bioinformatics Terminologies</h3>
-                <p>Explore 100 essential terms in data science, Python, machine learning, statistics, and MLOps.</p>
-                <a href="data-science-terminologies.html" class="btn btn-orange">
-                    Open Data Science Glossary &rarr;
-                </a>
-            </div>
-        </section>
-
     </main>
 
-    <!-- Dark Footer Section -->
+    <!-- Dark Footer Section (unchanged from your original) -->
     <footer class="site-footer">
         <div class="container">
             <div class="footer-top">
@@ -1799,7 +591,6 @@
                         We connect students with resources, knowledge, and opportunities
                         to bridge the gap between university and the professional world.
                     </p>
-
                     <div class="footer-socials">
                         <a href="https://wa.me/254714637744" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
                         <a href="https://whatsapp.com/channel/0029VbE1vyG8F2pDHZdVBX3q" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a>
@@ -1812,40 +603,33 @@
                         <a href="mailto:forensicconnect@outlook.com">Email Us</a>
                     </div>
                 </div>
-
                 <div class="footer-newsletter">
                     <h3>Stay in the loop</h3>
-                    <p>
-                        Join our growing community. Get the latest articles,
-                        field insights, and event updates directly in your inbox.
-                    </p>
+                    <p>Join our growing community. Get the latest articles, field insights, and event updates directly in your inbox.</p>
                     <form class="newsletter-form" id="newsletter-form">
                         <input type="email" placeholder="Email address" required>
                         <button type="submit" class="btn btn-orange">Subscribe</button>
                     </form>
                 </div>
             </div>
-
             <div class="footer-links">
                 <div class="footer-col">
                     <h4>Explore Fields</h4>
-                    <a href="explore-fields.html#biological">Biological & DNA</a>
-                    <a href="explore-fields.html#chemical">Chemical & Toxicology</a>
-                    <a href="explore-fields.html#digital">Digital & Cyber</a>
-                    <a href="explore-fields.html#crime-scene">Crime Scene & Field</a>
-                    <a href="explore-fields.html#medical">Medical & Behavioral</a>
-                    <a href="explore-fields.html#financial">Financial & Legal</a>
+                    <a href="explore-fields.html#biological">Biological &amp; DNA</a>
+                    <a href="explore-fields.html#chemical">Chemical &amp; Toxicology</a>
+                    <a href="explore-fields.html#digital">Digital &amp; Cyber</a>
+                    <a href="explore-fields.html#crime-scene">Crime Scene &amp; Field</a>
+                    <a href="explore-fields.html#medical">Medical &amp; Behavioral</a>
+                    <a href="explore-fields.html#financial">Financial &amp; Legal</a>
                     <a href="explore-fields.html" class="view-all-link">View All 30+ Careers &rarr;</a>
                 </div>
-
                 <div class="footer-col">
-                    <h4>Learn & Connect</h4>
-                    <a href="article.html">Articles & Guides</a>
-                    <a href="webinars.html">Webinars & Talks</a>
+                    <h4>Learn &amp; Connect</h4>
+                    <a href="article.html">Articles &amp; Guides</a>
+                    <a href="webinars.html">Webinars &amp; Talks</a>
                     <a href="#" class="js-link" data-name="Events calendar">Events Calendar</a>
                     <a href="#" class="js-link" data-name="Institution directory">African Institutions</a>
                 </div>
-
                 <div class="footer-col">
                     <h4>Community</h4>
                     <a href="about.html">About Us</a>
@@ -1854,7 +638,6 @@
                     <a href="#connect">Join the Network</a>
                 </div>
             </div>
-
             <div class="footer-bottom-grid">
                 <div class="footer-faq">
                     <h4>Frequently asked</h4>
@@ -1871,20 +654,15 @@
                         <p>Yes, we are always looking for insights from the field.</p>
                     </details>
                 </div>
-
                 <div class="footer-contact">
                     <h4>Contact</h4>
-                    <p>
-                        Forensic Connect<br>
-                        forensicconnect@outlook.com
-                    </p>
+                    <p>Forensic Connect<br>forensicconnect@outlook.com</p>
                     <div class="contact-buttons">
                         <a href="contact.html" class="btn btn-outline">Contact us</a>
                         <a href="resources.html" class="btn btn-green">Access Resource Library</a>
                     </div>
                 </div>
             </div>
-
             <div class="footer-bottom-bar">
                 <div class="footer-copyright-text">
                     &copy; 2026 Forensic Connect. All rights reserved. Connecting Dots, Elevating Science.
@@ -1900,89 +678,47 @@
     </footer>
 
     <script src="script.js"></script>
-
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const tabs = document.querySelectorAll('.branch-tab');
             const panels = document.querySelectorAll('.branch-panel');
-            const searchInput = document.getElementById('term-search');
-            const engineeringCards = document.querySelectorAll('#engineering-grid .term-card');
-            const noResults = document.getElementById('no-results');
+            const hubSearch = document.getElementById('hub-search');
+            const hubCards = document.querySelectorAll('#hub-grid .hub-card');
+            const hubGrid = document.getElementById('hub-grid');
 
-            function activateBranch(targetId) {
+            function activatePanel(targetId) {
+                const panel = document.getElementById(targetId);
+                if (!panel) return;
                 tabs.forEach(tab => {
-                    tab.classList.toggle('active', tab.dataset.target === targetId);
+                    tab.classList.toggle('active', tab.getAttribute('href') === '#' + targetId);
                 });
-                panels.forEach(panel => {
-                    panel.classList.toggle('active', panel.id === targetId);
+                panels.forEach(p => {
+                    p.classList.toggle('active', p.id === targetId);
                 });
-
-                if (searchInput) {
-                    searchInput.value = '';
-                    filterEngineering('');
-                }
-
-                if (history.replaceState) {
-                    history.replaceState(null, null, '#' + targetId);
-                }
             }
 
             tabs.forEach(tab => {
-                tab.addEventListener('click', (e) => {
-                    // Let external tabs open their own pages normally
-                    if (tab.dataset.external === 'true') {
-                        return;
-                    }
-                    e.preventDefault();
-                    activateBranch(tab.dataset.target);
-                });
+                const href = tab.getAttribute('href') || '';
+                if (href.startsWith('#')) {
+                    tab.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        activatePanel(href.slice(1));
+                        if (history.replaceState) history.replaceState(null, null, href);
+                    });
+                }
             });
 
-            function openFromHash() {
-                const hash = window.location.hash.replace('#', '');
-                if (hash === 'crime-scene') {
-                    window.location.replace('crime-scene.html');
-                    return;
-                }
-                if (hash === 'digital-forensics') {
-                    window.location.replace('digital-forensics.html');
-                    return;
-                }
-                if (hash && document.getElementById(hash)) {
-                    const isPanel = Array.from(panels).some(p => p.id === hash);
-                    if (isPanel) activateBranch(hash);
-                }
-            }
-
-            window.addEventListener('hashchange', openFromHash);
-            openFromHash();
-
-            function filterEngineering(query) {
-                const q = query.trim().toLowerCase();
-                let visibleCount = 0;
-
-                engineeringCards.forEach(card => {
-                    const text = card.textContent.toLowerCase();
-                    if (!q || text.includes(q)) {
-                        card.style.display = '';
-                        visibleCount++;
-                    } else {
-                        card.style.display = 'none';
+            if (hubSearch) {
+                hubSearch.addEventListener('input', (e) => {
+                    const q = e.target.value.trim().toLowerCase();
+                    hubCards.forEach(card => {
+                        const match = !q || card.textContent.toLowerCase().includes(q);
+                        card.style.display = match ? '' : 'none';
+                    });
+                    if (hubGrid) {
+                        const anyVisible = Array.from(hubCards).some(c => c.style.display !== 'none');
+                        hubGrid.style.display = anyVisible ? '' : 'none';
                     }
-                });
-
-                if (noResults) {
-                    noResults.style.display = visibleCount === 0 ? 'block' : 'none';
-                }
-            }
-
-            if (searchInput) {
-                searchInput.addEventListener('input', (e) => {
-                    const engineeringTab = document.querySelector('.branch-tab[data-target="forensic-engineering"]');
-                    if (engineeringTab && !engineeringTab.classList.contains('active')) {
-                        activateBranch('forensic-engineering');
-                    }
-                    filterEngineering(e.target.value);
                 });
             }
         });

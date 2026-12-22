@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self';">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forensic Engineering Glossary - Forensic Connect</title>
+    <meta name="description" content="Forensic Engineering Terminologies 101 by Forensic Connect. 118 essential forensic engineering terms for students and practitioners.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           FORENSIC ENGINEERING — DEEP TEAL & MINT
+           #062826 / #0B3B38 / #0F766E / #14B8A6
+           ========================================================= */
+        :root {
+            --df-bg: #062826;
+            --df-surface: #0B3B38;
+            --df-surface-2: #104F4A;
+            --df-border: #1B6B63;
+            --df-border-soft: #145852;
+
+            --df-ink: #EFFBF8;
+            --df-ink-soft: #CDEFE9;
+            --df-muted: #93C9C0;
+
+            --df-accent: #14B8A6;
+            --df-accent-bright: #5EEAD4;
+            --df-accent-deep: #0F766E;
+            --df-accent-soft: rgba(20, 184, 166, 0.12);
+            --df-accent-border: rgba(20, 184, 166, 0.38);
+
+            --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+            --df-topbar-h: 56px;
+        }
+
+        * { box-sizing: border-box; }
+        html, body {
+            margin: 0; padding: 0;
+            background: var(--df-bg);
+            color: var(--df-ink);
+            font-family: var(--font-body);
+        }
+        .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+        /* Top Bar */
+        .df-topbar {
+            position: sticky; top: 0; z-index: 60;
+            background: rgba(6, 40, 38, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--df-border);
+        }
+        .df-topbar__inner {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 16px; min-height: 56px;
+        }
+        .df-topbar__nav { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+        .df-home-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 10px; border-radius: 8px;
+            border: 1px solid var(--df-border);
+            background: var(--df-surface-2);
+            color: var(--df-accent-bright);
+            font-size: 0.78rem; font-weight: 600;
+            text-decoration: none; white-space: nowrap;
+            transition: background .15s, border-color .15s;
+        }
+        .df-home-link:hover { background: var(--df-accent-soft); border-color: var(--df-accent); }
+        .df-topbar__title {
+            font-family: var(--font-display); font-size: 1.05rem; font-weight: 700;
+            letter-spacing: -0.01em; color: var(--df-ink); margin: 0;
+            text-align: center; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .df-topbar__spacer { width: 180px; flex: 0 0 auto; }
+
+        /* Toolbar */
+        .df-toolbar {
+            position: sticky; top: var(--df-topbar-h); z-index: 40;
+            background: rgba(6, 40, 38, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--df-border);
+            border-radius: 12px;
+            padding: 8px 12px;
+            margin: 14px 0 16px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+        }
+        .df-search-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+        .df-search-wrap { position: relative; flex: 1 1 300px; display: flex; align-items: center; }
+        .df-search-wrap svg {
+            position: absolute; left: 13px; width: 16px; height: 16px;
+            color: var(--df-accent); pointer-events: none;
+        }
+        .df-search-wrap input {
+            width: 100%; padding: 7px 34px 7px 34px;
+            border: 1.5px solid var(--df-border); border-radius: 10px;
+            background: var(--df-surface-2); color: var(--df-ink);
+            font-family: inherit; font-size: 0.84rem; outline: none;
+            transition: border-color .16s, box-shadow .16s;
+        }
+        .df-search-wrap input::placeholder { color: var(--df-muted); }
+        .df-search-wrap input:focus {
+            border-color: var(--df-accent);
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.18);
+        }
+        .df-clear-btn {
+            position: absolute; right: 8px; padding: 4px 9px; border-radius: 999px;
+            font-size: 0.72rem; font-weight: 700; color: #FCA5A5;
+            background: rgba(239, 68, 68, 0.18); border: none; cursor: pointer; display: none;
+        }
+        .df-clear-btn.is-visible { display: inline-block; }
+        .df-count { font-size: 0.78rem; font-weight: 600; color: var(--df-muted); white-space: nowrap; }
+        .df-count strong { color: var(--df-accent-bright); }
+
+        .df-filter-chips {
+            display: flex; flex-wrap: nowrap; overflow-x: auto;
+            -webkit-overflow-scrolling: touch; scrollbar-width: none;
+            gap: 5px; margin-top: 8px; padding-top: 8px;
+            border-top: 1px solid var(--df-border-soft);
+        }
+        .df-filter-chips::-webkit-scrollbar { display: none; }
+        .df-chip {
+            padding: 4px 10px; border-radius: 999px;
+            border: 1px solid var(--df-border);
+            background: var(--df-surface-2); color: var(--df-ink-soft);
+            font-size: 0.72rem; font-weight: 600; cursor: pointer;
+            transition: all .15s; white-space: nowrap;
+        }
+        .df-chip:hover { border-color: var(--df-accent); color: var(--df-accent-bright); }
+        .df-chip.is-active {
+            background: var(--df-accent); border-color: var(--df-accent); color: #062826;
+        }
+
+        /* Two-column layout */
+        .df-layout {
+            display: grid; grid-template-columns: 220px minmax(0, 1fr);
+            gap: 24px; align-items: start; padding-bottom: 48px;
+        }
+        .df-sidebar { position: sticky; top: calc(var(--df-topbar-h) + 106px); }
+        .df-sidebar__label {
+            font-size: 0.66rem; font-weight: 800; letter-spacing: 0.14em;
+            text-transform: uppercase; color: var(--df-accent); margin-bottom: 8px;
+        }
+        .df-toc {
+            display: grid; gap: 2px;
+            border-left: 2px solid var(--df-border); padding-left: 10px;
+        }
+        .df-toc a {
+            display: flex; justify-content: space-between; align-items: baseline;
+            gap: 8px; padding: 5px 7px; border-radius: 7px;
+            font-size: 0.76rem; color: var(--df-muted);
+            text-decoration: none; transition: background .14s, color .14s;
+        }
+        .df-toc a:hover { background: var(--df-accent-soft); color: var(--df-accent-bright); }
+        .df-toc a.is-active {
+            background: var(--df-accent-soft); color: var(--df-accent-bright); font-weight: 700;
+        }
+        .df-toc__n { font-family: var(--font-mono); font-size: 0.66rem; color: #5E8F88; }
+        .df-toc a.is-active .df-toc__n { color: var(--df-accent); }
+
+        /* Stream */
+        .df-stream {
+            background: var(--df-surface);
+            border: 1px solid var(--df-border);
+            border-radius: 16px;
+            padding: 4px 24px 22px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+        .df-section {
+            padding-top: 22px;
+            scroll-margin-top: calc(var(--df-topbar-h) + 62px);
+        }
+        .df-section:first-child { padding-top: 12px; }
+        .df-section__head {
+            display: flex; align-items: baseline; gap: 10px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--df-accent);
+            margin-bottom: 4px;
+        }
+        .df-section__num {
+            font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600;
+            color: var(--df-accent-bright); flex-shrink: 0;
+        }
+        .df-section__title {
+            font-family: var(--font-display); font-size: 1.02rem; font-weight: 700;
+            letter-spacing: -0.01em; color: var(--df-ink); margin: 0;
+        }
+        .df-section__sub {
+            font-size: 0.74rem; color: var(--df-muted);
+            margin-left: auto; white-space: nowrap;
+        }
+
+        /* Term row */
+        .df-term {
+            display: grid; grid-template-columns: 38px minmax(0, 1fr);
+            gap: 10px; padding: 13px 8px 13px 6px;
+            border-bottom: 1px solid var(--df-border-soft);
+            scroll-margin-top: calc(var(--df-topbar-h) + 68px);
+            border-left: 3px solid transparent;
+            transition: background .16s, border-left-color .16s;
+        }
+        .df-term:last-child { border-bottom: none; }
+        .df-term:hover {
+            background: rgba(20, 184, 166, 0.05);
+            border-left-color: var(--df-accent);
+        }
+        .df-term:target {
+            background: var(--df-accent-soft);
+            border-left-color: var(--df-accent);
+        }
+        .df-term__num {
+            font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
+            color: var(--df-accent); padding-top: 3px; letter-spacing: 0.02em; user-select: none;
+        }
+        .df-term__title-row {
+            display: flex; flex-wrap: wrap; align-items: baseline;
+            gap: 6px; margin-bottom: 3px;
+        }
+        .df-term__title {
+            font-family: var(--font-display); font-size: 0.92rem; font-weight: 600;
+            color: var(--df-ink); margin: 0; line-height: 1.35;
+        }
+        .df-term__tag {
+            font-family: var(--font-body); font-size: 0.68rem; font-weight: 500;
+            color: var(--df-muted); background: none; border: none; padding: 0;
+        }
+        .df-term__tag::before { content: "· "; color: var(--df-accent-deep); }
+        .df-term__def {
+            margin: 0; font-size: 0.84rem; line-height: 1.55;
+            color: var(--df-ink-soft);
+        }
+
+        /* Empty state */
+        .df-empty {
+            display: none; text-align: center; padding: 40px 20px;
+            color: var(--df-muted); border: 1px dashed var(--df-border);
+            border-radius: 12px; margin: 20px 0; background: var(--df-surface-2);
+        }
+        .df-empty.is-visible { display: block; }
+        .df-empty h3 {
+            color: var(--df-ink); font-family: var(--font-display);
+            font-size: 0.98rem; font-weight: 600; margin-bottom: 6px;
+        }
+
+        /* Footer nav */
+        .df-footer-nav {
+            display: flex; flex-wrap: wrap; align-items: center;
+            justify-content: space-between; gap: 12px;
+            margin-top: 24px; padding-top: 16px;
+            border-top: 2px solid var(--df-border);
+        }
+        .df-btn-primary {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 9px 16px; border-radius: 999px;
+            background: var(--df-accent); color: #062826;
+            font-size: 0.82rem; font-weight: 700;
+            text-decoration: none;
+            transition: background .15s, transform .15s, box-shadow .15s;
+        }
+        .df-btn-primary:hover {
+            background: var(--df-accent-bright);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(20, 184, 166, 0.35);
+        }
+        .df-btn-ghost {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 14px; border-radius: 999px;
+            border: 1.5px solid var(--df-accent-border);
+            color: var(--df-accent-bright);
+            font-size: 0.8rem; font-weight: 600;
+            text-decoration: none;
+            transition: background .15s, border-color .15s;
+        }
+        .df-btn-ghost:hover { background: var(--df-accent-soft); border-color: var(--df-accent); }
+
+        /* References */
+        .df-references {
+            margin-top: 28px; padding: 20px 22px 18px;
+            background: var(--df-surface-2);
+            border: 1px solid var(--df-border);
+            border-left: 3px solid var(--df-accent);
+            border-radius: 12px;
+        }
+        .df-references h2 {
+            font-family: var(--font-display); font-size: 0.98rem; font-weight: 700;
+            color: var(--df-ink); margin: 0 0 4px; letter-spacing: -0.01em;
+        }
+        .df-references__sub { font-size: 0.74rem; color: var(--df-muted); margin: 0 0 14px; }
+        .df-references ol { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+        .df-references li {
+            font-size: 0.8rem; line-height: 1.55; color: var(--df-ink-soft);
+        }
+        .df-references li em {
+            color: var(--df-accent-bright); font-style: normal; font-weight: 600;
+        }
+        .df-references li span.df-ref-note {
+            display: block; font-size: 0.72rem; color: var(--df-muted); margin-top: 2px;
+        }
+
+        /* Back to top */
+        .df-top-btn {
+            position: fixed; right: 22px; bottom: 22px;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: var(--df-accent); color: #062826;
+            display: grid; place-items: center;
+            box-shadow: 0 8px 22px rgba(20, 184, 166, 0.4);
+            border: none; cursor: pointer;
+            opacity: 0; pointer-events: none;
+            transition: opacity .2s, transform .2s; z-index: 50;
+        }
+        .df-top-btn.is-visible { opacity: 1; pointer-events: auto; }
+        .df-top-btn:hover { transform: translateY(-2px); }
+
+        @media (max-width: 960px) {
+            .df-layout { grid-template-columns: 1fr; }
+            .df-sidebar { position: static; order: 2; top: auto; }
+            .df-toc {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                display: grid; border-left: none; padding-left: 0;
+            }
+            .df-toolbar { position: static; }
+        }
+        @media (max-width: 600px) {
+            .df-stream { padding: 4px 14px 18px; }
+            .df-term { grid-template-columns: 30px minmax(0, 1fr); gap: 8px; padding: 11px 4px; }
+            .df-section__sub { display: none; }
+            .df-topbar__title { font-size: 0.95rem; }
+            .df-topbar__spacer { display: none; }
+            .df-topbar__nav { gap: 6px; }
+            .df-home-link { font-size: 0.72rem; padding: 5px 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="df-topbar">
+        <div class="container df-topbar__inner">
+            <div class="df-topbar__nav">
+                <a href="index.html" class="df-home-link">&larr; Home</a>
+                <a href="terminologies.html" class="df-home-link">&larr; Terminologies 101</a>
+            </div>
+            <h1 class="df-topbar__title">Forensic Engineering Glossary</h1>
+            <span class="df-topbar__spacer" aria-hidden="true"></span>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="df-toolbar" aria-label="Glossary controls">
+            <div class="df-search-row">
+                <div class="df-search-wrap">
+                    <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="search" id="df-search" placeholder="Search 118 forensic engineering terms (e.g., fatigue, fractography, EDR, arc mapping)..." aria-label="Search forensic engineering terms">
+                    <button type="button" class="df-clear-btn" id="df-clear">Clear</button>
+                </div>
+                <div class="df-count" id="df-count">Showing <strong>118</strong> of 118 terms</div>
+            </div>
+
+            <div class="df-filter-chips" id="df-chips">
+                <button type="button" class="df-chip is-active" data-filter="all">All 118</button>
+                <button type="button" class="df-chip" data-filter="methodology">Methodology &amp; Analysis</button>
+                <button type="button" class="df-chip" data-filter="materials">Materials &amp; Fracture</button>
+                <button type="button" class="df-chip" data-filter="mechanics">Mechanics &amp; Stress</button>
+                <button type="button" class="df-chip" data-filter="structural">Structural &amp; Mechanical</button>
+                <button type="button" class="df-chip" data-filter="traffic">Traffic &amp; Automotive</button>
+                <button type="button" class="df-chip" data-filter="fire">Fire, Electrical &amp; Explosion</button>
+                <button type="button" class="df-chip" data-filter="testing">Testing &amp; NDT</button>
+                <button type="button" class="df-chip" data-filter="corrosion">Corrosion &amp; Welding</button>
+            </div>
+        </section>
+
+        <div class="df-layout">
+            <aside class="df-sidebar" aria-label="Glossary sections">
+                <div class="df-sidebar__label">Jump to section</div>
+                <nav class="df-toc" id="df-toc">
+                    <a href="#sec-methodology" class="is-active"><span>Methodology &amp; Analysis</span><span class="df-toc__n">01–23</span></a>
+                    <a href="#sec-materials"><span>Materials &amp; Fracture</span><span class="df-toc__n">24–38</span></a>
+                    <a href="#sec-mechanics"><span>Mechanics &amp; Stress</span><span class="df-toc__n">39–56</span></a>
+                    <a href="#sec-structural"><span>Structural &amp; Mechanical</span><span class="df-toc__n">57–77</span></a>
+                    <a href="#sec-traffic"><span>Traffic &amp; Automotive</span><span class="df-toc__n">78–113</span></a>
+                    <a href="#sec-fire"><span>Fire, Electrical &amp; Explosion</span><span class="df-toc__n">114–118</span></a>
+                </nav>
+            </aside>
+
+            <div class="df-stream" id="df-stream">
+
+                <!-- METHODOLOGY & ANALYSIS -->
+                <section class="df-section" id="sec-methodology" data-section="methodology">
+                    <div class="df-section__head">
+                        <span class="df-section__num">01–23</span>
+                        <h2 class="df-section__title">Methodology &amp; Analysis</h2>
+                        <span class="df-section__sub">23 terms</span>
+                    </div>
+
+                    <article class="df-term" id="t-01" data-category="methodology">
+                        <span class="df-term__num">01</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Forensic Engineering</h3><span class="df-term__tag">Core Discipline</span></div>
+                            <p class="df-term__def">The application of engineering sciences and principles to investigate failures, accidents, structural collapses, and product defects for legal and safety purposes.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-02" data-category="methodology">
+                        <span class="df-term__num">02</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Failure Analysis</h3><span class="df-term__tag">Investigation</span></div>
+                            <p class="df-term__def">A systematic process of collecting data and examining evidence to determine why a component, system, or structure failed to perform as intended.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-03" data-category="methodology">
+                        <span class="df-term__num">03</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Root Cause Analysis (RCA)</h3><span class="df-term__tag">Methodology</span></div>
+                            <p class="df-term__def">A structured problem-solving method used to trace an incident back to its fundamental underlying cause rather than just immediate symptoms.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-04" data-category="methodology">
+                        <span class="df-term__num">04</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Fractography</h3><span class="df-term__tag">Materials</span></div>
+                            <p class="df-term__def">The microscopic and macroscopic study of fracture surfaces in materials to identify the mode of failure (e.g., ductile overload, brittle fracture, or fatigue).</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-05" data-category="methodology">
+                        <span class="df-term__num">05</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Fatigue Failure</h3><span class="df-term__tag">Materials</span></div>
+                            <p class="df-term__def">Progressive structural damage that occurs when a material is subjected to repeated or cyclic stresses below its ultimate tensile strength.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-06" data-category="methodology">
+                        <span class="df-term__num">06</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Stress Corrosion Cracking (SCC)</h3><span class="df-term__tag">Materials</span></div>
+                            <p class="df-term__def">Crack formation and propagation in a metal caused by the combined effects of tensile stress and a corrosive environment.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-07" data-category="methodology">
+                        <span class="df-term__num">07</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Structural Collapse Investigation</h3><span class="df-term__tag">Structural</span></div>
+                            <p class="df-term__def">Analysis of building, bridge, or infrastructure failures to determine design flaws, material deficiencies, overload, or maintenance negligence.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-08" data-category="methodology">
+                        <span class="df-term__num">08</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Traffic Accident Reconstruction (TAR)</h3><span class="df-term__tag">Traffic</span></div>
+                            <p class="df-term__def">The scientific analysis of physical evidence—such as skid marks, crush damage, and trajectories—to determine vehicle speeds and crash dynamics.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-09" data-category="methodology">
+                        <span class="df-term__num">09</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Event Data Recorder (EDR)</h3><span class="df-term__tag">Automotive</span></div>
+                            <p class="df-term__def">An electronic device ("black box") installed in vehicles that records pre-crash speed, braking, steering, and impact data for accident investigation.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-10" data-category="methodology">
+                        <span class="df-term__num">10</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Human Factors Engineering</h3><span class="df-term__tag">Human Factors</span></div>
+                            <p class="df-term__def">The study of how human behavior, ergonomics, and cognitive limitations contribute to accidents or system failures.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-11" data-category="methodology">
+                        <span class="df-term__num">11</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Product Liability Failure</h3><span class="df-term__tag">Product Liability</span></div>
+                            <p class="df-term__def">Investigation of whether an injury or damage resulted from a manufacturing defect, defective design, or inadequate warnings and instructions.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-12" data-category="methodology">
+                        <span class="df-term__num">12</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Fire &amp; Explosion Origin Analysis</h3><span class="df-term__tag">Fire &amp; Explosion</span></div>
+                            <p class="df-term__def">Engineering evaluation of electrical faults, gas leaks, thermal stress, or structural damage to determine how a fire or blast initiated and spread.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-13" data-category="methodology">
+                        <span class="df-term__num">13</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Non-Destructive Testing (NDT)</h3><span class="df-term__tag">Testing</span></div>
+                            <p class="df-term__def">Inspection techniques—such as ultrasonic testing, X-ray radiography, and dye penetrant—used to find internal flaws without damaging the evidence.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-14" data-category="methodology">
+                        <span class="df-term__num">14</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Scanning Electron Microscopy (SEM)</h3><span class="df-term__tag">Microscopy</span></div>
+                            <p class="df-term__def">A high-magnification imaging technique used in fractography and microanalysis to examine fracture surfaces and material composition.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-15" data-category="methodology">
+                        <span class="df-term__num">15</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Finite Element Analysis (FEA)</h3><span class="df-term__tag">Simulation</span></div>
+                            <p class="df-term__def">Computer-based numerical modeling used to simulate stress, strain, and thermal behavior to test hypotheses about how a failure occurred.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-16" data-category="methodology">
+                        <span class="df-term__num">16</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Codes &amp; Standards Compliance</h3><span class="df-term__tag">Compliance</span></div>
+                            <p class="df-term__def">Evaluating whether materials, designs, and maintenance practices met applicable engineering standards (e.g., ASTM, ISO, OSHA, building codes).</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-17" data-category="methodology">
+                        <span class="df-term__num">17</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Forensic Biomechanics</h3><span class="df-term__tag">Biomechanics</span></div>
+                            <p class="df-term__def">Application of mechanical principles to the human body to analyze injury mechanisms in falls, vehicle collisions, and equipment impacts.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-18" data-category="methodology">
+                        <span class="df-term__num">18</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Chain of Custody (Engineering Evidence)</h3><span class="df-term__tag">Documentation</span></div>
+                            <p class="df-term__def">Documented chronological record showing who handled physical components or test samples from collection through laboratory analysis and court presentation.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-19" data-category="methodology">
+                        <span class="df-term__num">19</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Forensic Materials Science</h3><span class="df-term__tag">Materials</span></div>
+                            <p class="df-term__def">The study of material properties, composition, and degradation to explain how and why a component failed in service.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-20" data-category="methodology">
+                        <span class="df-term__num">20</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Failure Mode and Effects Analysis (FMEA)</h3><span class="df-term__tag">Methodology</span></div>
+                            <p class="df-term__def">A systematic reliability tool that identifies potential failure modes, their causes, and their effects on a system before an incident occurs.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-21" data-category="methodology">
+                        <span class="df-term__num">21</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Fault Tree Analysis (FTA)</h3><span class="df-term__tag">Methodology</span></div>
+                            <p class="df-term__def">A top-down deductive diagram used to trace how combinations of equipment failures or human errors could lead to a specific undesired event.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-22" data-category="methodology">
+                        <span class="df-term__num">22</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Hazard and Operability Study (HAZOP)</h3><span class="df-term__tag">Methodology</span></div>
+                            <p class="df-term__def">A structured team-based risk assessment that examines process deviations to identify hazards in industrial systems and designs.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-23" data-category="methodology">
+                        <span class="df-term__num">23</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Ductile Fracture</h3><span class="df-term__tag">Materials</span></div>
+                            <p class="df-term__def">Failure characterized by significant plastic deformation before separation, often showing cup-and-cone features and dimpled surfaces.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- MATERIALS & FRACTURE -->
+                <section class="df-section" id="sec-materials" data-section="materials">
+                    <div class="df-section__head">
+                        <span class="df-section__num">24–38</span>
+                        <h2 class="df-section__title">Materials &amp; Fracture</h2>
+                        <span class="df-section__sub">15 terms</span>
+                    </div>
+
+                    <article class="df-term" id="t-24" data-category="materials">
+                        <span class="df-term__num">24</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Brittle Fracture</h3><span class="df-term__tag">Materials</span></div>
+                            <p class="df-term__def">Sudden failure with little or no plastic deformation, typically producing flat, granular, or cleavage surfaces.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-25" data-category="materials">
+                        <span class="df-term__num">25</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Intergranular Fracture</h3><span class="df-term__tag">Materials</span></div>
+                            <p class="df-term__def">Crack propagation along grain boundaries, often associated with corrosion, stress corrosion cracking, or embrittlement.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-26" data-category="materials">
+                        <span class="df-term__num">26</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Transgranular Fracture</h3><span class="df-term__tag">Materials</span></div>
+                            <p class="df-term__def">Crack propagation through the grains rather than along boundaries, commonly seen in cleavage and fatigue failures.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-27" data-category="materials">
+                        <span class="df-term__num">27</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Cleavage Fracture</h3><span class="df-term__tag">Materials</span></div>
+                            <p class="df-term__def">A brittle fracture mechanism where the crack travels along specific crystallographic planes, producing river patterns on the fracture surface.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-28" data-category="materials">
+                        <span class="df-term__num">28</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Beach Marks</h3><span class="df-term__tag">Fractography</span></div>
+                            <p class="df-term__def">Macroscopic curved lines on a fatigue fracture surface that indicate the progression of a crack over time.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-29" data-category="materials">
+                        <span class="df-term__num">29</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Fatigue Striations</h3><span class="df-term__tag">Fractography</span></div>
+                            <p class="df-term__def">Microscopic parallel ridges left by individual load cycles, used to estimate crack growth rates and cyclic loading history.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-30" data-category="materials">
+                        <span class="df-term__num">30</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Overload Failure</h3><span class="df-term__tag">Materials</span></div>
+                            <p class="df-term__def">Failure caused when applied stresses exceed the material's strength, producing ductile or brittle fracture depending on material behavior.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-31" data-category="materials">
+                        <span class="df-term__num">31</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Creep Failure</h3><span class="df-term__tag">Materials</span></div>
+                            <p class="df-term__def">Time-dependent deformation and eventual rupture of a material under sustained stress, especially at elevated temperatures.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-32" data-category="materials">
+                        <span class="df-term__num">32</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Corrosion Fatigue</h3><span class="df-term__tag">Materials</span></div>
+                            <p class="df-term__def">Accelerated fatigue cracking caused by the combined action of cyclic stress and a corrosive environment.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-33" data-category="materials">
+                        <span class="df-term__num">33</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Pitting Corrosion</h3><span class="df-term__tag">Corrosion</span></div>
+                            <p class="df-term__def">Localized corrosion that forms small pits on a metal surface and can initiate cracks or perforations.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-34" data-category="materials">
+                        <span class="df-term__num">34</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Galvanic Corrosion</h3><span class="df-term__tag">Corrosion</span></div>
+                            <p class="df-term__def">Corrosion caused by electrical contact between two dissimilar metals in an electrolyte, accelerating attack on the less noble metal.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-35" data-category="materials">
+                        <span class="df-term__num">35</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Fretting Corrosion</h3><span class="df-term__tag">Corrosion</span></div>
+                            <p class="df-term__def">Surface damage and corrosion caused by small-amplitude oscillatory movement between contacting components.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-36" data-category="materials">
+                        <span class="df-term__num">36</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Erosion-Corrosion</h3><span class="df-term__tag">Corrosion</span></div>
+                            <p class="df-term__def">Material loss caused by the combined effects of fluid flow erosion and chemical corrosion.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-37" data-category="materials">
+                        <span class="df-term__num">37</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Hydrogen Embrittlement</h3><span class="df-term__tag">Materials</span></div>
+                            <p class="df-term__def">Loss of ductility and delayed cracking caused by hydrogen entering a metal, often during plating, welding, or corrosion.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-38" data-category="materials">
+                        <span class="df-term__num">38</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Fracture Toughness (KIC)</h3><span class="df-term__tag">Materials</span></div>
+                            <p class="df-term__def">A material property measuring resistance to crack propagation under tensile stress, critical for assessing brittle failure risk.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- MECHANICS & STRESS -->
+                <section class="df-section" id="sec-mechanics" data-section="mechanics">
+                    <div class="df-section__head">
+                        <span class="df-section__num">39–56</span>
+                        <h2 class="df-section__title">Mechanics &amp; Stress</h2>
+                        <span class="df-section__sub">18 terms</span>
+                    </div>
+
+                    <article class="df-term" id="t-39" data-category="mechanics">
+                        <span class="df-term__num">39</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Stress Intensity Factor</h3><span class="df-term__tag">Mechanics</span></div>
+                            <p class="df-term__def">A parameter that characterizes the stress field near a crack tip and is used to predict crack growth and fracture.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-40" data-category="mechanics">
+                        <span class="df-term__num">40</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Yield Strength</h3><span class="df-term__tag">Mechanics</span></div>
+                            <p class="df-term__def">The stress level at which a material begins to deform plastically rather than elastically.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-41" data-category="mechanics">
+                        <span class="df-term__num">41</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Ultimate Tensile Strength</h3><span class="df-term__tag">Mechanics</span></div>
+                            <p class="df-term__def">The maximum engineering stress a material can withstand before necking and eventual fracture.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-42" data-category="mechanics">
+                        <span class="df-term__num">42</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Elastic Modulus (Young's Modulus)</h3><span class="df-term__tag">Mechanics</span></div>
+                            <p class="df-term__def">A measure of a material's stiffness, representing the ratio of stress to strain in the elastic region.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-43" data-category="mechanics">
+                        <span class="df-term__num">43</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Poisson's Ratio</h3><span class="df-term__tag">Mechanics</span></div>
+                            <p class="df-term__def">The ratio of lateral strain to axial strain when a material is loaded in tension or compression.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-44" data-category="mechanics">
+                        <span class="df-term__num">44</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Stress-Strain Curve</h3><span class="df-term__tag">Mechanics</span></div>
+                            <p class="df-term__def">A graph showing the relationship between applied stress and resulting strain, used to determine strength, stiffness, and ductility.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-45" data-category="mechanics">
+                        <span class="df-term__num">45</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Plastic Deformation</h3><span class="df-term__tag">Mechanics</span></div>
+                            <p class="df-term__def">Permanent shape change that occurs when a material is stressed beyond its elastic limit.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-46" data-category="mechanics">
+                        <span class="df-term__num">46</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Necking</h3><span class="df-term__tag">Mechanics</span></div>
+                            <p class="df-term__def">Localized reduction in cross-sectional area of a ductile specimen under tension before fracture.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-47" data-category="mechanics">
+                        <span class="df-term__num">47</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Residual Stress</h3><span class="df-term__tag">Mechanics</span></div>
+                            <p class="df-term__def">Internal stress remaining in a material after manufacturing, welding, or forming, which can promote cracking or distortion.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-48" data-category="mechanics">
+                        <span class="df-term__num">48</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Thermal Stress</h3><span class="df-term__tag">Mechanics</span></div>
+                            <p class="df-term__def">Stress induced by temperature changes, thermal gradients, or differences in thermal expansion between connected materials.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-49" data-category="mechanics">
+                        <span class="df-term__num">49</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Thermal Expansion Mismatch</h3><span class="df-term__tag">Mechanics</span></div>
+                            <p class="df-term__def">Stress caused when joined materials expand or contract at different rates during temperature changes.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-50" data-category="mechanics">
+                        <span class="df-term__num">50</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Buckling Failure</h3><span class="df-term__tag">Structural</span></div>
+                            <p class="df-term__def">Sudden lateral instability of a column or thin structure under compressive load before the material itself fails.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-51" data-category="mechanics">
+                        <span class="df-term__num">51</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Torsional Failure</h3><span class="df-term__tag">Structural</span></div>
+                            <p class="df-term__def">Failure caused by twisting loads, often producing spiral fracture surfaces in shafts or structural members.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-52" data-category="mechanics">
+                        <span class="df-term__num">52</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Shear Failure</h3><span class="df-term__tag">Structural</span></div>
+                            <p class="df-term__def">Failure occurring when shear stresses exceed a material's shear strength, often along planes at approximately 45 degrees to the load.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-53" data-category="mechanics">
+                        <span class="df-term__num">53</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">S-N Curve (Wöhler Curve)</h3><span class="df-term__tag">Fatigue</span></div>
+                            <p class="df-term__def">A graph plotting cyclic stress amplitude against number of cycles to failure, used to assess fatigue life.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-54" data-category="mechanics">
+                        <span class="df-term__num">54</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Miner's Rule</h3><span class="df-term__tag">Fatigue</span></div>
+                            <p class="df-term__def">A cumulative damage rule that estimates fatigue life by summing the damage fractions from different stress cycles.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-55" data-category="mechanics">
+                        <span class="df-term__num">55</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Stress Concentration Factor</h3><span class="df-term__tag">Mechanics</span></div>
+                            <p class="df-term__def">A multiplier showing how much stress is amplified at notches, holes, corners, or sudden section changes.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-56" data-category="mechanics">
+                        <span class="df-term__num">56</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Notch Sensitivity</h3><span class="df-term__tag">Mechanics</span></div>
+                            <p class="df-term__def">A measure of how strongly a material responds to stress concentrations caused by notches or defects.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- STRUCTURAL & MECHANICAL -->
+                <section class="df-section" id="sec-structural" data-section="structural">
+                    <div class="df-section__head">
+                        <span class="df-section__num">57–77</span>
+                        <h2 class="df-section__title">Structural &amp; Mechanical</h2>
+                        <span class="df-section__sub">21 terms</span>
+                    </div>
+
+                    <article class="df-term" id="t-57" data-category="structural">
+                        <span class="df-term__num">57</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Weld Failure Analysis</h3><span class="df-term__tag">Welding</span></div>
+                            <p class="df-term__def">Investigation of weld defects, improper procedures, or service overloads that caused a welded joint to fail.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-58" data-category="structural">
+                        <span class="df-term__num">58</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Heat-Affected Zone (HAZ)</h3><span class="df-term__tag">Welding</span></div>
+                            <p class="df-term__def">The region of base metal altered by welding heat, often susceptible to cracking, hardness changes, or reduced toughness.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-59" data-category="structural">
+                        <span class="df-term__num">59</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Weld Porosity</h3><span class="df-term__tag">Welding</span></div>
+                            <p class="df-term__def">Gas pockets trapped in a weld that reduce its strength and may act as crack initiation sites.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-60" data-category="structural">
+                        <span class="df-term__num">60</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Lack of Fusion</h3><span class="df-term__tag">Welding</span></div>
+                            <p class="df-term__def">A weld defect where the weld metal fails to bond completely with the base metal or previous passes.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-61" data-category="structural">
+                        <span class="df-term__num">61</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Underbead Cracking</h3><span class="df-term__tag">Welding</span></div>
+                            <p class="df-term__def">Delayed cracking in the heat-affected zone beneath a weld, commonly associated with hydrogen and high restraint.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-62" data-category="structural">
+                        <span class="df-term__num">62</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Bolted Joint Failure</h3><span class="df-term__tag">Mechanical</span></div>
+                            <p class="df-term__def">Failure of a bolted connection due to overload, fatigue, preload loss, corrosion, or improper assembly.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-63" data-category="structural">
+                        <span class="df-term__num">63</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Bolt Preload Loss</h3><span class="df-term__tag">Mechanical</span></div>
+                            <p class="df-term__def">Reduction in clamping force of a bolt over time due to relaxation, vibration, thermal cycling, or embedment.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-64" data-category="structural">
+                        <span class="df-term__num">64</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Bearing Failure</h3><span class="df-term__tag">Mechanical</span></div>
+                            <p class="df-term__def">Failure of a bearing caused by overload, misalignment, contamination, inadequate lubrication, or fatigue.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-65" data-category="structural">
+                        <span class="df-term__num">65</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Gear Tooth Failure</h3><span class="df-term__tag">Mechanical</span></div>
+                            <p class="df-term__def">Failure of gear teeth due to bending fatigue, contact fatigue, wear, overload, or misalignment.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-66" data-category="structural">
+                        <span class="df-term__num">66</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Shaft Fatigue Failure</h3><span class="df-term__tag">Mechanical</span></div>
+                            <p class="df-term__def">Crack initiation and growth in rotating shafts caused by cyclic bending, torsion, or misalignment.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-67" data-category="structural">
+                        <span class="df-term__num">67</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Bearing Spalling</h3><span class="df-term__tag">Mechanical</span></div>
+                            <p class="df-term__def">Surface fatigue of bearing races or rolling elements producing pits and flakes that lead to vibration and failure.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-68" data-category="structural">
+                        <span class="df-term__num">68</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Lubrication Failure Analysis</h3><span class="df-term__tag">Mechanical</span></div>
+                            <p class="df-term__def">Investigation of how inadequate, contaminated, or degraded lubricant contributed to wear, overheating, or seizure.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-69" data-category="structural">
+                        <span class="df-term__num">69</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Seal Failure</h3><span class="df-term__tag">Mechanical</span></div>
+                            <p class="df-term__def">Failure of a seal to prevent leakage due to wear, hardening, misalignment, pressure, or chemical incompatibility.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-70" data-category="structural">
+                        <span class="df-term__num">70</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Pressure Vessel Failure</h3><span class="df-term__tag">Mechanical</span></div>
+                            <p class="df-term__def">Rupture or cracking of a pressure vessel caused by overpressure, corrosion, fatigue, or material defects.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-71" data-category="structural">
+                        <span class="df-term__num">71</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Boiler Explosion Investigation</h3><span class="df-term__tag">Mechanical</span></div>
+                            <p class="df-term__def">Forensic analysis of boiler failures involving pressure, water levels, corrosion, or safety valve malfunction.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-72" data-category="structural">
+                        <span class="df-term__num">72</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Piping Failure Analysis</h3><span class="df-term__tag">Mechanical</span></div>
+                            <p class="df-term__def">Investigation of pipe leaks, bursts, or fractures caused by corrosion, vibration, thermal expansion, or support problems.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-73" data-category="structural">
+                        <span class="df-term__num">73</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Pump Cavitation Damage</h3><span class="df-term__tag">Mechanical</span></div>
+                            <p class="df-term__def">Surface pitting and erosion caused by vapor bubbles collapsing on pump components during operation.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-74" data-category="structural">
+                        <span class="df-term__num">74</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Rotating Equipment Vibration Analysis</h3><span class="df-term__tag">Mechanical</span></div>
+                            <p class="df-term__def">Using vibration signatures to diagnose imbalance, misalignment, bearing wear, or resonance in machinery.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-75" data-category="structural">
+                        <span class="df-term__num">75</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Resonant Vibration Failure</h3><span class="df-term__tag">Mechanical</span></div>
+                            <p class="df-term__def">Failure caused when operating frequencies match a structure's natural frequency, amplifying stress and fatigue.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-76" data-category="structural">
+                        <span class="df-term__num">76</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Modal Analysis</h3><span class="df-term__tag">Simulation</span></div>
+                            <p class="df-term__def">A method used to determine a structure's natural frequencies, mode shapes, and damping characteristics.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-77" data-category="structural">
+                        <span class="df-term__num">77</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Shock Loading</h3><span class="df-term__tag">Mechanics</span></div>
+                            <p class="df-term__def">A sudden load application that produces dynamic stresses greater than those from static loading.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- TRAFFIC & AUTOMOTIVE -->
+                <section class="df-section" id="sec-traffic" data-section="traffic">
+                    <div class="df-section__head">
+                        <span class="df-section__num">78–113</span>
+                        <h2 class="df-section__title">Traffic &amp; Automotive</h2>
+                        <span class="df-section__sub">36 terms</span>
+                    </div>
+
+                    <article class="df-term" id="t-78" data-category="traffic">
+                        <span class="df-term__num">78</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Charpy Impact Testing</h3><span class="df-term__tag">Testing</span></div>
+                            <p class="df-term__def">A standardized test measuring a material's resistance to sudden impact and its ductile-to-brittle transition behavior.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-79" data-category="traffic">
+                        <span class="df-term__num">79</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Hardness Testing</h3><span class="df-term__tag">Testing</span></div>
+                            <p class="df-term__def">Measurement of a material's resistance to indentation using Rockwell, Brinell, Vickers, or microhardness methods.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-80" data-category="traffic">
+                        <span class="df-term__num">80</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Metallography</h3><span class="df-term__tag">Materials</span></div>
+                            <p class="df-term__def">Preparation and microscopic examination of polished metal samples to study microstructure, grain structure, and defects.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-81" data-category="traffic">
+                        <span class="df-term__num">81</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Microstructure Analysis</h3><span class="df-term__tag">Materials</span></div>
+                            <p class="df-term__def">Examination of grain size, phase distribution, inclusions, and heat-treatment effects to explain material behavior.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-82" data-category="traffic">
+                        <span class="df-term__num">82</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Grain Size Analysis</h3><span class="df-term__tag">Materials</span></div>
+                            <p class="df-term__def">Measurement of grain size to assess material strength, toughness, and processing history.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-83" data-category="traffic">
+                        <span class="df-term__num">83</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Inclusion Analysis</h3><span class="df-term__tag">Materials</span></div>
+                            <p class="df-term__def">Identification of non-metallic inclusions that can initiate cracks or reduce fatigue life.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-84" data-category="traffic">
+                        <span class="df-term__num">84</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">X-Ray Fluorescence (XRF)</h3><span class="df-term__tag">Analysis</span></div>
+                            <p class="df-term__def">A rapid elemental analysis technique used to identify alloy composition and verify material specifications.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-85" data-category="traffic">
+                        <span class="df-term__num">85</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Energy-Dispersive X-ray Spectroscopy (EDS)</h3><span class="df-term__tag">Analysis</span></div>
+                            <p class="df-term__def">A microanalysis method used with SEM to identify elemental composition of particles, corrosion products, or fracture surfaces.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-86" data-category="traffic">
+                        <span class="df-term__num">86</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">X-Ray Diffraction (XRD)</h3><span class="df-term__tag">Analysis</span></div>
+                            <p class="df-term__def">A technique used to identify crystalline phases, residual stress, and corrosion products in materials.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-87" data-category="traffic">
+                        <span class="df-term__num">87</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Fourier Transform Infrared Spectroscopy (FTIR)</h3><span class="df-term__tag">Analysis</span></div>
+                            <p class="df-term__def">A technique used to identify organic compounds, polymers, adhesives, and residues in forensic investigations.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-88" data-category="traffic">
+                        <span class="df-term__num">88</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Differential Scanning Calorimetry (DSC)</h3><span class="df-term__tag">Analysis</span></div>
+                            <p class="df-term__def">A thermal analysis method used to study phase transitions, melting, curing, and degradation of materials.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-89" data-category="traffic">
+                        <span class="df-term__num">89</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Ultrasonic Testing (UT)</h3><span class="df-term__tag">NDT</span></div>
+                            <p class="df-term__def">A non-destructive method using high-frequency sound waves to detect internal flaws, cracks, and thickness changes.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-90" data-category="traffic">
+                        <span class="df-term__num">90</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Radiographic Testing (RT)</h3><span class="df-term__tag">NDT</span></div>
+                            <p class="df-term__def">Use of X-rays or gamma rays to inspect internal structures, welds, and hidden defects.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-91" data-category="traffic">
+                        <span class="df-term__num">91</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Magnetic Particle Testing (MT)</h3><span class="df-term__tag">NDT</span></div>
+                            <p class="df-term__def">A method for detecting surface and near-surface cracks in ferromagnetic materials using magnetic fields and particles.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-92" data-category="traffic">
+                        <span class="df-term__num">92</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Dye Penetrant Testing (PT)</h3><span class="df-term__tag">NDT</span></div>
+                            <p class="df-term__def">A method for detecting surface-breaking cracks in non-porous materials using a visible or fluorescent dye.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-93" data-category="traffic">
+                        <span class="df-term__num">93</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Eddy Current Testing</h3><span class="df-term__tag">NDT</span></div>
+                            <p class="df-term__def">An electromagnetic inspection method used to detect surface cracks and conductivity changes in conductive materials.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-94" data-category="traffic">
+                        <span class="df-term__num">94</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Acoustic Emission Testing</h3><span class="df-term__tag">NDT</span></div>
+                            <p class="df-term__def">Monitoring transient elastic waves released by active cracks or defects under load.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-95" data-category="traffic">
+                        <span class="df-term__num">95</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Ground Penetrating Radar (GPR)</h3><span class="df-term__tag">NDT</span></div>
+                            <p class="df-term__def">A geophysical method using radar pulses to image subsurface structures, voids, and buried objects.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-96" data-category="traffic">
+                        <span class="df-term__num">96</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">LiDAR Scene Scanning</h3><span class="df-term__tag">Documentation</span></div>
+                            <p class="df-term__def">Three-dimensional laser scanning used to capture precise measurements and geometry of accident or failure scenes.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-97" data-category="traffic">
+                        <span class="df-term__num">97</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Photogrammetry</h3><span class="df-term__tag">Documentation</span></div>
+                            <p class="df-term__def">The science of extracting accurate 3D measurements from photographs for scene reconstruction and damage mapping.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-98" data-category="traffic">
+                        <span class="df-term__num">98</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">UAV/Drone Accident Investigation</h3><span class="df-term__tag">Aviation</span></div>
+                            <p class="df-term__def">Analysis of unmanned aerial vehicle failures involving propulsion, batteries, control systems, or operator error.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-99" data-category="traffic">
+                        <span class="df-term__num">99</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Crash Pulse Analysis</h3><span class="df-term__tag">Traffic</span></div>
+                            <p class="df-term__def">Study of the acceleration-time history during a vehicle collision to understand occupant loading and damage.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-100" data-category="traffic">
+                        <span class="df-term__num">100</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Delta-V</h3><span class="df-term__tag">Traffic</span></div>
+                            <p class="df-term__def">The change in velocity experienced by a vehicle during a crash, used as a measure of crash severity.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-101" data-category="traffic">
+                        <span class="df-term__num">101</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Coefficient of Friction</h3><span class="df-term__tag">Traffic</span></div>
+                            <p class="df-term__def">A value describing the grip between tires and road surface, used in speed and stopping-distance calculations.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-102" data-category="traffic">
+                        <span class="df-term__num">102</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Skid Mark Analysis</h3><span class="df-term__tag">Traffic</span></div>
+                            <p class="df-term__def">Measurement and interpretation of tire skid marks to estimate pre-braking speed and driver actions.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-103" data-category="traffic">
+                        <span class="df-term__num">103</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Critical Speed Formula</h3><span class="df-term__tag">Traffic</span></div>
+                            <p class="df-term__def">A reconstruction formula using yaw marks, radius, and friction to estimate vehicle speed through a curve.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-104" data-category="traffic">
+                        <span class="df-term__num">104</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Yaw Mark Analysis</h3><span class="df-term__tag">Traffic</span></div>
+                            <p class="df-term__def">Study of curved tire marks left during loss of control to determine speed and vehicle path.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-105" data-category="traffic">
+                        <span class="df-term__num">105</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Momentum Analysis</h3><span class="df-term__tag">Traffic</span></div>
+                            <p class="df-term__def">A collision reconstruction method using conservation of momentum to calculate pre- and post-impact velocities.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-106" data-category="traffic">
+                        <span class="df-term__num">106</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Occupant Kinematics</h3><span class="df-term__tag">Traffic</span></div>
+                            <p class="df-term__def">The motion and injury mechanisms of vehicle occupants during a crash.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-107" data-category="traffic">
+                        <span class="df-term__num">107</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Restraint System Analysis</h3><span class="df-term__tag">Automotive</span></div>
+                            <p class="df-term__def">Investigation of seatbelts, airbags, and child restraints to determine their role in injury prevention or failure.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-108" data-category="traffic">
+                        <span class="df-term__num">108</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Airbag Control Module (ACM)</h3><span class="df-term__tag">Automotive</span></div>
+                            <p class="df-term__def">Electronic module that records crash data and controls airbag deployment; a key source of crash evidence.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-109" data-category="traffic">
+                        <span class="df-term__num">109</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Seatbelt Evidence Analysis</h3><span class="df-term__tag">Automotive</span></div>
+                            <p class="df-term__def">Examination of belt marks, buckle data, and webbing damage to determine belt use during a crash.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-110" data-category="traffic">
+                        <span class="df-term__num">110</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Rollover Analysis</h3><span class="df-term__tag">Traffic</span></div>
+                            <p class="df-term__def">Investigation of vehicle rollover mechanics, stability, roof crush, and occupant ejection.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-111" data-category="traffic">
+                        <span class="df-term__num">111</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Tire Failure Analysis</h3><span class="df-term__tag">Automotive</span></div>
+                            <p class="df-term__def">Examination of tire damage to determine whether failure resulted from defect, overload, underinflation, or road hazard.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-112" data-category="traffic">
+                        <span class="df-term__num">112</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Brake Failure Analysis</h3><span class="df-term__tag">Automotive</span></div>
+                            <p class="df-term__def">Investigation of brake components, fluid, and system performance to identify mechanical or maintenance causes.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-113" data-category="traffic">
+                        <span class="df-term__num">113</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Steering System Failure</h3><span class="df-term__tag">Automotive</span></div>
+                            <p class="df-term__def">Analysis of steering linkage, hydraulics, or electronic systems that may have contributed to loss of control.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- FIRE, ELECTRICAL & EXPLOSION -->
+                <section class="df-section" id="sec-fire" data-section="fire">
+                    <div class="df-section__head">
+                        <span class="df-section__num">114–118</span>
+                        <h2 class="df-section__title">Fire, Electrical &amp; Explosion</h2>
+                        <span class="df-section__sub">5 terms</span>
+                    </div>
+
+                    <article class="df-term" id="t-114" data-category="fire">
+                        <span class="df-term__num">114</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Arc Mapping</h3><span class="df-term__tag">Fire</span></div>
+                            <p class="df-term__def">A technique that maps electrical arcing damage on conductors to help determine the area of fire origin.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-115" data-category="fire">
+                        <span class="df-term__num">115</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Arc Beading</h3><span class="df-term__tag">Fire</span></div>
+                            <p class="df-term__def">Molten metal beads formed by electrical arcing; used as evidence of electrical activity during a fire.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-116" data-category="fire">
+                        <span class="df-term__num">116</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Short Circuit Analysis</h3><span class="df-term__tag">Electrical</span></div>
+                            <p class="df-term__def">Investigation of unintended electrical paths that caused overheating, arcing, or fire.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-117" data-category="fire">
+                        <span class="df-term__num">117</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Battery Thermal Runaway</h3><span class="df-term__tag">Electrical</span></div>
+                            <p class="df-term__def">A self-accelerating overheating reaction in lithium-ion batteries that can lead to fire or explosion.</p>
+                        </div>
+                    </article>
+
+                    <article class="df-term" id="t-118" data-category="fire">
+                        <span class="df-term__num">118</span>
+                        <div>
+                            <div class="df-term__title-row"><h3 class="df-term__title">Gas Leak Investigation</h3><span class="df-term__tag">Fire &amp; Explosion</span></div>
+                            <p class="df-term__def">Analysis of gas systems, piping, appliances, and detection evidence to determine leak sources and ignition causes.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Empty state -->
+                <div class="df-empty" id="df-empty">
+                    <h3>No matching forensic engineering terms</h3>
+                    <p>Try a broader keyword such as “fatigue”, “fracture”, “EDR”, “fire”, or “corrosion”.</p>
+                </div>
+
+                <!-- Bottom navigation -->
+                <div class="df-footer-nav">
+                    <a href="terminologies.html" class="df-btn-ghost">&larr; Terminologies 101 Hub</a>
+                    <a href="digital-forensics.html" class="df-btn-primary">Read Digital Forensics Glossary &rarr;</a>
+                </div>
+
+                <!-- References -->
+                <section class="df-references" aria-label="References">
+                    <h2>References</h2>
+                    <p class="df-references__sub">Sources consulted and adapted for this Forensic Engineering glossary.</p>
+                    <ol>
+                        <li>
+                            <em>Forensic Engineering: Fundamentals and Applications.</em>
+                            <span class="df-ref-note">Used for failure analysis, root cause analysis, and structural investigation terminology.</span>
+                        </li>
+                        <li>
+                            <em>ASM Handbook — Failure Analysis and Prevention.</em>
+                            <span class="df-ref-note">Used for fracture mechanics, fractography, and material failure terms.</span>
+                        </li>
+                        <li>
+                            <em>Traffic Crash Reconstruction manuals and EDR data standards.</em>
+                            <span class="df-ref-note">Used for traffic accident reconstruction, delta-V, and automotive evidence terms.</span>
+                        </li>
+                        <li>
+                            <em>NFPA 921 — Guide for Fire and Explosion Investigations.</em>
+                            <span class="df-ref-note">Used for fire origin, arc mapping, and explosion investigation terminology.</span>
+                        </li>
+                        <li>
+                            <em>ASTM / ISO standards for NDT, metallography, and mechanical testing.</em>
+                            <span class="df-ref-note">Used for testing, inspection, and material characterization terms.</span>
+                        </li>
+                    </ol>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <button type="button" class="df-top-btn" id="df-top-btn" aria-label="Back to top" title="Back to top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('df-search');
+            const clearBtn = document.getElementById('df-clear');
+            const countEl = document.getElementById('df-count');
+            const emptyEl = document.getElementById('df-empty');
+            const chips = document.querySelectorAll('#df-chips .df-chip');
+            const sections = document.querySelectorAll('.df-section');
+            const tocLinks = document.querySelectorAll('#df-toc a');
+            const topBtn = document.getElementById('df-top-btn');
+
+            let activeCategory = 'all';
+
+            function applyFilter() {
+                const q = (searchInput.value || '').trim().toLowerCase();
+                let visibleTotal = 0;
+
+                sections.forEach(section => {
+                    let sectionVisible = 0;
+                    const sectionCat = section.getAttribute('data-section');
+                    const sectionMatchesCat = activeCategory === 'all' || sectionCat === activeCategory;
+
+                    section.querySelectorAll('.df-term').forEach(term => {
+                        const termCat = term.getAttribute('data-category');
+                        const catOk = activeCategory === 'all' || termCat === activeCategory;
+                        const text = term.textContent.toLowerCase();
+                        const textOk = !q || text.includes(q);
+
+                        if (sectionMatchesCat && catOk && textOk) {
+                            term.style.display = '';
+                            sectionVisible++;
+                            visibleTotal++;
+                        } else {
+                            term.style.display = 'none';
+                        }
+                    });
+
+                    section.style.display = sectionVisible > 0 ? '' : 'none';
+                });
+
+                countEl.innerHTML = `Showing <strong>${visibleTotal}</strong> of 118 terms`;
+                emptyEl.classList.toggle('is-visible', visibleTotal === 0);
+                clearBtn.classList.toggle('is-visible', q.length > 0);
+            }
+
+            searchInput.addEventListener('input', applyFilter);
+            clearBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                applyFilter();
+                searchInput.focus();
+            });
+
+            chips.forEach(chip => {
+                chip.addEventListener('click', () => {
+                    chips.forEach(c => c.classList.remove('is-active'));
+                    chip.classList.add('is-active');
+                    activeCategory = chip.getAttribute('data-filter');
+                    applyFilter();
+                });
+            });
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.id;
+                        tocLinks.forEach(a => {
+                            a.classList.toggle('is-active', a.getAttribute('href') === '#' + id);
+                        });
+                    }
+                });
+            }, { rootMargin: '-120px 0px -60% 0px', threshold: 0 });
+
+            sections.forEach(sec => observer.observe(sec));
+
+            window.addEventListener('scroll', () => {
+                topBtn.classList.toggle('is-visible', window.scrollY > 600);
+            });
+            topBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
