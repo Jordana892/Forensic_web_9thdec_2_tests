@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://forensicconnect.podu.dev/sitemap.xml
