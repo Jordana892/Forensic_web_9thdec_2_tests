@@ -2,12 +2,19 @@
 <html lang="en">
 <head>
 
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self';">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self';">
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Forensic Connect - Webinars</title>
+    <meta name="description" content="Forensic Connect webinars connect forensic science students and practitioners through live talks, career guidance, and lab insights.">
+
+    <!-- Google Search Console Verification -->
+    <meta name="google-site-verification" content="SfNWCZGjjFe95ADkiJbDEF7m5UCSdYvgcgHg1Ryff5g" />
+
+    <link rel="canonical" href="https://forensicconnect.podu.dev/webinars.html" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
@@ -32,7 +39,7 @@
     <!-- Main Header -->
     <header class="main-header">
         <div class="container header-inner">
-           <a href="index.html" class="logo" style="text-decoration: none;">
+            <a href="/" class="logo" style="text-decoration: none;">
                 <img src="logo.jpeg" alt="Forensic Connect Logo" class="header-logo">
                 <span class="logo-text">FORENSIC<br>CONNECT</span>
             </a>
@@ -43,37 +50,42 @@
             </div>
 
             <div class="header-actions">
-                <a href="#" class="sign-in js-link" data-name="Sign in">Sign in</a>
-                <a href="#" class="btn btn-orange js-link" data-name="Subscribe">Subscribe free</a>
+                <a href="signin.html" class="sign-in">Sign in</a>
+                <a href="signup.html" class="btn btn-orange">Subscribe free</a>
             </div>
         </div>
     </header>
 
-   
-        <!-- Navigation Bar -->
+    <!-- Navigation Bar -->
     <nav class="main-nav">
         <div class="container nav-inner">
             
             <!-- LEFT SIDE: Primary Links -->
             <div class="nav-left-links">
-                <a href="index.html" class="active">Home</a>
+                <a href="/">Home</a>
                 <a href="about.html">About</a>
                 
                 <div class="nav-dropdown">
                     <a href="forensicbranches.html" class="dropdown-toggle">Forensic Branches &#9662;</a>
                     <div class="dropdown-menu">
-                        <a href="digital-forensics.html">Digital Forensics</a>
-                        <a href="environmental-forensics.html">Environmental Forensics</a>
-                        <a href="data-science.html">Data Science</a>
-                        <a href="forensic-toxicology.html">Forensic Toxicology</a>
-                        <a href="forensic-chemistry.html">Forensic Chemistry</a>
-                        <a href="lab-techniques.html">Lab Techniques & Instrumentation</a>
-                        <a href="forensic-engineering.html">Forensic Engineering</a>
+                        <a href="forensicbranches.html" style="font-weight: bold; color: #ff5c00; border-bottom: 2px solid #eee;">View All Branches &rarr;</a>
+                        <a href="forensicbranches.html#digital-forensics">Digital Forensics</a>
+                        <a href="forensicbranches.html#forensic-pathology">Forensic Pathology</a>
+                        <a href="forensicbranches.html#crime-scene">Crime Scene Investigation</a>
+                        <a href="forensicbranches.html#criminalistics">Criminalistics</a>
+                        <a href="forensicbranches.html#forensic-psychology">Forensic Psychology</a>
+                        <a href="forensicbranches.html#data-science">Data Science</a>
+                        <a href="forensicbranches.html#bioinformatics">Bioinformatics</a>
+                        <a href="forensicbranches.html#forensic-engineering">Forensic Engineering</a>
+                        <a href="forensicbranches.html#environmental-forensics">Environmental Forensics</a>
+                        <a href="forensicbranches.html#forensic-toxicology">Forensic Toxicology</a>
+                        <a href="forensicbranches.html#forensic-chemistry">Forensic Chemistry</a>
+                        <a href="forensicbranches.html#forensic-biology">Forensic Biology</a>
                     </div>
                 </div>
 
                 <a href="interviews.html">Interviews</a>
-                <a href="webinars.html">Webinars</a>
+                <a href="webinars.html" class="active">Webinars</a>
                 <a href="#" class="js-link" data-name="FC Talks">FC Talks</a>
                 <a href="#" class="js-link" data-name="Events">Events</a>
                 <a href="article.html">Articles</a>
@@ -85,11 +97,11 @@
                 <a href="javascript:void(0);" class="dropdown-toggle">More <span class="hamburger-icon">&#9776;</span></a>
                 <div class="dropdown-menu dropdown-menu-right">
                     <a href="blogs.html">Blogs</a>
-                    <a href="#" class="js-link" data-name="Forensic Writing">Forensic Writing</a>
-                    <a href="book-club.html">Book Club (Forensic Books)</a>
-                    <a href="terminologies.html">Forensic Terminologies 101</a>
-                    <a href="watch-list.html">Watch List (YouTube/Tubi)</a>
-                    <a href="research.html">Research in Forensics</a>
+                    <a href="#" class="js-link" data-name="Writing">Writing</a>
+                    <a href="book-club.html">Book Club</a>
+                    <a href="terminologies.html">Terminologies 101</a>
+                    <a href="#" class="js-link" data-name="Watch List">Watch List</a>
+                    <a href="research.html">Research</a>
                     <a href="learning-hub.html">External Learning Sites</a>
                 </div>
             </div>
@@ -127,7 +139,7 @@
                     </div>
                     <h3>From Our Lecture Hall to a Master's</h3>
                     <p>One of our own returns. A forensic science graduate who topped his cohort at our school and is now pursuing his Master's shares how he did it, what changed between undergrad and postgrad, and the habits that got him there.</p>
-                    <a href="mailto:forensicconect@outlook.com?subject=Question%20for%20Masters%20Webinar" class="btn-event">Submit a Question</a>
+                    <a href="mailto:forensicconnect@outlook.com?subject=Question%20for%20Masters%20Webinar" class="btn-event">Submit a Question</a>
                 </article>
 
                 <!-- Webinar 2 -->
@@ -138,7 +150,7 @@
                     </div>
                     <h3>Inside the Tape: A Crime Scene Investigator Speaks</h3>
                     <p>A practising crime scene investigator walks us through real scene processing — securing the scene, documentation, evidence collection, and chain of custody — plus the discipline and hard lessons behind the job.</p>
-                    <a href="mailto:forensicconect@outlook.com?subject=Question%20for%20CSI%20Webinar" class="btn-event">Submit a Question</a>
+                    <a href="mailto:forensicconnect@outlook.com?subject=Question%20for%20CSI%20Webinar" class="btn-event">Submit a Question</a>
                 </article>
 
                 <!-- Webinar 3 -->
@@ -149,7 +161,7 @@
                     </div>
                     <h3>Forensic Chemistry &amp; Toxicology: The Science Behind the Report</h3>
                     <p>A doctorate-level specialist joins us to break down how chemists and toxicologists analyse drugs, poisons, and biological samples — the instruments involved, how results are interpreted, and how to build a career in the lab.</p>
-                    <a href="mailto:forensicconect@outlook.com?subject=Question%20for%20Chemistry%20and%20Toxicology%20Webinar" class="btn-event">Submit a Question</a>
+                    <a href="mailto:forensicconnect@outlook.com?subject=Question%20for%20Chemistry%20and%20Toxicology%20Webinar" class="btn-event">Submit a Question</a>
                 </article>
             </div>
         </section>
@@ -179,19 +191,19 @@
             <!-- Top Section: Brand & Newsletter -->
             <div class="footer-top">
                 <div class="footer-brand">
-                   <a href="index.html" class="logo" style="text-decoration: none;">
+                    <a href="/" class="logo" style="text-decoration: none;">
                         <img src="logo2.png" alt="Forensic Connect Logo" class="footer-logo">
                     </a>
                     <p>The community platform for forensic science students in Africa. We connect students with resources, knowledge, and opportunities to bridge the gap between university and the professional world.</p>
                     
                     <div class="footer-socials">
-                        <a href="#" class="js-link" data-name="LinkedIn">LinkedIn</a>
-                        <a href="https://whatsapp.com/channel/0029VbE1vyG8F2pDHZdVBX3q" target="_blank" rel="noopener">WhatsApp</a>
-                        <a href="#" class="js-link" data-name="YouTube">YouTube</a>
-                        <a href="https://x.com/forensicconnect" target="_blank" rel="noopener">X</a>
-                        <a href="#" class="js-link" data-name="Facebook">Facebook</a>
-                        <a href="https://instagram.com/forensicconnect_ke" target="_blank" rel="noopener">Instagram</a>
-                        <a href="mailto:support@forensicconnect.org" class="js-link" data-name="Email Us">Email Us</a>
+                        <a href="https://www.linkedin.com/in/forensic-connect-africa-04a340456" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://whatsapp.com/channel/0029VbE1vyG8F2pDHZdVBX3q" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                        <a href="https://www.youtube.com/@forensicconnectafrica" target="_blank" rel="noopener noreferrer">YouTube</a>
+                        <a href="https://x.com/forensicconnect" target="_blank" rel="noopener noreferrer">X</a>
+                        <a href="https://www.facebook.com/profile.php?id=61597588051922" target="_blank" rel="noopener noreferrer">Facebook</a>
+                        <a href="https://www.instagram.com/forensicconnectafrica/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                        <a href="mailto:forensicconnect@outlook.com?subject=Enquiry%20from%20website">Email Us</a>
                     </div>
                 </div>
 
@@ -225,8 +237,8 @@
                     <h4>Community</h4>
                     <a href="about.html">About Us</a>
                     <a href="#" class="js-link" data-name="Write for us">Write for Us</a>
-                    <a href="#" class="js-link" data-name="Contact Form">Contact Us</a>
-                    <a href="#" class="js-link" data-name="Join the Network">Join the Network</a>
+                    <a href="contact.html">Contact Us</a>
+                    <a href="/#connect">Join the Network</a>
                 </div>
             </div>
 
@@ -249,9 +261,9 @@
                 </div>
                 <div class="footer-contact">
                     <h4>Contact</h4>
-                    <p>Forensic Connect<br>support@forensicconnect.org</p>
+                    <p>Forensic Connect<br>forensicconnect@outlook.com</p>
                     <div class="contact-buttons">
-                        <a href="#" class="btn btn-outline js-link" data-name="Contact Form">Contact us</a>
+                        <a href="contact.html" class="btn btn-outline">Contact us</a>
                         <a href="#" class="btn btn-green js-link" data-name="Media Kit Download">Download the 2026 Media Kit</a>
                     </div>
                 </div>
@@ -261,10 +273,10 @@
             <div class="footer-copyright">
                 <p>&copy; 2026 Forensic Connect. All rights reserved. Connecting Dots, Elevating Science.</p>
                 <div class="legal-links">
-                    <a href="#" class="js-link" data-name="Privacy Policy">Privacy policy</a>
-                    <a href="#" class="js-link" data-name="Terms of Use">Terms of use</a>
-                    <a href="#" class="js-link" data-name="Cookie Policy">Cookie policy</a>
-                    <a href="#" class="js-link" data-name="Sitemap">Sitemap</a>
+                    <a href="privacy-policy.html">Privacy policy</a>
+                    <a href="terms-of-use.html">Terms of use</a>
+                    <a href="cookie-policy.html">Cookie policy</a>
+                    <a href="/sitemap.xml">Sitemap</a>
                 </div>
             </div>
 
