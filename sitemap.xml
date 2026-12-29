@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
- 
-    <url>
+  <!-- Homepage -->
+  <url>
     <loc>https://forensicconnect.podu.dev/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
+
+  <!-- About and Contact -->
   <url>
     <loc>https://forensicconnect.podu.dev/about.html</loc>
     <lastmod>2026-12-22</lastmod>
@@ -21,7 +23,7 @@
     <priority>0.7</priority>
   </url>
 
-  <!-- Terminologies 101 Hub & Glossaries -->
+  <!-- Terminologies and Forensic Glossaries -->
   <url>
     <loc>https://forensicconnect.podu.dev/terminologies.html</loc>
     <lastmod>2026-12-22</lastmod>
@@ -59,7 +61,7 @@
     <priority>0.8</priority>
   </url>
 
-  <!-- Forensic Branches & Resources -->
+  <!-- Forensic Branches and Resources -->
   <url>
     <loc>https://forensicconnect.podu.dev/forensicbranches.html</loc>
     <lastmod>2026-12-22</lastmod>
@@ -79,19 +81,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://forensicconnect.podu.dev/learning-hub.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://forensicconnect.podu.dev/research.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
-  <!-- Content: Articles, Blogs, Interviews, Events -->
+  <!-- Articles, Blogs, Interviews and Events -->
   <url>
     <loc>https://forensicconnect.podu.dev/article.html</loc>
     <lastmod>2026-12-22</lastmod>
@@ -129,39 +125,7 @@
     <priority>0.6</priority>
   </url>
 
-  <!-- Account & Settings Pages (lower priority) -->
-  <url>
-    <loc>https://forensicconnect.podu.dev/signin.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://forensicconnect.podu.dev/signup.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://forensicconnect.podu.dev/forgot-password.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  <url>
-    <loc>https://forensicconnect.podu.dev/reset-password.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  <url>
-    <loc>https://forensicconnect.podu.dev/settings.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
-  </url>
-
-  <!-- Legal & Policies -->
+  <!-- Legal and Policies -->
   <url>
     <loc>https://forensicconnect.podu.dev/privacy-policy.html</loc>
     <lastmod>2026-12-22</lastmod>
